@@ -1,0 +1,1164 @@
+{
+ "items": [
+  {
+   "id": "glink-009",
+   "name": "G-Link GH-009 Headphone with Mic",
+   "brand": "G-Link",
+   "cat": "Audio & Accessories",
+   "fire": true,
+   "img": "img/p/glink-009.jpg",
+   "stock": "GLINK-009",
+   "bro": null
+  },
+  {
+   "id": "glink-4k-hdmi-1-8-mt",
+   "name": "G-Link GL-201 4K HDMI 2.0 Braided Cable (1.8 m)",
+   "brand": "G-Link",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/glink-4k-hdmi-1-8-mt.jpg",
+   "stock": "GLINK-4K-HDMI-1.8-MT",
+   "bro": null
+  },
+  {
+   "id": "usb-prn-5-mtr",
+   "name": "USB Printer Cable A-B (5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/usb-prn-5-mtr.jpg",
+   "stock": "USB-PRN-5-MTR",
+   "bro": null
+  },
+  {
+   "id": "usn-prn-3-mtr",
+   "name": "USB Printer Cable A-B (3 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/usn-prn-3-mtr.jpg",
+   "stock": "USN-PRN-3-MTR",
+   "bro": null
+  },
+  {
+   "id": "vga-1-5-mtr-imp",
+   "name": "VGA Cable (1.5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/vga-1-5-mtr-imp.jpg",
+   "stock": "VGA-1.5-MTR-IMP",
+   "bro": null
+  },
+  {
+   "id": "vga-tft-1-5-mtr",
+   "name": "VGA Monitor Cable (1.5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/vga-tft-1-5-mtr.jpg",
+   "stock": "VGA-TFT-1.5-MTR",
+   "bro": null
+  },
+  {
+   "id": "pci-express-card",
+   "name": "PCIe Parallel (LPT) Port Card",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/pci-express-card.jpg",
+   "stock": "PCI-EXPRESS-CARD",
+   "bro": null
+  },
+  {
+   "id": "usb-prn-1-5mtr",
+   "name": "USB Printer Cable A-B (1.5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/usb-prn-1-5mtr.jpg",
+   "stock": "USB-PRN-1.5MTR",
+   "bro": null
+  },
+  {
+   "id": "vga-extender",
+   "name": "VGA Extender over LAN (RJ45)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/vga-extender.jpg",
+   "stock": "VGA-EXTENDER",
+   "bro": null
+  },
+  {
+   "id": "usb-ext-3mtr",
+   "name": "USB Extension Cable M-F (3 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": false,
+   "img": "img/p/usb-ext-3mtr.jpg",
+   "stock": "USB-EXT-3MTR",
+   "bro": null
+  },
+  {
+   "id": "rj45-boot",
+   "name": "RJ45 Connector Boots",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/rj45-boot.jpg",
+   "stock": "RJ45-BOOT",
+   "bro": null
+  },
+  {
+   "id": "hdd-caddy",
+   "name": "Care Case 2nd HDD Caddy for Laptop (SATA)",
+   "brand": "Care Case",
+   "cat": "Cables & Converters",
+   "fire": true,
+   "img": "img/p/hdd-caddy.jpg",
+   "stock": "HDD-CADDY",
+   "bro": null
+  },
+  {
+   "id": "usb-ext-1-5mtr",
+   "name": "USB Extension Cable M-F (1.5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Cables & Converters",
+   "fire": false,
+   "img": "img/p/usb-ext-1-5mtr.jpg",
+   "stock": "USB-EXT-1.5MTR",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-b021",
+   "name": "Brother TN-B021 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-b021.jpg",
+   "stock": "BROTHER-TN-B021",
+   "bro": null
+  },
+  {
+   "id": "brother-dr-b021",
+   "name": "Brother DR-B021 Original Drum Unit",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-dr-b021.jpg",
+   "stock": "BROTHER-DR-B021",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-2365",
+   "name": "Brother TN-2365 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-2365.jpg",
+   "stock": "BROTHER-TN-2365",
+   "bro": null
+  },
+  {
+   "id": "brother-tn3618",
+   "name": "Brother TN3618 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn3618.jpg",
+   "stock": "BROTHER-TN3618",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-3608",
+   "name": "Brother TN-3608 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-3608.jpg",
+   "stock": "BROTHER-TN-3608",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-3428",
+   "name": "Brother TN-3428 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-3428.jpg",
+   "stock": "BROTHER-TN-3428",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-269m",
+   "name": "Brother TN-269M Original Magenta Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-269m.jpg",
+   "stock": "BROTHER-TN-269M",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-2465",
+   "name": "Brother TN-2465 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-2465.jpg",
+   "stock": "BROTHER-TN-2465",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-3608xl",
+   "name": "Brother TN-3608XL Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-3608xl.jpg",
+   "stock": "BROTHER-TN-3608XL",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-263m",
+   "name": "Brother TN-263M Original Magenta Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-263m.jpg",
+   "stock": "BROTHER-TN-263M",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-263bk",
+   "name": "Brother TN-263BK Original Black Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-263bk.jpg",
+   "stock": "BROTHER-TN-263BK",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-269bk",
+   "name": "Brother TN-269BK Original Black Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-269bk.jpg",
+   "stock": "BROTHER-TN-269BK",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-269y",
+   "name": "Brother TN-269Y Original Yellow Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-269y.jpg",
+   "stock": "BROTHER-TN-269Y",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-1020",
+   "name": "Brother TN-1020 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-1020.jpg",
+   "stock": "BROTHER-TN-1020",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-263y",
+   "name": "Brother TN-263Y Original Yellow Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-263y.jpg",
+   "stock": "BROTHER-TN-263Y",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-263c",
+   "name": "Brother TN-263C Original Cyan Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-263c.jpg",
+   "stock": "BROTHER-TN-263C",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-2570xl",
+   "name": "Brother TN-2570XL Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-2570xl.jpg",
+   "stock": "BROTHER-TN-2570XL",
+   "bro": null
+  },
+  {
+   "id": "brother-dr-2365",
+   "name": "Brother DR-2365 Original Drum Unit",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-dr-2365.jpg",
+   "stock": "BROTHER-DR-2365",
+   "bro": null
+  },
+  {
+   "id": "brother-tn-2260",
+   "name": "Brother TN-2260 Original Toner Cartridge",
+   "brand": "Brother",
+   "cat": "Genuine Toner & Drums",
+   "fire": false,
+   "img": "img/p/brother-tn-2260.jpg",
+   "stock": "BROTHER-TN-2260",
+   "bro": null
+  },
+  {
+   "id": "btd60bk",
+   "name": "Brother BTD60BK Original Black Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/btd60bk.jpg",
+   "stock": "BTD60BK",
+   "bro": null
+  },
+  {
+   "id": "btd100bk",
+   "name": "Brother BTD100BK Original Black Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/btd100bk.jpg",
+   "stock": "BTD100BK",
+   "bro": null
+  },
+  {
+   "id": "bt5000c",
+   "name": "Brother BT5000C Original Cyan Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/bt5000c.jpg",
+   "stock": "BT5000C",
+   "bro": null
+  },
+  {
+   "id": "bt5000m",
+   "name": "Brother BT5000M Original Magenta Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/bt5000m.jpg",
+   "stock": "BT5000M",
+   "bro": null
+  },
+  {
+   "id": "btd100m",
+   "name": "Brother BTD100M Original Magenta Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/btd100m.jpg",
+   "stock": "BTD100M",
+   "bro": null
+  },
+  {
+   "id": "btd100c",
+   "name": "Brother BTD100C Original Cyan Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/btd100c.jpg",
+   "stock": "BTD100C",
+   "bro": null
+  },
+  {
+   "id": "bt5000y",
+   "name": "Brother BT5000Y Original Yellow Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/bt5000y.jpg",
+   "stock": "BT5000Y",
+   "bro": null
+  },
+  {
+   "id": "btd100y",
+   "name": "Brother BTD100Y Original Yellow Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/btd100y.jpg",
+   "stock": "BTD100Y",
+   "bro": null
+  },
+  {
+   "id": "bt6000bk",
+   "name": "Brother BT6000BK Original Black Ink Bottle",
+   "brand": "Brother",
+   "cat": "Ink Bottles",
+   "fire": false,
+   "img": "img/p/bt6000bk.jpg",
+   "stock": "BT6000BK",
+   "bro": null
+  },
+  {
+   "id": "glink-wired-69",
+   "name": "G-Link GLM-69 LED USB Mouse",
+   "brand": "G-Link",
+   "cat": "Keyboards & Mice",
+   "fire": true,
+   "img": "img/p/glink-wired-69.jpg",
+   "stock": "GLINK-WIRED-69",
+   "bro": null
+  },
+  {
+   "id": "glink-transparent",
+   "name": "G-Link 2.5\" Transparent HDD Enclosure (USB)",
+   "brand": "G-Link",
+   "cat": "Laptop & PC Parts",
+   "fire": true,
+   "img": "img/p/glink-transparent.jpg",
+   "stock": "GLINK-TRANSPARENT",
+   "bro": null
+  },
+  {
+   "id": "lan-testor",
+   "name": "RJ45 / RJ11 LAN Cable Tester",
+   "brand": "Other / unbranded",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/lan-testor.jpg",
+   "stock": "Lan-Testor",
+   "bro": null
+  },
+  {
+   "id": "loose",
+   "name": "RJ45 Connectors",
+   "brand": "Other / unbranded",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/loose.jpg",
+   "stock": "LOOSE",
+   "bro": null
+  },
+  {
+   "id": "patch-cable-1-5-mtr",
+   "name": "Cat 5 LAN Patch Cable (1.5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/patch-cable-1-5-mtr.jpg",
+   "stock": "PATCH-CABLE-1.5-MTR",
+   "bro": null
+  },
+  {
+   "id": "patch-cable-5mtr",
+   "name": "Cat 5 LAN Patch Cable (5 m)",
+   "brand": "Other / unbranded",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/patch-cable-5mtr.jpg",
+   "stock": "PATCH-CABLE-5MTR",
+   "bro": null
+  },
+  {
+   "id": "patch-cable-3-mtr",
+   "name": "Cat 5 LAN Patch Cable (3 m)",
+   "brand": "Other / unbranded",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/patch-cable-3-mtr.jpg",
+   "stock": "PATCH-CABLE-3-MTR",
+   "bro": null
+  },
+  {
+   "id": "tp-link-cpe610",
+   "name": "TP-Link CPE610 Outdoor 5 GHz Wireless CPE",
+   "brand": "Tp-Link",
+   "cat": "Networking",
+   "fire": true,
+   "img": "img/p/tp-link-cpe610.jpg",
+   "stock": "TP-LINK-CPE610",
+   "bro": null
+  },
+  {
+   "id": "gl-p490",
+   "name": "Growlam GL-P490 A3 3-in-1 Laminator (Cutter + Corner Rounder)",
+   "brand": "Growlam",
+   "cat": "Office Machines",
+   "fire": true,
+   "img": "img/p/gl-p490.jpg",
+   "stock": "GL-P490",
+   "bro": null
+  },
+  {
+   "id": "gobbler-gs904cd",
+   "name": "Gobbler GS-904CD Paper Shredder",
+   "brand": "Gobbler",
+   "cat": "Office Machines",
+   "fire": false,
+   "img": "img/p/gobbler-gs904cd.jpg",
+   "stock": "GOBBLER-GS904CD",
+   "bro": null
+  },
+  {
+   "id": "gobbler-312-pl",
+   "name": "Gobbler 312 PL Pouch Laminator",
+   "brand": "Gobbler",
+   "cat": "Office Machines",
+   "fire": true,
+   "img": "img/p/gobbler-312-pl.jpg",
+   "stock": "GOBBLER-312-PL",
+   "bro": null
+  },
+  {
+   "id": "psf-300-mt",
+   "name": "Gobbler PFS-300 Impulse Bag Sealer (12\")",
+   "brand": "Gobbler",
+   "cat": "Office Machines",
+   "fire": true,
+   "img": "img/p/psf-300-mt.jpg",
+   "stock": "PSF-300-MT",
+   "bro": null
+  },
+  {
+   "id": "gb-sp-pos893-3-usb-lan",
+   "name": "Gobbler SP-POS893 3\" Receipt Printer (USB + LAN)",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/gb-sp-pos893-3-usb-lan.jpg",
+   "stock": "GB-SP-POS893-3-USB+LAN",
+   "bro": null
+  },
+  {
+   "id": "gb-sp-pos894-3-usb-bt",
+   "name": "Gobbler SP-POS894 3\" Receipt Printer (USB + Bluetooth)",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": true,
+   "img": "img/p/gb-sp-pos894-3-usb-bt.jpg",
+   "stock": "GB-SP-POS894-3-USB+BT",
+   "bro": null
+  },
+  {
+   "id": "gb-hop-e300-3-mobile-printer",
+   "name": "Gobbler HOP-E300 3\" Mobile Receipt Printer",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": true,
+   "img": "img/p/gb-hop-e300-3-mobile-printer.jpg",
+   "stock": "GB-HOP-E300-3-MOBILE-PRINTER",
+   "bro": null
+  },
+  {
+   "id": "gb-sp-pos891-3-usb",
+   "name": "Gobbler SP-POS891 3\" Receipt Printer (USB)",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/gb-sp-pos891-3-usb.jpg",
+   "stock": "GB-SP-POS891-3-USB",
+   "bro": null
+  },
+  {
+   "id": "gb-hop-h58-mobile-printer",
+   "name": "Gobbler HOP-H58 2\" Mobile Receipt Printer",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/gb-hop-h58-mobile-printer.jpg",
+   "stock": "GB-HOP-H58-MOBILE-PRINTER",
+   "bro": null
+  },
+  {
+   "id": "gobbler-gb-405a",
+   "name": "Gobbler GB-405A Cash Drawer",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": true,
+   "img": "img/p/gobbler-gb-405a.jpg",
+   "stock": "GOBBLER-GB-405A",
+   "bro": null
+  },
+  {
+   "id": "gb-hop-h58-usb-bt",
+   "name": "Gobbler HOP-H58 2\" Receipt Printer (USB + Bluetooth)",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/gb-hop-h58-usb-bt.jpg",
+   "stock": "GB-HOP-H58-USB+BT",
+   "bro": null
+  },
+  {
+   "id": "gb-sp-pos892-3-usb-lan",
+   "name": "Gobbler SP-POS892 3\" Receipt Printer (USB + LAN)",
+   "brand": "Gobbler",
+   "cat": "POS & Billing",
+   "fire": true,
+   "img": "img/p/gb-sp-pos892-3-usb-lan.jpg",
+   "stock": "GB-SP-POS892-3-USB+LAN",
+   "bro": null
+  },
+  {
+   "id": "mj2818d-orbit-scanner-neo",
+   "name": "Gobbler Orbit MJ2818D Neo 2D Desktop Barcode Scanner",
+   "brand": "Other / unbranded",
+   "cat": "POS & Billing",
+   "fire": true,
+   "img": "img/p/mj2818d-orbit-scanner-neo.jpg",
+   "stock": "MJ2818D-ORBIT-SCANNER-NEO",
+   "bro": null
+  },
+  {
+   "id": "brother-dcp-b7620dwb",
+   "name": "Brother DCP-B7620DWB Toner Box Laser All-in-One – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-b7620dwb.jpg",
+   "stock": "BROTHER-DCP-B7620DWB",
+   "bro": "brother-dcp-b7620dwb"
+  },
+  {
+   "id": "brother-dcp-b7600db",
+   "name": "Brother DCP-B7600DB Toner Box Laser All-in-One – Duplex",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-b7600db.jpg",
+   "stock": "BROTHER-DCP-B7600DB",
+   "bro": "brother-dcp-b7600db"
+  },
+  {
+   "id": "brother-dcp-b7640dwb",
+   "name": "Brother DCP-B7640DWB Toner Box Laser All-in-One – ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-b7640dwb.jpg",
+   "stock": "BROTHER-DCP-B7640DWB",
+   "bro": "brother-dcp-b7640dwb"
+  },
+  {
+   "id": "brother-mfc-t4500dw",
+   "name": "Brother MFC-T4500DW Ink Tank All-in-One – A3, Fax, ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-mfc-t4500dw.jpg",
+   "stock": "BROTHER-MFC-T4500DW",
+   "bro": "brother-mfc-t4500dw"
+  },
+  {
+   "id": "brother-hl-l2440dw",
+   "name": "Brother HL-L2440DW Mono Laser Printer – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-l2440dw.jpg",
+   "stock": "BROTHER-HL-L2440DW",
+   "bro": "brother-hl-l2440dw"
+  },
+  {
+   "id": "brother-dcp-l3560cdw",
+   "name": "Brother DCP-L3560CDW Colour LED All-in-One – ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-l3560cdw.jpg",
+   "stock": "BROTHER-DCP-L3560CDW",
+   "bro": null
+  },
+  {
+   "id": "brother-dcp-t230",
+   "name": "Brother DCP-T230 Ink Tank All-in-One",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-t230.jpg",
+   "stock": "BROTHER-DCP-T230",
+   "bro": "brother-dcp-t230"
+  },
+  {
+   "id": "brother-dcp-t730dw",
+   "name": "Brother DCP-T730DW Ink Tank All-in-One – ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-t730dw.jpg",
+   "stock": "BROTHER-DCP-T730DW",
+   "bro": null
+  },
+  {
+   "id": "brother-hl-b2100db",
+   "name": "Brother HL-B2100DB Toner Box Laser Printer – Duplex",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-b2100db.jpg",
+   "stock": "BROTHER-HL-B2100DB",
+   "bro": "brother-hl-b2100db"
+  },
+  {
+   "id": "brother-dcp-l2605dw",
+   "name": "Brother DCP-L2605DW Mono Laser All-in-One – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-l2605dw.jpg",
+   "stock": "BROTHER-DCP-L2605DW",
+   "bro": "brother-dcp-l2605dw"
+  },
+  {
+   "id": "brother-dcp-t830dw",
+   "name": "Brother DCP-T830DW Ink Tank All-in-One – ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-t830dw.jpg",
+   "stock": "BROTHER-DCP-T830DW",
+   "bro": "brother-dcp-t830dw"
+  },
+  {
+   "id": "brother-dcp-l5510dn",
+   "name": "Brother DCP-L5510DN Mono Laser All-in-One – ADF, Duplex, Network",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-l5510dn.jpg",
+   "stock": "BROTHER-DCP-L5510DN",
+   "bro": null
+  },
+  {
+   "id": "brother-hl-l2400d",
+   "name": "Brother HL-L2400D Mono Laser Printer – Duplex",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-l2400d.jpg",
+   "stock": "BROTHER-HL-L2400D",
+   "bro": null
+  },
+  {
+   "id": "brother-hl-l3220cdw",
+   "name": "Brother HL-L3220CDW Colour LED Printer – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-l3220cdw.jpg",
+   "stock": "BROTHER-HL-L3220CDW",
+   "bro": "brother-hl-l3220cdw"
+  },
+  {
+   "id": "brother-hl-l2460dn",
+   "name": "Brother HL-L2460DN Mono Laser Printer – Duplex, Network",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-l2460dn.jpg",
+   "stock": "BROTHER-HL-L2460DN",
+   "bro": null
+  },
+  {
+   "id": "brother-hl-t4000dw",
+   "name": "Brother HL-T4000DW Ink Tank Printer – A3, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-t4000dw.jpg",
+   "stock": "BROTHER-HL-T4000DW",
+   "bro": "brother-hl-t4000dw"
+  },
+  {
+   "id": "brother-hl-b2180dwb",
+   "name": "Brother HL-B2180DWB Toner Box Laser Printer – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-b2180dwb.jpg",
+   "stock": "BROTHER-HL-B2180DWB",
+   "bro": "brother-hl-b2180dwb"
+  },
+  {
+   "id": "brother-dcp-t530dw",
+   "name": "Brother DCP-T530DW Ink Tank All-in-One – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-t530dw.jpg",
+   "stock": "BROTHER-DCP-T530DW",
+   "bro": "brother-dcp-t530dw"
+  },
+  {
+   "id": "brother-hl-5210dn",
+   "name": "Brother HL-L5210DN Mono Laser Printer – Duplex, Network",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-5210dn.jpg",
+   "stock": "BROTHER-HL-5210DN",
+   "bro": "brother-hl-l5210dn"
+  },
+  {
+   "id": "brother-dcp-l2640dw",
+   "name": "Brother DCP-L2640DW Mono Laser All-in-One – ADF, Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-l2640dw.jpg",
+   "stock": "BROTHER-DCP-L2640DW",
+   "bro": "brother-dcp-l2640dw"
+  },
+  {
+   "id": "brother-dcp-l2680dw",
+   "name": "Brother DCP-L2680DW Mono Laser All-in-One – Duplex, Wi-Fi",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-dcp-l2680dw.jpg",
+   "stock": "BROTHER-DCP-L2680DW",
+   "bro": "brother-dcp-l2680dw"
+  },
+  {
+   "id": "brother-hl-5000d",
+   "name": "Brother HL-L5000D Mono Laser Printer – Duplex",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-hl-5000d.jpg",
+   "stock": "BROTHER-HL-5000D",
+   "bro": "brother-hl-l5000d"
+  },
+  {
+   "id": "brother-mfc-l2701d",
+   "name": "Brother MFC-L2701D Mono Laser All-in-One – Fax, ADF, Duplex",
+   "brand": "Brother",
+   "cat": "Printers",
+   "fire": false,
+   "img": "img/p/brother-mfc-l2701d.jpg",
+   "stock": "BROTHER-MFC-L2701D",
+   "bro": "brother-mfc-l2701d"
+  },
+  {
+   "id": "tvs-champ-keyboard",
+   "name": "TVS-E Champ Wired Keyboard",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-champ-keyboard.jpg",
+   "stock": "TVS-CHAMP-KEYBOARD",
+   "bro": "tvse-champ"
+  },
+  {
+   "id": "tvs-champ-hd",
+   "name": "TVS-E Champ Heavy Duty Keyboard",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-champ-hd.jpg",
+   "stock": "TVS-CHAMP-HD",
+   "bro": null
+  },
+  {
+   "id": "tvs-gold-prime",
+   "name": "TVS-E Gold Prime Mechanical Keyboard",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-gold-prime.jpg",
+   "stock": "TVS-GOLD-PRIME",
+   "bro": "tvse-gold-prime"
+  },
+  {
+   "id": "tvs-platina-combo-kbd",
+   "name": "TVS-E Gold Platina Wireless Mechanical Combo",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-platina-combo-kbd.jpg",
+   "stock": "TVS-PLATINA-COMBO-KBD",
+   "bro": null
+  },
+  {
+   "id": "tvs-kmc-105-wireless-combo",
+   "name": "TVS-E KMC-105 Wireless Keyboard + Mouse Combo",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-kmc-105-wireless-combo.jpg",
+   "stock": "TVS-KMC-105-WIRELESS-COMBO",
+   "bro": "tvse-kmc-105"
+  },
+  {
+   "id": "tvs-mm-kb-mouse",
+   "name": "TVS-E Champ Executive Multimedia Combo",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-mm-kb-mouse.jpg",
+   "stock": "TVS-MM-KB-MOUSE",
+   "bro": null
+  }
+ ],
+ "brochures": [
+  {
+   "slug": "brother-ads-3100",
+   "brand": "Brother",
+   "model": "ADS-3100",
+   "desc": "Desktop Document Scanner, Duplex",
+   "mb": 1.0,
+   "stock": false
+  },
+  {
+   "slug": "brother-ads-4300n",
+   "brand": "Brother",
+   "model": "ADS-4300N",
+   "desc": "Desktop Document Scanner",
+   "mb": 7.0,
+   "stock": false
+  },
+  {
+   "slug": "brother-dcp-b7600db",
+   "brand": "Brother",
+   "model": "DCP-B7600DB",
+   "desc": "Toner Box Laser All-in-One",
+   "mb": 1.2,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-b7620dwb",
+   "brand": "Brother",
+   "model": "DCP-B7620DWB",
+   "desc": "Toner Box Laser All-in-One, Duplex, Wi-Fi",
+   "mb": 2.2,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-b7640dwb",
+   "brand": "Brother",
+   "model": "DCP-B7640DWB",
+   "desc": "Toner Box Laser All-in-One, Wi-Fi, ADF",
+   "mb": 1.5,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-l2605dw",
+   "brand": "Brother",
+   "model": "DCP-L2605DW",
+   "desc": "Mono Laser All-in-One, Duplex, Wi-Fi",
+   "mb": 5.5,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-l2640dw",
+   "brand": "Brother",
+   "model": "DCP-L2640DW",
+   "desc": "Mono Laser All-in-One, ADF, Duplex, Wi-Fi",
+   "mb": 1.2,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-l2680dw",
+   "brand": "Brother",
+   "model": "DCP-L2680DW",
+   "desc": "Mono Laser All-in-One, Duplex, Wi-Fi",
+   "mb": 1.9,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-l5660dn",
+   "brand": "Brother",
+   "model": "DCP-L5660DN",
+   "desc": "Mono Laser All-in-One (Business)",
+   "mb": 6.8,
+   "stock": false
+  },
+  {
+   "slug": "brother-dcp-t230",
+   "brand": "Brother",
+   "model": "DCP-T230",
+   "desc": "Ink Tank All-in-One",
+   "mb": 3.3,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-t430w",
+   "brand": "Brother",
+   "model": "DCP-T430W",
+   "desc": "Ink Tank All-in-One, Wi-Fi",
+   "mb": 3.2,
+   "stock": false
+  },
+  {
+   "slug": "brother-dcp-t530dw",
+   "brand": "Brother",
+   "model": "DCP-T530DW",
+   "desc": "Ink Tank All-in-One, Duplex, Wi-Fi",
+   "mb": 3.3,
+   "stock": true
+  },
+  {
+   "slug": "brother-dcp-t830dw",
+   "brand": "Brother",
+   "model": "DCP-T830DW",
+   "desc": "Ink Tank All-in-One, ADF, Duplex, Wi-Fi",
+   "mb": 3.2,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-b2100db",
+   "brand": "Brother",
+   "model": "HL-B2100DB",
+   "desc": "Toner Box Laser Printer",
+   "mb": 1.3,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-b2180dwb",
+   "brand": "Brother",
+   "model": "HL-B2180DWB",
+   "desc": "Toner Box Laser Printer, Wi-Fi",
+   "mb": 1.2,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-l2440dw",
+   "brand": "Brother",
+   "model": "HL-L2440DW",
+   "desc": "Mono Laser Printer, Duplex, Wi-Fi",
+   "mb": 1.1,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-l2460dw",
+   "brand": "Brother",
+   "model": "HL-L2460DW",
+   "desc": "Mono Laser Printer, Duplex, Wi-Fi",
+   "mb": 0.9,
+   "stock": false
+  },
+  {
+   "slug": "brother-hl-l3220cdw",
+   "brand": "Brother",
+   "model": "HL-L3220CDW",
+   "desc": "Colour LED Printer, Duplex, Wi-Fi",
+   "mb": 1.1,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-l3280cdw",
+   "brand": "Brother",
+   "model": "HL-L3280CDW",
+   "desc": "Colour LED Printer, Duplex, Wi-Fi, Touchscreen",
+   "mb": 0.9,
+   "stock": false
+  },
+  {
+   "slug": "brother-hl-l5000d",
+   "brand": "Brother",
+   "model": "HL-L5000D",
+   "desc": "Mono Laser Printer (Business), Duplex",
+   "mb": 1.0,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-l5210dn",
+   "brand": "Brother",
+   "model": "HL-L5210DN",
+   "desc": "Mono Laser Printer (Business), Duplex, Network",
+   "mb": 0.6,
+   "stock": true
+  },
+  {
+   "slug": "brother-hl-t4000dw",
+   "brand": "Brother",
+   "model": "HL-T4000DW",
+   "desc": "A3 Ink Tank Printer, Duplex, Wi-Fi",
+   "mb": 1.7,
+   "stock": true
+  },
+  {
+   "slug": "brother-mfc-l2701d",
+   "brand": "Brother",
+   "model": "MFC-L2701D",
+   "desc": "Mono Laser All-in-One with Fax",
+   "mb": 1.4,
+   "stock": true
+  },
+  {
+   "slug": "brother-mfc-l2701dw",
+   "brand": "Brother",
+   "model": "MFC-L2701DW",
+   "desc": "Mono Laser All-in-One with Fax, Wi-Fi",
+   "mb": 1.7,
+   "stock": false
+  },
+  {
+   "slug": "brother-mfc-l5915dw",
+   "brand": "Brother",
+   "model": "MFC-L5915DW",
+   "desc": "Mono Laser All-in-One (Business), Fax, Wi-Fi",
+   "mb": 9.1,
+   "stock": false
+  },
+  {
+   "slug": "brother-mfc-t4500dw",
+   "brand": "Brother",
+   "model": "MFC-T4500DW",
+   "desc": "A3 Ink Tank All-in-One with Fax, ADF, Duplex, Wi-Fi",
+   "mb": 2.7,
+   "stock": true
+  },
+  {
+   "slug": "brother-mfc-t930dw",
+   "brand": "Brother",
+   "model": "MFC-T930DW",
+   "desc": "Ink Tank All-in-One with Fax, Wi-Fi",
+   "mb": 3.3,
+   "stock": false
+  },
+  {
+   "slug": "brother-new-range",
+   "brand": "Brother",
+   "model": "New Range",
+   "desc": "Brother full range brochure",
+   "mb": 1.0,
+   "stock": false
+  },
+  {
+   "slug": "tvse-champ",
+   "brand": "TVS-E",
+   "model": "Champ",
+   "desc": "Wired Membrane Keyboard",
+   "mb": 0.2,
+   "stock": true
+  },
+  {
+   "slug": "tvse-gold-prime",
+   "brand": "TVS-E",
+   "model": "Gold Prime",
+   "desc": "Mechanical Keyboard, Dust Resistant",
+   "mb": 2.3,
+   "stock": true
+  },
+  {
+   "slug": "tvse-kmc-105",
+   "brand": "TVS-E",
+   "model": "KMC-105",
+   "desc": "Wireless Keyboard + Mouse Combo",
+   "mb": 0.3,
+   "stock": true
+  }
+ ]
+}
