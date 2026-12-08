@@ -7,7 +7,7 @@
 .sl-head h1{font-weight:800;font-stretch:112%;font-size:clamp(26px,5vw,40px);line-height:1.1;margin:8px 0 6px}
 .sl-head p{margin:0;color:#d6e4fa}
 .sl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sl-meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
-.price{font-size:20px;font-weight:800;color:var(--blue-d)}.price small{font-size:12px;color:var(--mute);font-weight:500}
+.price{font-size:20px;font-weight:800;color:var(--blue-d)}.pw{font-size:14px;color:var(--ink)}.pm{font-size:13px;color:var(--mute)}.price small{font-size:12px;color:var(--mute);font-weight:500}
 .ask{font-weight:700;color:var(--mute)}
 .qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
 .qty output{min-width:26px;text-align:center;font-weight:700}
@@ -32,20 +32,20 @@ const app=document.getElementById("app");let D=null,Q={};
 function tap(item){try{navigator.sendBeacon(API+"/l/"+id+"/tap",new Blob([JSON.stringify({item})],{type:"application/json"}))}catch(e){}}
 function wa(t){return "https://wa.me/"+(D?.wa||"919417173298")+"?text="+encodeURIComponent(t)}
 function basket(){const L=D.items.filter(x=>Q[x.id]>0);const b=document.getElementById("basket");b.classList.toggle("on",L.length>0);
-  if(!L.length)return;const tot=L.reduce((s,x)=>s+(x.price||0)*Q[x.id],0);
-  document.getElementById("bsum").textContent=L.length+" item"+(L.length>1?"s":"")+(tot&&D.mode==="price"?" · "+inr(tot)+(D.aud==="dealer"?" + GST":""):"");
-  const t="Hello Abhi Sales, order from list "+id+(D.to?" ("+D.to+")":"")+":\n"+L.map(x=>"• "+x.n+" × "+Q[x.id]+(x.price?" @ "+inr(x.price):"")).join("\n");
+  if(!L.length)return;const tot=L.reduce((s,x)=>s+(x.price||0)*Q[x.id],0);const totg=Math.round(tot*(1+D.gst/100));
+  document.getElementById("bsum").textContent=L.length+" item"+(L.length>1?"s":"")+(tot&&D.mode==="price"?" · "+inr(totg)+" with GST":"");
+  const t="Hello Abhi Sales, order from list "+id+(D.to?" ("+D.to+")":"")+":\n"+L.map(x=>"• "+x.n+" × "+Q[x.id]+(x.price?" @ "+inr(x.price)+" + GST":"")).join("\n")+(tot?"\nTotal: "+inr(tot)+" + GST = "+inr(totg):"");
   document.getElementById("bsend").href=wa(t)}
 function render(){
   const p=D.mode==="price";
   app.innerHTML=`<section class="sl-head"><div class="wrap"><p>${D.to?"Prepared for "+esc(D.to):"Prepared by Abhi Sales"}</p><h1>${p?(D.aud==="dealer"?"Dealer price list":"Special prices for you"):"Products for you"}</h1>
-  ${D.note?`<p>${esc(D.note)}</p>`:""}<div class="sl-meta"><span>${D.items.length} items</span><span>Valid till ${day(D.expires)}</span>${p&&D.aud==="dealer"?"<span>Rates + GST extra</span>":""}</div></div></section>
+  ${D.note?`<p>${esc(D.note)}</p>`:""}<div class="sl-meta"><span>${D.items.length} items</span><span>Valid till ${day(D.expires)}</span>${p?"<span>Basic price + GST "+D.gst+"%</span>":""}</div></div></section>
   <main class="wrap" style="padding-top:22px"><p class="head" style="display:block;color:var(--mute)">Set the quantity on any item and send your order in one WhatsApp message, or tap Order on a single item.</p><div class="grid">${D.items.map(x=>`
   <article class="item"><div class="ph"><img src="/${esc(x.img)}" alt="${esc(x.n)}" loading="lazy"></div><div class="bd">
   <span class="brand">${esc(x.b==="Other / unbranded"?"":x.b)}</span><h3>${esc(x.n)}</h3>
-  <div>${x.price?`<span class="price">${inr(x.price)}${D.aud==="dealer"?" <small>+ GST</small>":""}</span>`:`<span class="ask">Ask price</span>`}</div>
+  <div>${x.price?`<div class="price">${inr(x.price)} <small>basic</small></div><div class="pw">With GST (${D.gst}%): <b>${inr(Math.round(x.price*(1+D.gst/100)))}</b></div>${x.mrp?`<div class="pm">MRP ${inr(x.mrp)}</div>`:""}`:`<span class="ask">Ask price</span>`}</div>
   <div class="acts" style="justify-content:space-between"><div class="qty" data-id="${esc(x.id)}"><button aria-label="Less">−</button><output>${Q[x.id]||0}</output><button aria-label="More">+</button></div>
-  <a class="btn sm wa" data-tap="${esc(x.id)}" href="${wa("Hello Abhi Sales, from list "+id+": "+x.n+(x.price?" @ "+inr(x.price):" — please share price"))}" target="_blank" rel="noopener">Order</a></div>
+  <a class="btn sm wa" data-tap="${esc(x.id)}" href="${wa("Hello Abhi Sales, from list "+id+": "+x.n+(x.price?" @ "+inr(x.price)+" + GST":" — please share price"))}" target="_blank" rel="noopener">Order</a></div>
   ${x.bro?`<a class="doc" style="font-size:14px;font-weight:600;color:var(--blue)" href="/b/${esc(x.bro)}/">Brochure</a>`:""}</div></article>`).join("")}</div>
   <p class="addr" style="color:var(--mute);font-size:14px;margin:26px 0">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298<br>Subject to stock. This list is valid till ${day(D.expires)}.</p></main>`;
   app.querySelectorAll(".qty").forEach(q=>{const [m,o,pl]=q.children;const k=q.dataset.id;

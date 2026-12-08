@@ -167,8 +167,10 @@ body{padding-bottom:110px}
 .li input[type=checkbox]{width:22px;height:22px}
 .li img{width:56px;height:56px;object-fit:contain}
 .li b{font-size:14px;font-weight:600;line-height:1.3;display:block}.li small{color:var(--mute);font-size:12px}
+.li .wg{display:block;color:var(--blue-d);font-weight:600;font-size:12px}
 .li .pr{height:42px;width:100%;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:15px;text-align:right}
-@media (max-width:520px){.li{grid-template-columns:26px 44px minmax(0,1fr);}.li img{width:44px;height:44px}.li .pr{grid-column:3}}
+@media (max-width:520px){.li{grid-template-columns:26px 44px minmax(0,1fr);}.li img{width:44px;height:44px}.li .wg{display:block;color:var(--blue-d);font-weight:600;font-size:12px}
+.li .pr{grid-column:3}}
 .tray{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(13,27,51,.08);padding:12px 0;z-index:25}
 .tray .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tray b{margin-right:auto}
@@ -195,11 +197,13 @@ function login(msg){app.innerHTML=`<div class="panel" style="max-width:420px;mar
 $("#tray").hidden=true;$("#go").onclick=async()=>{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("#pin").value})});const d=await r.json();
  if(!r.ok)return login(d.error||"Wrong PIN");T=d.token;NAME=d.name;try{localStorage.setItem("as.tok",T);localStorage.setItem("as.name",NAME)}catch(e){}load()};
  $("#pin").onkeydown=e=>{if(e.key==="Enter")$("#go").click()}}
-const price=(id)=>{const e=edits[id+"|"+aud];if(e!==undefined)return e;const x=P[id];return aud==="dealer"?x.dlr:x.cus};
+const GSTR=()=>(+($("#gst")?.value)||18)/100;
+const price=(id)=>{const e=edits[id+"|"+aud];if(e!==undefined)return e;const x=P[id];return aud==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null)};
+const withG=v=>v?Math.round(v*(1+GSTR())):null;
 async function load(){const r=await fetch(API+"/prices",{headers:H()});if(r.status===401)return login("Please log in again.");P=await r.json();$("#who").textContent=NAME;ui()}
 function shown(){const q=f.q.toLowerCase();const g=GROUPS.find(x=>x[0]===f.g);return Object.entries(P).filter(([id,x])=>(!g||g[1](x))&&(!q||(x.n+" "+x.b).toLowerCase().includes(q)))}
 function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share products</h2><p style="color:var(--mute);margin:4px 0 14px">Pick items, then create a temporary link or a clickable PDF for a dealer or customer.</p>
-<div class="row"><label class="f">Send to (name)<input id="to" placeholder="e.g. Sharma Computers"></label><label class="f">Link valid for<select id="days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></label></div>
+<div class="row"><label class="f">Send to (name)<input id="to" placeholder="e.g. Sharma Computers"></label><label class="f" style="flex:0 1 110px">GST %<input id="gst" inputmode="decimal" value="18"></label><label class="f">Link valid for<select id="days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></label></div>
 <div class="row" style="margin-top:12px"><div class="seg" id="aud"><button data-v="dealer" aria-pressed="true">Dealer</button><button data-v="customer" aria-pressed="false">Customer</button></div>
 <div class="seg" id="mode"><button data-v="price" aria-pressed="true">With price</button><button data-v="ask" aria-pressed="false">Ask price</button></div></div>
 <label class="f" style="margin-top:12px">Note on top (optional)<input id="note" placeholder="e.g. Year-end rates, valid while stock lasts"></label></div>
@@ -215,14 +219,14 @@ function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share
  $("#selall").onclick=()=>{shown().forEach(([id])=>sel.add(id));list()};$("#clr").onclick=()=>{sel.clear();list()};
  list();links()}
 function list(){const L=shown();$("#list").innerHTML=L.map(([id,x])=>{const p=price(id);return `<label class="li${sel.has(id)?" on":""}"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}>
-<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}</small></span>
-${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Price" value="${p??""}" aria-label="${aud} price">`:"<span></span>"}</label>`}).join("")||"<p>No items.</p>";
+<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${p?"With GST "+inr(withG(p)):""}</small>`:""}</span>
+${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Basic price" value="${p??""}" aria-label="${aud} basic price">`:"<span></span>"}</label>`}).join("")||"<p>No items.</p>";
  $("#list").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);c.closest(".li").classList.toggle("on",c.checked);tray()});
- $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null});tray()}
+ $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.textContent=edits[i.dataset.p+"|"+aud]?"With GST "+inr(withG(edits[i.dataset.p+"|"+aud])):""});tray()}
 function tray(){$("#tray").hidden=!sel.size;$("#cnt").textContent=sel.size+" selected"}
-function payload(){return {to:$("#to").value.trim(),days:+$("#days").value,aud,mode,note:$("#note").value.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null}))}}
-async function remember(){for(const k in edits){const [id,a]=k.split("|");const v=edits[k];const x=P[id];if(v==null)continue;if((a==="dealer"?x.dlr:x.cus)===v)continue;
-  await fetch(API+"/prices",{method:"POST",headers:H(),body:JSON.stringify({id,[a==="dealer"?"dlr":"cus"]:v})});x[a==="dealer"?"dlr":"cus"]=v}}
+function payload(){return {to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null}))}}
+async function remember(){for(const k in edits){const [id,a]=k.split("|");const v=edits[k];const x=P[id];if(v==null)continue;if((a==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null))===v)continue;
+  const sv=a==="dealer"?v:withG(v);await fetch(API+"/prices",{method:"POST",headers:H(),body:JSON.stringify({id,[a==="dealer"?"dlr":"cus"]:sv})});x[a==="dealer"?"dlr":"cus"]=sv}}
 $("#mklink").onclick=async()=>{const b=payload();if(mode==="price"){const miss=b.items.filter(x=>!x.price).length;if(miss&&!confirm(miss+" item(s) have no price and will show 'Ask price'. Continue?"))return}
  $("#mklink").disabled=true;try{await remember();const r=await fetch(API+"/links",{method:"POST",headers:H(),body:JSON.stringify(b)});const d=await r.json();if(r.status===401)return login("Please log in again.");if(!r.ok)throw new Error(d.error);
  const msg=`*Abhi Sales, Bathinda*\n${b.to?"Dear "+b.to+", here":"Here"} is your ${mode==="price"?(aud==="dealer"?"dealer price list":"price list"):"product list"} (${b.items.length} items), valid till ${new Date(d.expires).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}:\n${d.url}`;
@@ -241,7 +245,7 @@ $("#mkpdf").onclick=async()=>{const b=payload();const {jsPDF}=window.jspdf;const
    doc.setFontSize(10);doc.text((b.to?"For: "+b.to:"")+(pg?"   Page "+pg:""),W-12,15,{align:"right"});doc.text(new Date().toLocaleDateString("en-IN"),W-12,22,{align:"right"});
    doc.setFillColor(0,160,227);doc.rect(0,30,W/4,1.6,"F");doc.setFillColor(230,0,126);doc.rect(W/4,30,W/4,1.6,"F");doc.setFillColor(255,213,0);doc.rect(W/2,30,W/4,1.6,"F");doc.setFillColor(13,27,51);doc.rect(3*W/4,30,W/4,1.6,"F")};
  const foot=()=>{doc.setTextColor(90,104,128);doc.setFontSize(9);doc.text("ABHI SALES, MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda  |  Call/WhatsApp 94171-73298  |  abhisales.shop",W/2,Hh-8,{align:"center"});
-   if(mode==="price"&&aud==="dealer")doc.text("Rates + GST extra. Subject to stock.",W/2,Hh-13,{align:"center"});doc.link(0,Hh-12,W,8,{url:"https://abhisales.shop/"})};
+   if(mode==="price")doc.text("Basic price + GST = price with GST. Subject to stock.",W/2,Hh-13,{align:"center"});doc.link(0,Hh-12,W,8,{url:"https://abhisales.shop/"})};
  const items=b.items;const cols=2,rows=4,cw=(W-24-8)/2,ch=56;let pg=1;head(pg);
  if(b.note){doc.setTextColor(13,27,51);doc.setFontSize(11);doc.text(b.note,12,40)}
  for(let i=0;i<items.length;i++){const k=i%(cols*rows);if(i&&k===0){foot();doc.addPage();pg++;head(pg)}
@@ -249,8 +253,10 @@ $("#mkpdf").onclick=async()=>{const b=payload();const {jsPDF}=window.jspdf;const
    doc.setDrawColor(223,229,238);doc.setFillColor(255,255,255);doc.roundedRect(x,y,cw,ch,3,3,"FD");
    try{const im=await dataURL("/"+it.img);doc.addImage(im,"JPEG",x+3,y+4,40,40)}catch(e){}
    doc.setTextColor(13,27,51);doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.text(doc.splitTextToSize(it.n,cw-50).slice(0,3),x+47,y+10);
-   doc.setFont("helvetica","bold");doc.setFontSize(14);doc.setTextColor(8,47,102);
-   doc.text(items[i].price?rs(items[i].price)+(aud==="dealer"?" + GST":""):"Ask price",x+47,y+33);
+   const pr=items[i].price;doc.setTextColor(8,47,102);
+   if(pr){doc.setFont("helvetica","bold");doc.setFontSize(12.5);doc.text("Basic "+rs(pr),x+47,y+25);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(13,27,51);
+     doc.text("With GST ("+b.gst+"%): "+rs(Math.round(pr*(1+b.gst/100))),x+47,y+31);if(it.mrp){doc.setTextColor(90,104,128);doc.text("MRP: "+rs(it.mrp),x+47,y+36)}}
+   else{doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Ask price",x+47,y+32)}
    doc.setFillColor(18,140,75);doc.roundedRect(x+47,y+40,cw-52,10,5,5,"F");doc.setTextColor(255);doc.setFontSize(10);doc.text("Order on WhatsApp",x+47+(cw-52)/2,y+46.5,{align:"center"});
    doc.link(x+47,y+40,cw-52,10,{url:"https://wa.me/919417173298?text="+encodeURIComponent("Hello Abhi Sales, I want to order: "+it.n+(items[i].price?" @ "+rs(items[i].price):""))});
    doc.setFont("helvetica","normal")}
