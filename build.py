@@ -1,7 +1,7 @@
 """Build the Abhi Sales website from data.json (items, brochures) + offers.json.
 python3 build.py → index.html, b/<slug>/ (brochure short links with preview), o/<slug>/ (offer pages)"""
 import json, os, html, urllib.parse
-SITE = "https://sanjeevgdb.github.io/abhisales/"
+SITE = "https://abhisales.shop/"
 WA = "919417173298"
 D = json.load(open("data.json")); O = json.load(open("offers.json"))
 e = lambda s: html.escape(str(s or ""), quote=True)
