@@ -1089,6 +1089,66 @@
    "img": "img/p/tvs-speed-40-star.jpg",
    "stock": "TVS-SPEED-40-STAR",
    "bro": null
+  },
+  {
+   "id": "tvs-2-25-thermal-roll-30-mtr",
+   "name": "TVS-E 2.25\" Thermal Paper Roll (30 m)",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-2-25-thermal-roll-30-mtr.jpg",
+   "stock": "TVS-2.25-THERMAL-ROLL-30-MTR",
+   "bro": null
+  },
+  {
+   "id": "tvs-3-inch-thermal-roll-40-mtr",
+   "name": "TVS-E 3\" Thermal Paper Roll (40 m)",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-3-inch-thermal-roll-40-mtr.jpg",
+   "stock": "TVS-3-INCH-THERMAL-ROLL-40-MTR",
+   "bro": null
+  },
+  {
+   "id": "tvs-80-col-printer-ribbon",
+   "name": "TVS-E Dot Magic 80-Column Printer Ribbon",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-80-col-printer-ribbon.jpg",
+   "stock": "TVS-80-COL.PRINTER-RIBBON",
+   "bro": null
+  },
+  {
+   "id": "tvs-80-col-printer-ribbon-ib",
+   "name": "TVS-E Inkbank 80-Column Printer Ribbon",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-80-col-printer-ribbon-ib.jpg",
+   "stock": "TVS-80-COL.PRINTER-RIBBON-IB",
+   "bro": null
+  },
+  {
+   "id": "tvs-ribbon-rp-45",
+   "name": "TVS-E RP-45 Ribbon Cartridge",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-ribbon-rp-45.jpg",
+   "stock": "TVS-RIBBON-RP-45",
+   "bro": null
+  },
+  {
+   "id": "tvs-champ-hd-s",
+   "name": "TVS-E Champ HD-S Heavy Duty USB Keyboard",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-champ-hd-s.jpg",
+   "stock": "TVS-CHAMP-HD-S",
+   "bro": null
   }
  ],
  "brochures": [
