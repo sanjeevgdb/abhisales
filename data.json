@@ -1149,6 +1149,16 @@
    "img": "img/p/tvs-champ-hd-s.jpg",
    "stock": "TVS-CHAMP-HD-S",
    "bro": null
+  },
+  {
+   "id": "tvs-bs-i201s-wl",
+   "name": "TVS-E BS-i201s WL Wireless 2D Barcode Scanner",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-bs-i201s-wl.jpg",
+   "stock": "TVS-2D-BS-i201G-WL",
+   "bro": null
   }
  ],
  "brochures": [
