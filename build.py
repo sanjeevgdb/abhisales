@@ -45,7 +45,7 @@ bros = "".join(f'<a class="bro" href="b/{e(b["slug"])}/"><img src="img/b/{e(b["s
 
 def brand_pill(name, f):
     p = f"img/brands/{f}.png"
-    return f'<span><img src="{p}" alt="{e(name)}" height="26" style="height:26px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
+    return f'<span><img src="{p}" alt="{e(name)}" height="28" style="height:28px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
 BRANDS = brand_pill("Brother", "brother") + brand_pill("TVS-E", "tvse")
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abhi Sales, Bathinda · Brother & TVS-E printers, toner, keyboards, POS</title>
