@@ -43,6 +43,10 @@ def offer(o):
 offers = "".join(offer(o) for o in O if not o.get("fire")); fire_offers = "".join(offer(o) for o in O if o.get("fire"))
 bros = "".join(f'<a class="bro" href="b/{e(b["slug"])}/"><img src="img/b/{e(b["slug"])}.jpg" alt="{e(b["brand"])} {e(b["model"])} brochure" loading="lazy"><div><b>{e(b["brand"])} {e(b["model"])}</b><small>{e(b["desc"])}</small></div></a>' for b in sorted(D["brochures"], key=lambda b: (not b["stock"], b["brand"] != "TVS-E")))
 
+def brand_pill(name, f):
+    p = f"img/brands/{f}.png"
+    return f'<span><img src="{p}" alt="{e(name)}" height="26" style="height:26px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
+BRANDS = brand_pill("Brother", "brother") + brand_pill("TVS-E", "tvse")
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abhi Sales, Bathinda · Brother & TVS-E printers, toner, keyboards, POS</title>
 <meta name="description" content="Abhi Sales, Bathinda: Authorised Distributor of Brother and TVS-E. Printers, original toner and ink, keyboards, receipt printers and billing machines. Call or WhatsApp 94171-73298.">
@@ -52,12 +56,13 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="cmyk"></div>
 <header class="bar"><div class="wrap"><a class="logo" href="#top"><img src="img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
-<a class="btn wa" href="{e(wa("Hello Abhi Sales"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
+<a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <section class="hero" id="top"><div class="wrap">
-<div><span class="dist"><i><b style="background:var(--c)"></b><b style="background:var(--m)"></b><b style="background:var(--y)"></b><b style="background:var(--k)"></b></i>Authorised Distributor of Brother and TVS-E</span>
+<div><span class="dist"><i><b style="background:var(--c)"></b><b style="background:var(--m)"></b><b style="background:var(--y)"></b><b style="background:var(--k)"></b></i>Authorised Distributor</span>
+<div class="brands" aria-label="Brands">{BRANDS}</div>
 <h1>Printers, ink and billing machines for Bathinda</h1>
 <p class="lead">Genuine Brother printers and supplies, TVS-E keyboards, receipt printers and office machines for shops, offices and dealers. Tell us what you need on WhatsApp and get a price quickly.</p>
-<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#catalogue">See products</a></div>
+<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
 <div class="facts"><div><b>{len(D["items"])}</b>products in stock</div><div><b>{len(D["brochures"])}</b>brochures to download</div><div><b>Dealers</b>welcome, ask for rates</div></div></div>
 <div class="stage" aria-hidden="true"><div class="disc"></div>
 <img class="s-print" src="img/hero/brother-dcp-b7620dwb.png" alt=""><img class="s-pos" src="img/hero/gb-sp-pos893-3-usb-lan.png" alt="">
@@ -83,9 +88,10 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <script>
 const g=document.getElementById('grid'),q=document.getElementById('q'),em=document.getElementById('empty');let f='';
 function run(){{const s=q.value.trim().toLowerCase();let n=0;for(const c of g.children){{const ok=(!f||c.dataset.cat===f)&&(!s||c.dataset.name.includes(s));c.hidden=!ok;if(ok)n++}}em.hidden=n>0}}
-function setF(k){{f=k;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));run()}}
+function setF(k){{f=k;document.querySelectorAll('.chip').forEach(b=>{{b.setAttribute('aria-pressed',b.dataset.f===k);if(b.dataset.f===k&&k)b.scrollIntoView({{inline:'center',block:'nearest'}})}});run()}}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setF(b.dataset.f));q.oninput=run;
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setF(a.dataset.go)));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',ev=>{{ev.preventDefault();q.value='';setF(a.dataset.go);document.getElementById('catalogue').scrollIntoView({{behavior:'smooth'}});history.replaceState(null,'','#'+a.dataset.go)}}));
+const h=location.hash.slice(1);if(document.querySelector('.chip[data-f="'+h+'"]')&&h){{setF(h);document.getElementById('catalogue').scrollIntoView()}}
 </script></body></html>'''
 open("index.html", "w").write(page)
 
