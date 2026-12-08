@@ -5,7 +5,13 @@ SITE = "https://abhisales.shop/"
 WA = "919417173298"
 D = json.load(open("data.json")); O = json.load(open("offers.json"))
 e = lambda s: html.escape(str(s or ""), quote=True)
-def wa(t): return f"https://wa.me/{WA}?text=" + urllib.parse.quote(t)
+BEACON = "<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"7e135fe3ff0a49e984707b14c1d513da\"}'></script>"
+GO = {}
+def wa(t, tag=None):
+    """WhatsApp link. With a tag, it goes through /go/<tag>/ so Web Analytics counts the enquiry, then opens WhatsApp."""
+    u = f"https://wa.me/{WA}?text=" + urllib.parse.quote(t)
+    if not tag: return u
+    GO[tag] = u; return f"/go/{tag}/"
 IG = "https://www.instagram.com/abhisales.official/"; FB = "https://www.facebook.com/111514514342219"
 MAP = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote("Abhi Sales, Arya Nagar, Amrik Singh Road, Bathinda")
 SVG_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>'
@@ -33,13 +39,13 @@ def item(i, k=None):
     tag = '<span class="tag">Clearance</span>' if i["fire"] else ""
     br = "" if i["brand"] == "Other / unbranded" else f'<span class="brand">{e(i["brand"])}</span>'
     return f'''<article class="item" data-cat="{e(k or "")}" data-name="{e((i["name"]+" "+i["brand"]).lower())}"><div class="ph"><img src="{e(i["img"])}" alt="{e(i["name"])}" loading="lazy" width="520" height="520">{tag}</div>
-<div class="bd">{br}<h3>{e(i["name"])}</h3><div class="acts"><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"]))}" target="_blank" rel="noopener">Ask price</a>{doc}</div></div></article>'''
+<div class="bd">{br}<h3>{e(i["name"])}</h3><div class="acts"><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener">Ask price</a>{doc}</div></div></article>'''
 tiles = "".join(f'<a class="cat" href="#catalogue" data-go="{k}"><img src="{img}" alt="" loading="lazy" width="200" height="200"><b>{e(lab)}</b><small>{e(sh)}</small></a>' for k, lab, sh, t, img in CATS)
 tiles += f'<a class="cat fire" href="#clearance"><img src="img/p/psf-300-mt.jpg" alt="" loading="lazy" width="200" height="200"><b>Clearance deals</b><small>{len(fire)} items at clearance prices</small></a>'
 chips = '<button class="chip" data-f="" aria-pressed="true">All</button>' + "".join(f'<button class="chip" data-f="{k}" aria-pressed="false">{e(lab)}</button>' for k, lab, *_ in CATS)
 def offer(o):
     return f'''<article class="offer"><a href="o/{e(o["slug"])}/"><img src="img/offers/{e(o["slug"])}.jpg" alt="{e(o["title"])}" loading="lazy" width="1080" height="1350"></a>
-<div><h3>{e(o["title"])}</h3><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, I saw your offer: " + o["title"]))}" target="_blank" rel="noopener">Enquire</a></div></article>'''
+<div><h3>{e(o["title"])}</h3><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, I saw your offer: " + o["title"], "o-" + o["slug"]))}" target="_blank" rel="noopener">Enquire</a></div></article>'''
 offers = "".join(offer(o) for o in O if not o.get("fire")); fire_offers = "".join(offer(o) for o in O if o.get("fire"))
 bros = "".join(f'<a class="bro" href="b/{e(b["slug"])}/"><img src="img/b/{e(b["slug"])}.jpg" alt="{e(b["brand"])} {e(b["model"])} brochure" loading="lazy"><div><b>{e(b["brand"])} {e(b["model"])}</b><small>{e(b["desc"])}</small></div></a>' for b in sorted(D["brochures"], key=lambda b: (not b["stock"], b["brand"] != "TVS-E")))
 
@@ -52,17 +58,17 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta name="description" content="Abhi Sales, Bathinda: Authorised Distributor of Brother and TVS-E. Printers, original toner and ink, keyboards, receipt printers and billing machines. Call or WhatsApp 94171-73298.">
 <meta property="og:title" content="Abhi Sales, Bathinda"><meta property="og:description" content="Authorised Distributor of Brother and TVS-E. Printers, toner, ink, keyboards and POS.">
 <meta property="og:image" content="{SITE}og.jpg"><meta property="og:url" content="{SITE}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3">
-<link rel="icon" href="img/icon.png">{FONT}<style>{CSS}</style></head><body>
+<link rel="icon" href="img/icon.png">{FONT}<style>{CSS}</style>{BEACON}</head><body>
 <div class="cmyk"></div>
 <header class="bar"><div class="wrap"><a class="logo" href="#top"><img src="img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
-<a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
+<a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <section class="hero" id="top"><div class="wrap">
 <div><span class="dist"><i><b style="background:var(--c)"></b><b style="background:var(--m)"></b><b style="background:var(--y)"></b><b style="background:var(--k)"></b></i>Authorised Distributor</span>
 <div class="brands" aria-label="Brands">{BRANDS}</div>
 <h1>Printers, ink and billing machines for Bathinda</h1>
 <p class="lead">Genuine Brother printers and supplies, TVS-E keyboards, receipt printers and office machines for shops, offices and dealers. Tell us what you need on WhatsApp and get a price quickly.</p>
-<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
+<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:", "wa-hero"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
 <div class="facts"><div><b>{len(D["items"])}</b>products in stock</div><div><b>{len(D["brochures"])}</b>brochures to download</div><div><b>Dealers</b>welcome, ask for rates</div></div></div>
 <div class="stage" aria-hidden="true"><div class="disc"></div>
 <img class="s-print" src="img/hero/brother-dcp-b7620dwb.png" alt=""><img class="s-pos" src="img/hero/gb-sp-pos893-3-usb-lan.png" alt="">
@@ -80,11 +86,11 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 </main>
 <section class="contact" id="contact"><div class="wrap"><div><h2>Visit or call us</h2>
 <p style="margin-top:14px">Talk to us for printers, supplies, POS setups or dealer rates. We reply on WhatsApp.</p>
-<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp us</a><a class="btn line" href="tel:+919417173298">{SVG_PH}Call 94171-73298</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
+<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-contact"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp us</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
 <div class="soc"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{SVG_IG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{SVG_FB}</a></div></div>
 <div class="card-addr"><b>ABHI SALES</b><p style="margin-top:8px">MCB Z3-03189, Street No. 2, Arya Nagar<br>Opp. Shree Kabir Park, Amrik Singh Road<br>Bathinda, Punjab</p><p>Head office: Giddarbaha</p><p>Mobile / WhatsApp: <a href="tel:+919417173298">94171-73298</a><br>Office: <a href="tel:+911645013298">0164-5013298</a></p></div></div></section>
 <footer><div class="wrap">© Abhi Sales, Bathinda. Prices on request, subject to stock. Brand names belong to their owners.</div></footer>
-<a class="fab" href="{e(wa("Hello Abhi Sales"))}" target="_blank" rel="noopener" aria-label="WhatsApp Abhi Sales">{SVG_WA}</a>
+<a class="fab" href="{e(wa("Hello Abhi Sales", "wa-float"))}" target="_blank" rel="noopener" aria-label="WhatsApp Abhi Sales">{SVG_WA}</a>
 <script>
 const g=document.getElementById('grid'),q=document.getElementById('q'),em=document.getElementById('empty');let f='';
 function run(){{const s=q.value.trim().toLowerCase();let n=0;for(const c of g.children){{const ok=(!f||c.dataset.cat===f)&&(!s||c.dataset.name.includes(s));c.hidden=!ok;if(ok)n++}}em.hidden=n>0}}
@@ -99,11 +105,11 @@ def short(path, title, desc, img, target, button):
     os.makedirs(path, exist_ok=True)
     open(f"{path}/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · Abhi Sales</title><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)} · Abhi Sales, Bathinda">
-<meta property="og:image" content="{SITE}{img}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../../img/icon.png">{FONT}<style>{CSS}</style></head><body class="short">
+<meta property="og:image" content="{SITE}{img}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../../img/icon.png">{FONT}<style>{CSS}</style>{BEACON}</head><body class="short">
 <div class="cmyk"></div><header class="bar"><div class="wrap"><a class="logo" href="../../"><img src="../../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
-<a class="btn wa" href="{e(wa("Hello Abhi Sales, about: " + title))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
+<a class="btn wa" href="{e(wa("Hello Abhi Sales, about: " + title, "wa-" + path.replace("/", "-")))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="page"><h1>{e(title)}</h1><p class="sub">{e(desc)}</p><img class="shot" src="../../{img}" alt="{e(title)}">
-<div class="cta"><a class="btn" href="{target}">{button}</a><a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price for: " + title))}" target="_blank" rel="noopener">{SVG_WA}Ask price</a></div>
+<div class="cta"><a class="btn" href="{target}">{button}</a><a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price for: " + title, "ask-" + path.replace("/", "-")))}" target="_blank" rel="noopener">{SVG_WA}Ask price</a></div>
 <p class="addr">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda<br>Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
 <p><a class="btn line sm" href="../../">See all products</a></p></main></body></html>''')
 for b in D["brochures"]:
@@ -111,3 +117,11 @@ for b in D["brochures"]:
 for o in O:
     short(f"o/{o['slug']}", o["title"], o.get("desc", ""), f"img/offers/{o['slug']}.jpg", "../../#offers", "See all offers")
 print("built", len(D["items"]), "items", len(D["brochures"]), "brochures", len(O), "offers")
+GO["call"] = "tel:+919417173298"
+for tag, url in GO.items():
+    os.makedirs(f"go/{tag}", exist_ok=True)
+    open(f"go/{tag}/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Opening WhatsApp · Abhi Sales</title>{BEACON}<meta http-equiv="refresh" content="2;url={e(url)}"></head>
+<body style="font:16px system-ui;text-align:center;padding:40px 20px;color:#0d1b33">Opening {"the phone" if url.startswith("tel:") else "WhatsApp"}…<br><br><a href="{e(url)}" style="color:#0b4fa3;font-weight:700">Tap here if it does not open</a>
+<script>setTimeout(function(){{location.replace({json.dumps(url)})}},400)</script></body></html>''')
+print("go pages", len(GO))
