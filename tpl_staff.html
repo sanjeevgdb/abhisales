@@ -148,6 +148,10 @@ $("#mkpdf").onclick=async()=>{const b=payload();const {jsPDF}=window.jspdf;const
    doc.setFillColor(18,140,75);doc.roundedRect(x+47,y+40,cw-52,10,5,5,"F");doc.setTextColor(255);doc.setFontSize(10);doc.text("Order on WhatsApp",x+47+(cw-52)/2,y+46.5,{align:"center"});
    doc.link(x+47,y+40,cw-52,10,{url:"https://wa.me/919417173298?text="+encodeURIComponent("Hello Abhi Sales, I want to order: "+it.n+(items[i].price?" @ "+rs(items[i].price):""))});
    doc.setFont("helvetica","normal")}
- foot();doc.save(("AbhiSales-"+(b.to||"list")).replace(/[^A-Za-z0-9-]+/g,"-")+".pdf")}catch(e){alert("PDF failed: "+e.message)}finally{$("#mkpdf").textContent="Make PDF"}};
+ foot();const fn=("AbhiSales-"+(b.to||"list")).replace(/[^A-Za-z0-9-]+/g,"-")+".pdf";const file=new File([doc.output("blob")],fn,{type:"application/pdf"});
+ const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ $("#result").innerHTML=`<div class="out"><b>PDF ready</b> (${b.items.length} items)<br><span style="color:var(--mute)">${canShare?"Tap Send PDF, then pick WhatsApp and the chat or group.":"Download it, then attach it in WhatsApp as a Document."}</span><div class="quick">${canShare?'<button class="btn wa" id="shpdf">Send PDF</button>':""}<button class="btn line" id="dlpdf">Download PDF</button></div></div>`;
+ if(canShare)$("#shpdf").onclick=async()=>{try{await navigator.share({files:[file],title:fn})}catch(e){}};
+ $("#dlpdf").onclick=()=>doc.save(fn);$("#result").scrollIntoView({behavior:"smooth"})}catch(e){alert("PDF failed: "+e.message)}finally{$("#mkpdf").textContent="Make PDF"}};
 if(T)load();else login();
 </script></body></html>
