@@ -24,8 +24,8 @@ CSS = open("style.css").read()
 CATS = [  # key, label, short, test, tile image
     ("brother-printers", "Brother printers", "Laser, ink tank, all-in-one", lambda i: i["brand"] == "Brother" and i["cat"] == "Printers", "img/p/brother-dcp-b7620dwb.jpg"),
     ("brother-supplies", "Toner, drums & ink", "Original Brother supplies", lambda i: i["brand"] == "Brother" and i["cat"] != "Printers", "img/p/bt5000c.jpg"),
-    ("tvse", "TVS-E keyboards", "Wired, wireless, mechanical", lambda i: i["brand"] == "TVS-E", "img/p/tvs-gold-prime.jpg"),
-    ("pos", "POS & billing", "Receipt printers and more", lambda i: i["cat"] == "POS & Billing" and not i["fire"], "img/p/gb-sp-pos893-3-usb-lan.jpg"),
+    ("tvse", "TVS-E", "Keyboards, note counters, ribbons", lambda i: i["brand"] == "TVS-E" and i["cat"] != "POS & Billing", "img/p/tvs-gold-prime.jpg"),
+    ("pos", "POS & billing", "Receipt & label printers, scanners", lambda i: i["cat"] == "POS & Billing" and not i["fire"], "img/p/gb-sp-pos893-3-usb-lan.jpg"),
     ("office", "Office & accessories", "Shredders, cables", lambda i: not i["fire"] and i["cat"] not in ("POS & Billing", "Printers") and i["brand"] not in ("Brother", "TVS-E"), "img/p/gobbler-gs904cd.jpg"),
 ]
 def ckey(i):

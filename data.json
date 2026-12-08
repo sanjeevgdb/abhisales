@@ -868,7 +868,7 @@
    "fire": false,
    "img": "img/p/tvs-champ-hd.jpg",
    "stock": "TVS-CHAMP-HD",
-   "bro": null
+   "bro": "tvse-champ-hd"
   },
   {
    "id": "tvs-gold-prime",
@@ -908,6 +908,186 @@
    "fire": false,
    "img": "img/p/tvs-mm-kb-mouse.jpg",
    "stock": "TVS-MM-KB-MOUSE",
+   "bro": null
+  },
+  {
+   "id": "tvs-champ-hd-3-year",
+   "name": "TVS-E Champ Heavy Duty Keyboard (3-Year Warranty)",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-champ-hd-3-year.jpg",
+   "stock": "TVS-CHAMP-HD-3-YEAR",
+   "bro": "tvse-champ-hd"
+  },
+  {
+   "id": "tvs-champ-m120",
+   "name": "TVS-E Champ M120 Wired Optical Mouse",
+   "brand": "TVS-E",
+   "cat": "Keyboards & Mice",
+   "fire": false,
+   "img": "img/p/tvs-champ-m120.jpg",
+   "stock": "TVS-CHAMP-M120",
+   "bro": null
+  },
+  {
+   "id": "tvs-cc-232-classic",
+   "name": "TVS-E CC 232 Classic Note Counting Machine",
+   "brand": "TVS-E",
+   "cat": "Office Machines",
+   "fire": false,
+   "img": "img/p/tvs-cc-232-classic.jpg",
+   "stock": "TVS-CC-232-CLASSIC",
+   "bro": "tvse-cc-232-classic"
+  },
+  {
+   "id": "tvs-cc-232-classic-plus",
+   "name": "TVS-E CC 232 Classic+ Note Counting Machine",
+   "brand": "TVS-E",
+   "cat": "Office Machines",
+   "fire": false,
+   "img": "img/p/tvs-cc-232-classic-plus.jpg",
+   "stock": "TVS-CC-232-CLASSIC+",
+   "bro": "tvse-cc-232-classic-plus"
+  },
+  {
+   "id": "tvs-2d-bs-i201g-lite",
+   "name": "TVS-E BS-i201G Lite 2D Wired Barcode Scanner",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-2d-bs-i201g-lite.jpg",
+   "stock": "TVS-2D-BS-i201G-LITE",
+   "bro": "tvse-bs-i201g-lite"
+  },
+  {
+   "id": "tvs-bs-l100-plus",
+   "name": "TVS-E BS-L100 Plus 1D Wired Barcode Scanner",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-bs-l100-plus.jpg",
+   "stock": "TVS-BS-L100-PLUS",
+   "bro": "tvse-bs-l100-plus"
+  },
+  {
+   "id": "tvs-bs-l150s-wl-laser-1d-bcs",
+   "name": "TVS-E BS-L150S WL Wireless 1D Barcode Scanner",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-bs-l150s-wl-laser-1d-bcs.jpg",
+   "stock": "TVS-BS-L150S-WL-LASER-1D-BCS",
+   "bro": "tvse-bs-l150s-wl"
+  },
+  {
+   "id": "tvs-lp-46-dlite",
+   "name": "TVS-E LP 46 Dlite 4\" Barcode Label Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-lp-46-dlite.jpg",
+   "stock": "TVS-LP-46-DLITE",
+   "bro": "tvse-lp-46-dlite"
+  },
+  {
+   "id": "tvs-lp-46-lite",
+   "name": "TVS-E LP 46 Lite 4\" Barcode Label Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-lp-46-lite.jpg",
+   "stock": "TVS-LP-46-LITE",
+   "bro": "tvse-lp-46-lite"
+  },
+  {
+   "id": "tvs-lp-46-neo",
+   "name": "TVS-E LP 46 Neo 4\" Barcode Label Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-lp-46-neo.jpg",
+   "stock": "TVS-LP-46-NEO",
+   "bro": "tvse-lp-46-neo"
+  },
+  {
+   "id": "tvs-mp-280-lite",
+   "name": "TVS-E MP 280 Lite 2\" Mobile Receipt Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-mp-280-lite.jpg",
+   "stock": "TVS-MP-280-LITE",
+   "bro": "tvse-mp-280-lite"
+  },
+  {
+   "id": "tvs-msp-270-classic-plus",
+   "name": "TVS-E MSP 270 Classic+ Dot Matrix Printer (80 Column)",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-msp-270-classic-plus.jpg",
+   "stock": "TVS-MSP-270-CLASSIC-PLUS",
+   "bro": "tvse-msp-270-classic-plus"
+  },
+  {
+   "id": "tvs-rp-3200-lite",
+   "name": "TVS-E RP 3200 Lite 3\" Thermal Receipt Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-rp-3200-lite.jpg",
+   "stock": "TVS-RP-3200-LITE",
+   "bro": "tvse-rp-3200-lite"
+  },
+  {
+   "id": "tvs-rp-3200-plus",
+   "name": "TVS-E RP 3200 Plus 3\" Thermal Receipt Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-rp-3200-plus.jpg",
+   "stock": "TVS-RP-3200-PLUS",
+   "bro": "tvse-rp-3200-plus"
+  },
+  {
+   "id": "tvs-rp-3230",
+   "name": "TVS-E RP 3230 3\" Thermal Receipt Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-rp-3230.jpg",
+   "stock": "TVS-RP-3230",
+   "bro": "tvse-rp-3230"
+  },
+  {
+   "id": "tvs-rp45-shoppe",
+   "name": "TVS-E RP 45 Shoppe Dot Matrix Receipt Printer",
+   "brand": "TVS-E",
+   "cat": "POS & Billing",
+   "fire": false,
+   "img": "img/p/tvs-rp45-shoppe.jpg",
+   "stock": "TVS-RP45-SHOPPE",
+   "bro": "tvse-rp-45-shoppe"
+  },
+  {
+   "id": "tvs-speed-40-plus",
+   "name": "TVS-E Speed 40 Plus Ribbon Cartridge",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-speed-40-plus.jpg",
+   "stock": "TVS-SPEED-40-PLUS",
+   "bro": null
+  },
+  {
+   "id": "tvs-speed-40-star",
+   "name": "TVS-E Speed 40 Star Ribbon Cartridge",
+   "brand": "TVS-E",
+   "cat": "Ribbons, Rolls & Labels",
+   "fire": false,
+   "img": "img/p/tvs-speed-40-star.jpg",
+   "stock": "TVS-SPEED-40-STAR",
    "bro": null
   }
  ],
@@ -1158,6 +1338,126 @@
    "model": "KMC-105",
    "desc": "Wireless Keyboard + Mouse Combo",
    "mb": 0.3,
+   "stock": true
+  },
+  {
+   "slug": "tvse-champ-hd",
+   "brand": "TVS-E",
+   "model": "Champ HD",
+   "desc": "Heavy Duty Wired Keyboard",
+   "mb": 1.6,
+   "stock": true
+  },
+  {
+   "slug": "tvse-cc-232-classic",
+   "brand": "TVS-E",
+   "model": "CC 232 Classic",
+   "desc": "Note Counting Machine",
+   "mb": 0.8,
+   "stock": true
+  },
+  {
+   "slug": "tvse-cc-232-classic-plus",
+   "brand": "TVS-E",
+   "model": "CC 232 Classic+",
+   "desc": "Note Counter with Fake Note Detection",
+   "mb": 1.7,
+   "stock": true
+  },
+  {
+   "slug": "tvse-bs-i201g-lite",
+   "brand": "TVS-E",
+   "model": "BS-i201G Lite",
+   "desc": "2D Wired Barcode Scanner",
+   "mb": 0.2,
+   "stock": true
+  },
+  {
+   "slug": "tvse-bs-l100-plus",
+   "brand": "TVS-E",
+   "model": "BS-L100 Plus",
+   "desc": "1D Wired Barcode Scanner",
+   "mb": 5.5,
+   "stock": true
+  },
+  {
+   "slug": "tvse-bs-l150s-wl",
+   "brand": "TVS-E",
+   "model": "BS-L150S WL",
+   "desc": "Wireless 1D Laser Scanner",
+   "mb": 0.6,
+   "stock": true
+  },
+  {
+   "slug": "tvse-lp-46-dlite",
+   "brand": "TVS-E",
+   "model": "LP 46 Dlite",
+   "desc": "4\" Direct Thermal Label Printer",
+   "mb": 0.8,
+   "stock": true
+  },
+  {
+   "slug": "tvse-lp-46-lite",
+   "brand": "TVS-E",
+   "model": "LP 46 Lite",
+   "desc": "4\" Thermal Transfer Label Printer",
+   "mb": 5.9,
+   "stock": true
+  },
+  {
+   "slug": "tvse-lp-46-neo",
+   "brand": "TVS-E",
+   "model": "LP 46 Neo",
+   "desc": "4\" Label Printer, USB + Serial",
+   "mb": 3.4,
+   "stock": true
+  },
+  {
+   "slug": "tvse-mp-280-lite",
+   "brand": "TVS-E",
+   "model": "MP 280 Lite",
+   "desc": "2\" Bluetooth Mobile Printer",
+   "mb": 0.8,
+   "stock": true
+  },
+  {
+   "slug": "tvse-msp-270-classic-plus",
+   "brand": "TVS-E",
+   "model": "MSP 270 Classic+",
+   "desc": "80-Column Dot Matrix Printer",
+   "mb": 0.8,
+   "stock": true
+  },
+  {
+   "slug": "tvse-rp-3200-lite",
+   "brand": "TVS-E",
+   "model": "RP 3200 Lite",
+   "desc": "3\" Thermal Receipt Printer",
+   "mb": 0.8,
+   "stock": true
+  },
+  {
+   "slug": "tvse-rp-3200-plus",
+   "brand": "TVS-E",
+   "model": "RP 3200 Plus",
+   "desc": "3\" Receipt Printer, USB/Serial/LAN",
+   "mb": 1.9,
+   "stock": true
+  },
+  {
+   "slug": "tvse-rp-3230",
+   "brand": "TVS-E",
+   "model": "RP 3230",
+   "desc": "3\" Thermal Receipt Printer",
+   "mb": 0.3,
+   "stock": true
+  },
+  {
+   "slug": "tvse-rp-45-shoppe",
+   "brand": "TVS-E",
+   "model": "RP 45 Shoppe",
+   "desc": "40-Column Dot Matrix Receipt Printer",
+   "mb": 1.0,
    "stock": true
   }
  ]
