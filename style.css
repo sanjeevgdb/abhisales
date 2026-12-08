@@ -149,3 +149,10 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
 .short .shot{margin:0 auto 20px;max-height:66vh;width:auto;border-radius:var(--r-md);box-shadow:0 10px 30px rgba(13,27,51,.18)}
 .short .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:22px}
 .short .addr{color:var(--mute);font-size:14px}
+
+.adist{display:inline-block;border:1.5px solid rgba(150,185,235,.85);background:rgba(10,50,120,.55);border-radius:20px;padding:12px 30px 16px;text-align:center;margin:0 0 20px}
+.adist>span{display:block;color:#c8dcfa;font-weight:500;font-size:16px;letter-spacing:.01em}
+.adist .lg{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:10px}
+.adist .lg img{height:40px;width:auto;display:block}
+.adist .lg i{width:1.5px;height:44px;background:rgba(150,185,235,.85)}
+@media(max-width:520px){.adist{display:block;padding:10px 16px 14px}.adist .lg{gap:20px}.adist .lg img{height:32px}}
