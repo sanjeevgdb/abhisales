@@ -29,6 +29,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .li .cost{display:block;color:#7a4b00;background:#fff6e0;border-radius:6px;padding:1px 6px;margin-top:3px;font-weight:600;font-size:12px;width:fit-content}
 .li .cost.bad{color:#b42318;background:#fdecea}
 #eye{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-left:10px}
+.tabs{display:flex;gap:6px;margin:16px 0 0}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rv .hd{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.rv img{width:44px;height:44px;object-fit:contain}
+.rv .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.rv .g4 label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--mute)}
+.rv .g4 input{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 8px;font:inherit;font-size:15px;text-align:right;width:100%;color:var(--ink)}
+.rv .g4 input.ok{border-color:#2f9e5b;box-shadow:inset 0 0 0 1px #2f9e5b}
+.rv .g4 input.cst{background:#fff6e0}
+.rv .mg{font-size:12px;font-weight:600;margin-top:6px;color:#2a5d3c}.rv .mg .bad{color:#b42318}
+@media (max-width:520px){.rv .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #eye[aria-pressed=true]{background:#7a4b00;color:#fff;border-color:#7a4b00}
 </style></head><body>
 <div class="cmyk"></div>
@@ -41,11 +52,11 @@ const API="https://abhisales-api.printsaathi.workers.dev";
 const $=s=>document.querySelector(s);const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
-let COST={},showCost=false,T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={};
+let COST={},OWNER=false,view="share",showCost=false,T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={};
 try{T=localStorage.getItem("as.tok");NAME=localStorage.getItem("as.name")||""}catch(e){}
 const H=()=>({"Content-Type":"application/json","Authorization":"Bearer "+T});
 const GROUPS=[["Brother printers",x=>x.b==="Brother"&&x.c==="Printers"],["Brother supplies",x=>x.b==="Brother"&&x.c!=="Printers"],["TVS-E",x=>x.b==="TVS-E"],["POS & billing",x=>x.c==="POS & Billing"],["Clearance",x=>x.fire],["Cables & others",x=>!x.fire&&!["Brother","TVS-E"].includes(x.b)&&x.c!=="POS & Billing"]];
-function login(msg){COST={};showCost=false;$("#eye").hidden=true;app.innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><h2>Staff login</h2><p style="color:var(--mute)">Enter your Abhi Sales staff PIN.</p>
+function login(msg){COST={};OWNER=false;view="share";showCost=false;$("#eye").hidden=true;app.innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><h2>Staff login</h2><p style="color:var(--mute)">Enter your Abhi Sales staff PIN.</p>
 <div class="row"><label class="f">PIN<input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><button class="btn" id="go">Log in</button></div><p class="err">${msg||""}</p></div>`;
 $("#tray").hidden=true;$("#go").onclick=async()=>{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("#pin").value})});const d=await r.json();
  if(!r.ok)return login(d.error||"Wrong PIN");T=d.token;NAME=d.name;try{localStorage.setItem("as.tok",T);localStorage.setItem("as.name",NAME)}catch(e){}load()};
@@ -54,11 +65,13 @@ const GSTR=()=>(+($("#gst")?.value)||18)/100;
 const price=(id)=>{const e=edits[id+"|"+aud];if(e!==undefined)return e;const x=P[id];return aud==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null)};
 const withG=v=>v?Math.round(v*(1+GSTR())):null;
 async function load(){const r=await fetch(API+"/prices",{headers:H()});if(r.status===401)return login("Please log in again.");P=await r.json();$("#who").textContent=NAME;
- try{const c=await fetch(API+"/costs",{headers:H()});if(c.ok){COST=await c.json();const e=$("#eye");e.hidden=false;e.onclick=()=>{showCost=!showCost;e.setAttribute("aria-pressed",showCost);list()}}}catch(e){}
+ try{const c=await fetch(API+"/costs",{headers:H()});if(c.ok){COST=await c.json();OWNER=true;const e=$("#eye");e.hidden=false;e.onclick=()=>{showCost=!showCost;e.setAttribute("aria-pressed",showCost);list()}}}catch(e){}
  ui()}
 function costTxt(id,p){const c=COST[id];if(c==null)return "";if(typeof c==="object")return "Cost: M (manual)"+(c.b>1?" · book "+inr(c.b):"");let t="Bought "+inr(c);if(p){const m=p-c;t+=" · margin "+inr(Math.round(m))+" ("+Math.round(m/c*100)+"%)"}return t}
 function shown(){const q=f.q.toLowerCase();const g=GROUPS.find(x=>x[0]===f.g);return Object.entries(P).filter(([id,x])=>(!g||g[1](x))&&(!q||(x.n+" "+x.b).toLowerCase().includes(q)))}
-function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share products</h2><p style="color:var(--mute);margin:4px 0 14px">Pick items, then create a temporary link or a clickable PDF for a dealer or customer.</p>
+function tabs(){return OWNER?`<div class="tabs seg" id="tabs"><button data-v="share" aria-pressed="${view==="share"}">Share products</button><button data-v="review" aria-pressed="${view==="review"}">Price review</button></div>`:""}
+function bindTabs(){document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;view==="review"?review():ui()})}
+function ui(){$("#tray").hidden=!sel.size;app.innerHTML=tabs()+`<div class="panel"><h2 style="font-size:26px">Share products</h2><p style="color:var(--mute);margin:4px 0 14px">Pick items, then create a temporary link or a clickable PDF for a dealer or customer.</p>
 <div class="row"><label class="f">Send to (name)<input id="to" placeholder="e.g. Sharma Computers"></label><label class="f" style="flex:0 1 110px">GST %<input id="gst" inputmode="decimal" value="18"></label><label class="f">Link valid for<select id="days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></label></div>
 <div class="row" style="margin-top:12px"><div class="seg" id="aud"><button data-v="dealer" aria-pressed="true">Dealer</button><button data-v="customer" aria-pressed="false">Customer</button></div>
 <div class="seg" id="mode"><button data-v="price" aria-pressed="true">With price</button><button data-v="ask" aria-pressed="false">Ask price</button></div></div>
@@ -73,12 +86,31 @@ function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share
  document.querySelectorAll("#quick .chip").forEach(b=>b.onclick=()=>{f.g=b.dataset.g;document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
  $("#q").oninput=e=>{f.q=e.target.value;list()};
  $("#selall").onclick=()=>{shown().forEach(([id])=>sel.add(id));list()};$("#clr").onclick=()=>{sel.clear();list()};
- list();links()}
+ bindTabs();list();links()}
 function list(){const L=shown();$("#list").innerHTML=L.map(([id,x])=>{const p=price(id);return `<label class="li${sel.has(id)?" on":""}"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}>
 <img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${p?"With GST "+inr(withG(p)):""}</small>`:""}${showCost&&COST[id]!=null?`<small class="cost${typeof COST[id]==="object"?" bad":""}" data-c="${id}">${costTxt(id,mode==="price"?p:null)}</small>`:""}</span>
 ${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Basic price" value="${p??""}" aria-label="${aud} basic price">`:"<span></span>"}</label>`}).join("")||"<p>No items.</p>";
  $("#list").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);c.closest(".li").classList.toggle("on",c.checked);tray()});
  $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.textContent=edits[i.dataset.p+"|"+aud]?"With GST "+inr(withG(edits[i.dataset.p+"|"+aud])):"";const cc=$(`[data-c="${i.dataset.p}"]`);if(cc)cc.textContent=costTxt(i.dataset.p,price(i.dataset.p))});tray()}
+// ---- owner-only price review: purchase (basic), DP (basic), customer (incl. GST), MRP ----
+const n0=v=>v==null||v===""?"":String(v);
+function costVal(id){const c=COST[id];return c==null?"":typeof c==="object"?"M":c}
+function mgTxt(id){const x=P[id],c=COST[id],g=GSTR();if(c==null||typeof c==="object")return typeof c==="object"?"Purchase: M (manual)"+(c.b>1?" · book "+inr(c.b):""):"No purchase price";
+ const out=[];if(x.dlr){const m=x.dlr-c;out.push(`<span class="${m<0?"bad":""}">DP margin ${inr(Math.round(m))} (${Math.round(m/c*100)}%)</span>`)}
+ if(x.cus){const b=x.cus/(1+g),m=b-c;out.push(`<span class="${m<0?"bad":""}">Customer margin ${inr(Math.round(m))} (${Math.round(m/c*100)}%)</span>`)}
+ if(x.cus&&x.mrp&&x.cus>x.mrp)out.push('<span class="bad">Customer price above MRP</span>');return out.join(" · ")||"Add DP or customer price"}
+function review(){$("#tray").hidden=true;app.innerHTML=tabs()+`<div class="panel"><h2 style="font-size:26px">Price review</h2><p style="color:var(--mute);margin:4px 0 12px">Only you see this. Purchase and DP are basic (before GST); customer price and MRP include GST. Changes save when you leave a box. Type M in purchase for manual.</p>
+<div class="row"><label class="f" style="flex:3">Search<input id="q" type="search" placeholder="Model or name" value="${esc(f.q)}"></label><label class="f" style="flex:0 1 110px">GST %<input id="gst" inputmode="decimal" value="18"></label></div>
+<div class="quick" id="quick"><button class="chip" data-g="" aria-pressed="${!f.g}">All</button>${GROUPS.map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="${f.g===g[0]}">${g[0]}</button>`).join("")}</div></div><div class="list" id="rlist"></div>`;
+ bindTabs();document.querySelectorAll("#quick .chip").forEach(b=>b.onclick=()=>{f.g=b.dataset.g;document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));rlist()});
+ $("#q").oninput=e=>{f.q=e.target.value;rlist()};$("#gst").oninput=()=>document.querySelectorAll("[data-mg]").forEach(m=>m.innerHTML=mgTxt(m.dataset.mg));rlist()}
+function rlist(){$("#rlist").innerHTML=shown().map(([id,x])=>`<div class="rv"><div class="hd"><img src="/${esc(x.img)}" alt="" loading="lazy"><span><b style="font-size:14px;font-weight:600">${esc(x.n)}</b><small style="display:block;color:var(--mute);font-size:12px">${esc(x.b)}${x.fire?" · Clearance":""}</small></span></div>
+<div class="g4"><label>Purchase<input class="cst" data-id="${id}" data-k="cost" inputmode="decimal" value="${n0(costVal(id))}"></label><label>DP<input data-id="${id}" data-k="dlr" inputmode="decimal" value="${n0(x.dlr)}"></label><label>Customer<input data-id="${id}" data-k="cus" inputmode="decimal" value="${n0(x.cus)}"></label><label>MRP<input data-id="${id}" data-k="mrp" inputmode="decimal" value="${n0(x.mrp)}"></label></div>
+<div class="mg" data-mg="${id}">${mgTxt(id)}</div></div>`).join("")||"<p>No items.</p>";
+ $("#rlist").querySelectorAll("input").forEach(i=>i.onchange=async()=>{const id=i.dataset.id,k=i.dataset.k,raw=i.value.trim();i.classList.remove("ok");
+  try{let r;if(k==="cost"){const cost=/^m$/i.test(raw)?"M":+raw;r=await fetch(API+"/costs",{method:"POST",headers:H(),body:JSON.stringify({id,cost})});const d=await r.json();if(!r.ok)throw new Error(d.error);COST[id]=d.cost;i.value=n0(costVal(id))}
+  else{const v=+raw;if(!(v>0))throw new Error("Enter a price");r=await fetch(API+"/prices",{method:"POST",headers:H(),body:JSON.stringify({id,[k]:Math.round(v*100)/100})});if(!r.ok)throw new Error("Not saved");P[id][k]=Math.round(v*100)/100}
+  i.classList.add("ok");$(`[data-mg="${id}"]`).innerHTML=mgTxt(id)}catch(e){alert(e.message||"Not saved")}})}
 function tray(){$("#tray").hidden=!sel.size;$("#cnt").textContent=sel.size+" selected"}
 function payload(){return {to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null}))}}
 async function remember(){for(const k in edits){const [id,a]=k.split("|");const v=edits[k];const x=P[id];if(v==null)continue;if((a==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null))===v)continue;
