@@ -26,9 +26,13 @@ body{padding-bottom:110px}
 .out{background:#eef7f1;border:1px solid #bfe3cc;border-radius:14px;padding:14px;margin-top:12px;word-break:break-all}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .err{color:#b42318;font-weight:600}
+.li .cost{display:block;color:#7a4b00;background:#fff6e0;border-radius:6px;padding:1px 6px;margin-top:3px;font-weight:600;font-size:12px;width:fit-content}
+.li .cost.bad{color:#b42318;background:#fdecea}
+#eye{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-left:10px}
+#eye[aria-pressed=true]{background:#7a4b00;color:#fff;border-color:#7a4b00}
 </style></head><body>
 <div class="cmyk"></div>
-<header class="bar"><div class="wrap"><a class="logo" href="/"><img src="/img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a><span id="who" style="font-weight:600;color:var(--mute)"></span></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/"><img src="/img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a><span><span id="who" style="font-weight:600;color:var(--mute)"></span><button id="eye" hidden aria-pressed="false" title="Only you can see this">My cost</button></span></div></header>
 <main class="wrap" id="app"></main>
 <div class="tray" id="tray" hidden><div class="wrap"><b id="cnt"></b><button class="btn line" id="mkpdf">Make PDF</button><button class="btn" id="mklink">Create link</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -37,11 +41,11 @@ const API="https://abhisales-api.printsaathi.workers.dev";
 const $=s=>document.querySelector(s);const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
-let T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={};
+let COST={},showCost=false,T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={};
 try{T=localStorage.getItem("as.tok");NAME=localStorage.getItem("as.name")||""}catch(e){}
 const H=()=>({"Content-Type":"application/json","Authorization":"Bearer "+T});
 const GROUPS=[["Brother printers",x=>x.b==="Brother"&&x.c==="Printers"],["Brother supplies",x=>x.b==="Brother"&&x.c!=="Printers"],["TVS-E",x=>x.b==="TVS-E"],["POS & billing",x=>x.c==="POS & Billing"],["Clearance",x=>x.fire],["Cables & others",x=>!x.fire&&!["Brother","TVS-E"].includes(x.b)&&x.c!=="POS & Billing"]];
-function login(msg){app.innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><h2>Staff login</h2><p style="color:var(--mute)">Enter your Abhi Sales staff PIN.</p>
+function login(msg){COST={};showCost=false;$("#eye").hidden=true;app.innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><h2>Staff login</h2><p style="color:var(--mute)">Enter your Abhi Sales staff PIN.</p>
 <div class="row"><label class="f">PIN<input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><button class="btn" id="go">Log in</button></div><p class="err">${msg||""}</p></div>`;
 $("#tray").hidden=true;$("#go").onclick=async()=>{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("#pin").value})});const d=await r.json();
  if(!r.ok)return login(d.error||"Wrong PIN");T=d.token;NAME=d.name;try{localStorage.setItem("as.tok",T);localStorage.setItem("as.name",NAME)}catch(e){}load()};
@@ -49,7 +53,10 @@ $("#tray").hidden=true;$("#go").onclick=async()=>{const r=await fetch(API+"/logi
 const GSTR=()=>(+($("#gst")?.value)||18)/100;
 const price=(id)=>{const e=edits[id+"|"+aud];if(e!==undefined)return e;const x=P[id];return aud==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null)};
 const withG=v=>v?Math.round(v*(1+GSTR())):null;
-async function load(){const r=await fetch(API+"/prices",{headers:H()});if(r.status===401)return login("Please log in again.");P=await r.json();$("#who").textContent=NAME;ui()}
+async function load(){const r=await fetch(API+"/prices",{headers:H()});if(r.status===401)return login("Please log in again.");P=await r.json();$("#who").textContent=NAME;
+ try{const c=await fetch(API+"/costs",{headers:H()});if(c.ok){COST=await c.json();const e=$("#eye");e.hidden=false;e.onclick=()=>{showCost=!showCost;e.setAttribute("aria-pressed",showCost);list()}}}catch(e){}
+ ui()}
+function costTxt(id,p){const c=COST[id];if(c==null)return "";if(c<=1)return "Bought ₹"+c+" – book rate looks wrong";let t="Bought "+inr(c);if(p){const m=p-c;t+=" · margin "+inr(Math.round(m))+" ("+Math.round(m/c*100)+"%)"}return t}
 function shown(){const q=f.q.toLowerCase();const g=GROUPS.find(x=>x[0]===f.g);return Object.entries(P).filter(([id,x])=>(!g||g[1](x))&&(!q||(x.n+" "+x.b).toLowerCase().includes(q)))}
 function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share products</h2><p style="color:var(--mute);margin:4px 0 14px">Pick items, then create a temporary link or a clickable PDF for a dealer or customer.</p>
 <div class="row"><label class="f">Send to (name)<input id="to" placeholder="e.g. Sharma Computers"></label><label class="f" style="flex:0 1 110px">GST %<input id="gst" inputmode="decimal" value="18"></label><label class="f">Link valid for<select id="days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></label></div>
@@ -68,10 +75,10 @@ function ui(){app.innerHTML=`<div class="panel"><h2 style="font-size:26px">Share
  $("#selall").onclick=()=>{shown().forEach(([id])=>sel.add(id));list()};$("#clr").onclick=()=>{sel.clear();list()};
  list();links()}
 function list(){const L=shown();$("#list").innerHTML=L.map(([id,x])=>{const p=price(id);return `<label class="li${sel.has(id)?" on":""}"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}>
-<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${p?"With GST "+inr(withG(p)):""}</small>`:""}</span>
+<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${p?"With GST "+inr(withG(p)):""}</small>`:""}${showCost&&COST[id]!=null?`<small class="cost${COST[id]<=1?" bad":""}" data-c="${id}">${costTxt(id,mode==="price"?p:null)}</small>`:""}</span>
 ${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Basic price" value="${p??""}" aria-label="${aud} basic price">`:"<span></span>"}</label>`}).join("")||"<p>No items.</p>";
  $("#list").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);c.closest(".li").classList.toggle("on",c.checked);tray()});
- $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.textContent=edits[i.dataset.p+"|"+aud]?"With GST "+inr(withG(edits[i.dataset.p+"|"+aud])):""});tray()}
+ $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.textContent=edits[i.dataset.p+"|"+aud]?"With GST "+inr(withG(edits[i.dataset.p+"|"+aud])):"";const cc=$(`[data-c="${i.dataset.p}"]`);if(cc)cc.textContent=costTxt(i.dataset.p,price(i.dataset.p))});tray()}
 function tray(){$("#tray").hidden=!sel.size;$("#cnt").textContent=sel.size+" selected"}
 function payload(){return {to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null}))}}
 async function remember(){for(const k in edits){const [id,a]=k.split("|");const v=edits[k];const x=P[id];if(v==null)continue;if((a==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null))===v)continue;
