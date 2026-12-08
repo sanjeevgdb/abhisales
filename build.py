@@ -125,3 +125,7 @@ for tag, url in GO.items():
 <body style="font:16px system-ui;text-align:center;padding:40px 20px;color:#0d1b33">Opening {"the phone" if url.startswith("tel:") else "WhatsApp"}…<br><br><a href="{e(url)}" style="color:#0b4fa3;font-weight:700">Tap here if it does not open</a>
 <script>setTimeout(function(){{location.replace({json.dumps(url)})}},400)</script></body></html>''')
 print("go pages", len(GO))
+for tpl, out in (("tpl_s.html", "s/index.html"), ("tpl_staff.html", "staff/index.html")):
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w").write(open(tpl).read().replace("{{CSS}}", CSS).replace("{{FONT}}", FONT).replace("{{BEACON}}", BEACON))
+print("share pages built")
