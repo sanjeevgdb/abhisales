@@ -41,9 +41,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .rv .mg{font-size:12px;font-weight:600;margin-top:6px;color:#2a5d3c}.rv .mg .bad{color:#b42318}
 @media (max-width:520px){.rv .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #eye[aria-pressed=true]{background:#7a4b00;color:#fff;border-color:#7a4b00}
+.li .ofr{display:none;grid-column:3/-1;height:38px;border:1px dashed #2f9e5b;border-radius:9px;padding:0 10px;font:inherit;font-size:14px;color:#1f6b3d;background:#f2faf5}.li.on .ofr{display:block}
+.li .was{text-decoration:line-through;color:var(--mute);font-weight:500;margin-left:6px}
+.tall{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer}.tall input{width:22px;height:22px}
+.offerbox{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.offerbox h3{margin:0 0 2px;font-size:16px}
+.site{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;margin-left:10px;text-decoration:none}
+@media (max-width:520px){.li .ofr{grid-column:1/-1}}
 </style></head><body>
 <div class="cmyk"></div>
-<header class="bar"><div class="wrap"><a class="logo" href="/"><img src="/img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a><span><span id="who" style="font-weight:600;color:var(--mute)"></span><button id="eye" hidden aria-pressed="false" title="Only you can see this">My cost</button></span></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/"><img src="/img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a><span><span id="who" style="font-weight:600;color:var(--mute)"></span><button id="eye" hidden aria-pressed="false" title="Only you can see this">My cost</button><a class="site" href="/" target="_blank" rel="noopener">Main website</a></span></div></header>
 <main class="wrap" id="app"></main>
 <div class="tray" id="tray" hidden><div class="wrap"><b id="cnt"></b><button class="btn line" id="mkpdf">Make PDF</button><button class="btn" id="mklink">Create link</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -52,7 +59,7 @@ const API="https://abhisales-api.printsaathi.workers.dev";
 const $=s=>document.querySelector(s);const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
-let DL={},LISTS=[],COST={},OWNER=false,view="share",showCost=false,T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={};
+let DL={},LISTS=[],COST={},OWNER=false,view="share",showCost=false,T=null,NAME="",P={},sel=new Set(),aud="dealer",mode="price",f={q:"",g:""},edits={},DISC=0,FREE="",OFF={};
 try{T=localStorage.getItem("as.tok");NAME=localStorage.getItem("as.name")||""}catch(e){}
 const H=()=>({"Content-Type":"application/json","Authorization":"Bearer "+T});
 const GROUPS=[["Brother printers",x=>x.b==="Brother"&&x.c==="Printers"],["Brother supplies",x=>x.b==="Brother"&&x.c!=="Printers"],["TVS-E",x=>x.b==="TVS-E"],["POS & billing",x=>x.c==="POS & Billing"],["Clearance",x=>x.fire],["Cables & others",x=>!x.fire&&!["Brother","TVS-E"].includes(x.b)&&x.c!=="POS & Billing"]];
@@ -66,6 +73,7 @@ const plan=()=>{if(aud!=="dealer")return 0;const t=($("#to")?.value||"").trim().
 const price=(id)=>{const e=edits[id+"|"+aud];if(e!==undefined)return e;const x=P[id];if(aud==="dealer"){const x2=plan();return x.dlr?(x2?Math.round(x.dlr*(1+x2/100)):x.dlr):null}return x.cus?Math.round(x.cus/(1+GSTR())):null};
 const stk=q=>q==null?"":q<=0?`<span style="color:#b42318">Out of stock</span>`:q<=2?`<span style="color:#b25e00">Stock ${q} · few left</span>`:`Stock ${q}`;
 const withG=v=>v?Math.round(v*(1+GSTR())):null;
+const dsc=v=>v&&DISC?Math.round(v*(1-DISC/100)):v;
 async function load(){const r=await fetch(API+"/prices",{headers:H()});if(r.status===401)return login("Please log in again.");P=await r.json();$("#who").textContent=NAME;
  try{const[a,c]=await Promise.all([fetch(API+"/dealers",{headers:H()}),fetch(API+"/lists",{headers:H()})]);if(a.ok)DL=await a.json();if(c.ok)LISTS=await c.json()}catch(e){}
  try{const c=await fetch(API+"/costs",{headers:H()});if(c.ok){COST=await c.json();OWNER=true;const e=$("#eye");e.hidden=false;e.onclick=()=>{showCost=!showCost;e.setAttribute("aria-pressed",showCost);list()}}}catch(e){}
@@ -79,7 +87,10 @@ function ui(){$("#tray").hidden=!sel.size;app.innerHTML=tabs()+`<div class="pane
 <div class="row" style="margin-top:12px"><div class="seg" id="aud"><button data-v="dealer" aria-pressed="true">Dealer</button><button data-v="customer" aria-pressed="false">Customer</button></div>
 <div class="seg" id="mode"><button data-v="price" aria-pressed="true">With price</button><button data-v="ask" aria-pressed="false">Ask price</button></div></div>
 <p id="planln" style="margin:10px 0 0;font-weight:600;color:#7a4b00"></p>
-<label class="f" style="margin-top:12px">Note on top (optional)<input id="note" placeholder="e.g. Year-end rates, valid while stock lasts"></label></div>
+<label class="f" style="margin-top:12px">Note on top (optional)<input id="note" placeholder="e.g. Year-end rates, valid while stock lasts"></label>
+<div class="offerbox"><h3>Offer (optional)</h3><p style="color:var(--mute);margin:0 0 8px;font-size:14px">Works with both With price and Ask price. For an offer on one item, tick it and type in the green box on its row.</p>
+<div class="row"><label class="f" style="flex:0 1 170px">Discount on all items %<input id="disc" inputmode="decimal" placeholder="0" value="${DISC||""}"></label><label class="f" style="flex:2 1 240px">Free gift<input id="free" maxlength="120" placeholder="e.g. 2 thermal rolls free with every printer" value="${esc(FREE)}"></label></div>
+<div class="quick" id="dchips">${[0,2,5,10].map(v=>`<button class="chip" data-d="${v}" aria-pressed="${DISC===v}">${v?v+"% off":"No discount"}</button>`).join("")}</div></div></div>
 <div class="panel"><div class="row"><label class="f" style="flex:3">Search<input id="q" type="search" placeholder="Model or name"></label></div>
 <div class="quick" id="quick"><button class="chip" data-g="" aria-pressed="true">All</button>${GROUPS.map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="false">${g[0]}</button>`).join("")}</div>
 <div class="quick"><button class="btn sm line" id="selall">Select all shown</button><button class="btn sm line" id="clr">Clear selection</button></div>
@@ -91,18 +102,23 @@ function ui(){$("#tray").hidden=!sel.size;app.innerHTML=tabs()+`<div class="pane
  document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
  document.querySelectorAll("#quick .chip").forEach(b=>b.onclick=()=>{f.g=b.dataset.g;document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
  $("#q").oninput=e=>{f.q=e.target.value;list()};
+ const setD=v=>{DISC=Math.min(Math.max(+v||0,0),50);$("#disc").value=DISC||"";document.querySelectorAll("#dchips .chip").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.d===DISC));list()};
+ $("#disc").oninput=e=>setD(e.target.value);document.querySelectorAll("#dchips .chip").forEach(b=>b.onclick=()=>setD(b.dataset.d));$("#free").oninput=e=>FREE=e.target.value;
  $("#selall").onclick=()=>{shown().forEach(([id])=>sel.add(id));list()};$("#clr").onclick=()=>{sel.clear();list()};
  $("#to").oninput=()=>{showPlan();list()};$("#aud").addEventListener("click",showPlan);
  $("#lload").onclick=()=>{const l=LISTS.find(x=>x.name===$("#lsel").value);if(!l)return;sel=new Set(l.ids.filter(i=>P[i]));f.g="";f.q="";$("#q").value="";document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",!x.dataset.g));list();tray()};
  $("#ldel").onclick=async()=>{const n=$("#lsel").value;if(!n||!confirm("Delete saved list '"+n+"'?"))return;const r=await fetch(API+"/lists",{method:"DELETE",headers:H(),body:JSON.stringify({name:n})});if(r.ok){LISTS=await r.json();ui()}};
  $("#lsave").onclick=async()=>{const name=$("#lname").value.trim();if(!sel.size)return alert("Tick some items first.");if(!name)return alert("Give the list a name.");const r=await fetch(API+"/lists",{method:"POST",headers:H(),body:JSON.stringify({name,ids:[...sel]})});const d=await r.json();if(!r.ok)return alert(d.error);LISTS=d;$("#lname").value="";const o=document.createElement("option");$("#lsel").innerHTML='<option value="">Choose a saved list…</option>'+LISTS.map(l=>`<option value="${esc(l.name)}">${esc(l.name)} (${l.ids.length})</option>`).join("");$("#lsel").value=name};
  bindTabs();list();links()}
+function wgTxt(p){if(!p)return "";return DISC?`After ${DISC}% off ${inr(dsc(p))} · with GST ${inr(withG(dsc(p)))}<span class="was">${inr(p)}</span>`:"With GST "+inr(withG(p))}
 function showPlan(){const x=plan(),el=$("#planln");if(!el)return;el.textContent=x?(OWNER?"Payment plan: +"+x+"% added to dealer prices for this dealer.":"Special rate plan applied for this dealer."):""}
-function list(){const L=shown();$("#list").innerHTML=L.map(([id,x])=>{const p=price(id);return `<label class="li${sel.has(id)?" on":""}"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}>
-<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}${x.q!=null?" · "+stk(x.q):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${p?"With GST "+inr(withG(p)):""}</small>`:""}${showCost&&COST[id]!=null?`<small class="cost${typeof COST[id]==="object"?" bad":""}" data-c="${id}">${costTxt(id,mode==="price"?p:null)}</small>`:""}</span>
-${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Basic price" value="${p??""}" aria-label="${aud} basic price">`:"<span></span>"}</label>`}).join("")||"<p>No items.</p>";
- $("#list").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);c.closest(".li").classList.toggle("on",c.checked);tray()});
- $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.textContent=edits[i.dataset.p+"|"+aud]?"With GST "+inr(withG(edits[i.dataset.p+"|"+aud])):"";const cc=$(`[data-c="${i.dataset.p}"]`);if(cc)cc.textContent=costTxt(i.dataset.p,price(i.dataset.p))});tray()}
+function list(){const L=shown();const all=L.length&&L.every(([id])=>sel.has(id));$("#list").innerHTML=(L.length?`<label class="tall"><input type="checkbox" id="tall" ${all?"checked":""}>${all?"Untick all":"Tick all"} shown (${L.length})</label>`:"")+L.map(([id,x])=>{const p=price(id);return `<label class="li${sel.has(id)?" on":""}"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}>
+<img src="/${esc(x.img)}" alt="" loading="lazy"><span><b>${esc(x.n)}</b><small>${esc(x.b)}${x.fire?" · Clearance":""}${x.mrp?" · MRP "+inr(x.mrp):""}${x.q!=null?" · "+stk(x.q):""}</small>${mode==="price"?`<small class="wg" data-w="${id}">${wgTxt(p)}</small>`:""}${showCost&&COST[id]!=null?`<small class="cost${typeof COST[id]==="object"?" bad":""}" data-c="${id}">${costTxt(id,mode==="price"?dsc(p):null)}</small>`:""}</span>
+${mode==="price"?`<input class="pr" data-p="${id}" inputmode="decimal" placeholder="Basic price" value="${p??""}" aria-label="${aud} basic price">`:"<span></span>"}<input class="ofr" data-o="${id}" maxlength="80" placeholder="Offer on this item (optional), e.g. 1 drum free" value="${esc(OFF[id]||"")}"></label>`}).join("")||"<p>No items.</p>";
+ if($("#tall"))$("#tall").onchange=e=>{L.forEach(([id])=>e.target.checked?sel.add(id):sel.delete(id));list()};
+ $("#list").querySelectorAll(".ofr").forEach(i=>{i.oninput=()=>{const v=i.value.trim();v?OFF[i.dataset.o]=v:delete OFF[i.dataset.o]}});
+ $("#list").querySelectorAll(".li input[type=checkbox]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);c.closest(".li").classList.toggle("on",c.checked);tray();const t=$("#tall");if(t){const L2=shown();t.checked=L2.every(([id])=>sel.has(id))}});
+ $("#list").querySelectorAll(".pr").forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);edits[i.dataset.p+"|"+aud]=isFinite(v)&&v>0?v:null;const w=$(`[data-w="${i.dataset.p}"]`);if(w)w.innerHTML=wgTxt(edits[i.dataset.p+"|"+aud]);const cc=$(`[data-c="${i.dataset.p}"]`);if(cc)cc.textContent=costTxt(i.dataset.p,dsc(price(i.dataset.p)))});tray()}
 // ---- owner-only price review: purchase (basic), DP (basic), customer (incl. GST), MRP ----
 const n0=v=>v==null||v===""?"":String(v);
 function costVal(id){const c=COST[id];return c==null?"":typeof c==="object"?"M":c}
@@ -134,18 +150,18 @@ function dealers(){$("#tray").hidden=true;const rows=Object.entries(DL).sort((a,
  $("#dadd").onclick=()=>{const name=$("#dn").value.trim(),extra=+$("#dx").value;if(!name)return alert("Type the dealer name.");if(!(extra>0))return alert("Enter the extra %.");send("POST",{name,extra,note:$("#dnote").value.trim()})};
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirm("Remove plan for "+b.dataset.del+"?")&&send("DELETE",{name:b.dataset.del}))}
 function tray(){$("#tray").hidden=!sel.size;$("#cnt").textContent=sel.size+" selected"}
-function payload(){return {extra:plan(),to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null}))}}
+function payload(){return {extra:plan(),to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),disc:DISC,free:FREE.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null,o:OFF[id]||""}))}}
 async function remember(){if(plan())return;for(const k in edits){const [id,a]=k.split("|");const v=edits[k];const x=P[id];if(v==null)continue;if((a==="dealer"?x.dlr:(x.cus?Math.round(x.cus/(1+GSTR())):null))===v)continue;
   const sv=a==="dealer"?v:withG(v);await fetch(API+"/prices",{method:"POST",headers:H(),body:JSON.stringify({id,[a==="dealer"?"dlr":"cus"]:sv})});x[a==="dealer"?"dlr":"cus"]=sv}}
 $("#mklink").onclick=async()=>{const b=payload();if(mode==="price"){const miss=b.items.filter(x=>!x.price).length;if(miss&&!confirm(miss+" item(s) have no price and will show 'Ask price'. Continue?"))return}
  $("#mklink").disabled=true;try{await remember();const r=await fetch(API+"/links",{method:"POST",headers:H(),body:JSON.stringify(b)});const d=await r.json();if(r.status===401)return login("Please log in again.");if(!r.ok)throw new Error(d.error);
- const msg=`*Abhi Sales, Bathinda*\n${b.to?"Dear "+b.to+", here":"Here"} is your ${mode==="price"?(aud==="dealer"?"dealer price list":"price list"):"product list"} (${b.items.length} items), valid till ${new Date(d.expires).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}:\n${d.url}`;
+ const msg=`*Abhi Sales, Bathinda*\n${b.to?"Dear "+b.to+", here":"Here"} is your ${mode==="price"?(aud==="dealer"?"dealer price list":"price list"):"product list"} (${b.items.length} items), valid till ${new Date(d.expires).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}:${b.disc?"\n*Extra "+b.disc+"% off on all items*":""}${b.free?"\n🎁 Free: "+b.free:""}\n${d.url}`;
  $("#result").innerHTML=`<div class="out"><b>Link ready</b><br><a href="${d.url}" target="_blank">${d.url}</a><div class="quick"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn line" id="cp">Copy message</button></div></div>`;
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};$("#result").scrollIntoView({behavior:"smooth"});links()}
  catch(e){alert("Could not create the link: "+e.message)}finally{$("#mklink").disabled=false}};
 async function links(){const r=await fetch(API+"/links",{headers:H()});if(!r.ok){if($("#links"))$("#links").textContent="Could not load.";return}const L=await r.json();if(!$("#links"))return;
  const d=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
- $("#links").innerHTML=L.length?`<table><tr><th>Sent to</th><th>Items</th><th>Opened</th><th>Interest</th><th>Valid till</th><th>By</th></tr>${L.map(x=>`<tr><td><a href="/s/?${x.id}" target="_blank">${esc(x.to||x.id)}</a><br><small>${x.mode==="price"?x.aud:"ask price"}${OWNER&&x.extra?" · +"+x.extra+"% plan":""}</small></td><td>${x.n}</td><td>${x.views}×${x.lastView?"<br><small>last "+d(x.lastView)+"</small>":""}</td><td>${x.taps.slice(0,3).map(t=>esc(t[0]==="_all"?"Full order":t[0])+" ("+t[1]+")").join("<br>")||"–"}</td><td>${Date.now()>x.expires?"<span class='err'>expired</span>":d(x.expires)}</td><td>${esc(x.by)}</td></tr>`).join("")}</table>`:"No links yet."}
+ $("#links").innerHTML=L.length?`<table><tr><th>Sent to</th><th>Items</th><th>Opened</th><th>Interest</th><th>Valid till</th><th>By</th></tr>${L.map(x=>`<tr><td><a href="/s/?${x.id}" target="_blank">${esc(x.to||x.id)}</a><br><small>${x.mode==="price"?x.aud:"ask price"}${OWNER&&x.extra?" · +"+x.extra+"% plan":""}${x.disc?" · "+x.disc+"% off":""}${x.free?" · gift":""}</small></td><td>${x.n}</td><td>${x.views}×${x.lastView?"<br><small>last "+d(x.lastView)+"</small>":""}</td><td>${x.taps.slice(0,3).map(t=>esc(t[0]==="_all"?"Full order":t[0])+" ("+t[1]+")").join("<br>")||"–"}</td><td>${Date.now()>x.expires?"<span class='err'>expired</span>":d(x.expires)}</td><td>${esc(x.by)}</td></tr>`).join("")}</table>`:"No links yet."}
 // ---- clickable PDF ----
 async function dataURL(src){const r=await fetch(src);const b=await r.blob();return await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})}
 $("#mkpdf").onclick=async()=>{const b=payload();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});$("#mkpdf").textContent="Making PDF…";
@@ -157,18 +173,22 @@ $("#mkpdf").onclick=async()=>{const b=payload();const {jsPDF}=window.jspdf;const
  const foot=()=>{doc.setTextColor(90,104,128);doc.setFontSize(9);doc.text("ABHI SALES, MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda  |  Call/WhatsApp 94171-73298  |  abhisales.shop",W/2,Hh-8,{align:"center"});
    if(mode==="price")doc.text("Basic price + GST = price with GST. Subject to stock.",W/2,Hh-13,{align:"center"});doc.link(0,Hh-12,W,8,{url:"https://abhisales.shop/"})};
  const items=b.items;const cols=2,rows=4,cw=(W-24-8)/2,ch=56;let pg=1;head(pg);
- if(b.note){doc.setTextColor(13,27,51);doc.setFontSize(11);doc.text(b.note,12,40)}
- for(let i=0;i<items.length;i++){const k=i%(cols*rows);if(i&&k===0){foot();doc.addPage();pg++;head(pg)}
-   const x=12+(k%cols)*(cw+8),y=(b.note?46:40)+Math.floor(k/cols)*(ch+6);const it=P[items[i].id];
+ const top=[b.note,b.disc?"Extra "+b.disc+"% off on all items":"",b.free?"Free gift: "+b.free:""].filter(Boolean);
+ doc.setFontSize(11);top.forEach((t,j)=>{doc.setFont("helvetica",j&&t!==b.note?"bold":"normal");doc.setTextColor(t===b.note?13:18,t===b.note?27:120,t===b.note?51:60);doc.text(doc.splitTextToSize(t,W-24)[0],12,40+j*6)});doc.setFont("helvetica","normal");const y0=40+top.length*6;
+ let k=-1;const cap=()=>pg===1&&top.length>1?cols*(rows-1):cols*rows;
+ for(let i=0;i<items.length;i++){k++;if(k>=cap()){foot();doc.addPage();pg++;head(pg);k=0}
+   const x=12+(k%cols)*(cw+8),y=(pg===1?y0:40)+Math.floor(k/cols)*(ch+6);const it=P[items[i].id];
    doc.setDrawColor(223,229,238);doc.setFillColor(255,255,255);doc.roundedRect(x,y,cw,ch,3,3,"FD");
    try{const im=await dataURL("/"+it.img);doc.addImage(im,"JPEG",x+3,y+4,40,40)}catch(e){}
    doc.setTextColor(13,27,51);doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.text(doc.splitTextToSize(it.n,cw-50).slice(0,3),x+47,y+10);
-   const pr=items[i].price;doc.setTextColor(8,47,102);
-   if(pr){doc.setFont("helvetica","bold");doc.setFontSize(12.5);doc.text("Basic "+rs(pr),x+47,y+25);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(13,27,51);
-     doc.text("With GST ("+b.gst+"%): "+rs(Math.round(pr*(1+b.gst/100))),x+47,y+31);if(it.mrp){doc.setTextColor(90,104,128);doc.text("MRP: "+rs(it.mrp),x+47,y+36)}}
-   else{doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Ask price",x+47,y+32)}
+   const pr0=items[i].price,pr=pr0&&b.disc?Math.round(pr0*(1-b.disc/100)):pr0;doc.setTextColor(8,47,102);
+   if(pr){doc.setFont("helvetica","bold");doc.setFontSize(12.5);doc.text("Basic "+rs(pr),x+47,y+25);if(b.disc){const w=doc.getTextWidth("Basic "+rs(pr));doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(120,130,150);doc.text(rs(pr0),x+49+w,y+25);const w2=doc.getTextWidth(rs(pr0));doc.setDrawColor(120,130,150);doc.line(x+49+w,y+24,x+49+w+w2,y+24)}
+     doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(13,27,51);
+     doc.text("With GST ("+b.gst+"%): "+rs(Math.round(pr*(1+b.gst/100))),x+47,y+31);if(it.mrp&&!items[i].o){doc.setTextColor(90,104,128);doc.text("MRP: "+rs(it.mrp),x+47,y+36)}}
+   else{doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Ask price",x+47,y+28);if(b.disc){doc.setFontSize(9.5);doc.setTextColor(18,120,60);doc.text(b.disc+"% off on our price",x+47,y+33)}}
+   if(items[i].o){doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(18,120,60);doc.text(doc.splitTextToSize("Offer: "+items[i].o,cw-50)[0],x+47,y+37.5)}
    doc.setFillColor(18,140,75);doc.roundedRect(x+47,y+40,cw-52,10,5,5,"F");doc.setTextColor(255);doc.setFontSize(10);doc.text("Order on WhatsApp",x+47+(cw-52)/2,y+46.5,{align:"center"});
-   doc.link(x+47,y+40,cw-52,10,{url:"https://wa.me/919417173298?text="+encodeURIComponent("Hello Abhi Sales, I want to order: "+it.n+(items[i].price?" @ "+rs(items[i].price):""))});
+   doc.link(x+47,y+40,cw-52,10,{url:"https://wa.me/919417173298?text="+encodeURIComponent("Hello Abhi Sales, I want to order: "+it.n+(pr?" @ "+rs(pr):"")+(items[i].o?" (offer: "+items[i].o+")":""))});
    doc.setFont("helvetica","normal")}
  foot();const fn=("AbhiSales-"+(b.to||"list")).replace(/[^A-Za-z0-9-]+/g,"-")+".pdf";const file=new File([doc.output("blob")],fn,{type:"application/pdf"});
  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));

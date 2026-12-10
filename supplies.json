@@ -1,0 +1,31 @@
+{
+ "_source": "Brother India brochure (brochures/brother-new-range.pdf) and Brother support supply tables for India; older families from Brother India model lists.",
+ "families": [
+  {"name": "Toner Box laser (B series)", "sup": [["TN-B021", "Toner, 2,600 pages", "brother-tn-b021"], ["DR-B021", "Drum, 12,000 pages", "brother-dr-b021"]],
+   "models": ["HL-B2100DB", "HL-B2180DWB", "DCP-B7600DB", "DCP-B7620DWB", "DCP-B7640DWB", "MFC-B7810DWB", "HL-B2000D", "HL-B2080DW", "DCP-B7500D", "DCP-B7535DW", "MFC-B7715DW"]},
+  {"name": "Mono laser L2400 / L2600 series", "sup": [["TN-2570XL", "Toner, 3,000 pages", "brother-tn-2570xl"], ["TN-2570XXL", "Toner, 5,000 pages", null], ["DR-2570", "Drum, 15,000 pages", null]],
+   "models": ["HL-L2400D", "HL-L2440DW", "HL-L2460DN", "HL-L2460DW", "DCP-L2605DW", "DCP-L2640DW", "DCP-L2680DW", "MFC-L2805DW", "MFC-L2885DW"]},
+  {"name": "Mono laser L2300 / L2500 series", "sup": [["TN-2365", "Toner, 2,600 pages", "brother-tn-2365"], ["DR-2365", "Drum, 12,000 pages", "brother-dr-2365"]],
+   "models": ["MFC-L2701D", "MFC-L2701DW", "HL-L2321D", "HL-L2361DN", "HL-L2366DW", "DCP-L2520D", "DCP-L2541DW"]},
+  {"name": "Mono laser L2350 / L2550 / L2700 series", "sup": [["TN-2465", "Toner, 3,000 pages", "brother-tn-2465"], ["DR-2465", "Drum, 12,000 pages", null]],
+   "models": ["DCP-L2531DW", "DCP-L2535DW", "DCP-L2550DW", "HL-L2395DW", "MFC-L2710DW", "MFC-L2713DW", "MFC-L2715DW", "MFC-L2716DW", "MFC-L2730DW", "MFC-L2750DW", "MFC-L2751DW", "MFC-L2770DW", "MFC-L2771DW"]},
+  {"name": "Mono laser L5210 / L5500 series", "sup": [["TN-3608", "Toner, 3,000 pages", "brother-tn-3608"], ["TN-3608XL", "Toner, 6,000 pages", "brother-tn-3608xl"], ["TN-3608XXL", "Toner, 11,000 pages", null], ["TN-3618", "Toner, 18,000 pages", "brother-tn3618"], ["DR-3608", "Drum, 45,000 pages", null]],
+   "models": ["HL-L5210DN", "HL-L5210DW", "DCP-L5510DN", "DCP-L5660DN", "MFC-L5915DW", "HL-L6210DW", "HL-L6415DW"]},
+  {"name": "Mono laser L5000 / L5100 series", "sup": [["TN-3428", "Toner", "brother-tn-3428"]],
+   "models": ["HL-L5000D", "HL-L5100DN", "HL-L5200DW", "HL-L6200DW", "DCP-L5600DN", "MFC-L5900DW", "MFC-L6900DW"]},
+  {"name": "Colour laser L3200 / L3500 series (new)", "sup": [["TN-269BK", "Black toner, 1,500 pages", "brother-tn-269bk"], ["TN-269 C/M/Y", "Colour toner, 1,200 pages each", "brother-tn-269m|brother-tn-269y"], ["TN-269XL", "High-yield toner", null], ["DR-269CL", "Drum unit, 20,000 pages", null]],
+   "models": ["HL-L3220CDW", "HL-L3280CDW", "DCP-L3560CDW", "MFC-L3760CDW"]},
+  {"name": "Colour laser L3230 / L3551 series", "sup": [["TN-263BK", "Black toner", "brother-tn-263bk"], ["TN-263 C/M/Y", "Colour toner", "brother-tn-263c|brother-tn-263m|brother-tn-263y"]],
+   "models": ["HL-L3230CDN", "HL-L3270CDW", "DCP-L3551CDW", "MFC-L3735CDN", "MFC-L3750CDW", "MFC-L3770CDW"]},
+  {"name": "Mono laser HL-1200 / DCP-1500 series", "sup": [["TN-1020", "Toner", "brother-tn-1020"]],
+   "models": ["HL-1111", "HL-1201", "HL-1211W", "DCP-1510", "DCP-1511", "DCP-1601", "DCP-1616NW", "MFC-1811", "MFC-1911NW"]},
+  {"name": "Mono laser HL-2200 / DCP-7000 series", "sup": [["TN-2260", "Toner", "brother-tn-2260"]],
+   "models": ["HL-2240D", "HL-2250DN", "HL-2270DW", "DCP-7060D", "DCP-7065DN", "MFC-7360", "MFC-7470D", "MFC-7860DW"]},
+  {"name": "Ink tank T230 / T530 / T830 series", "sup": [["BTD100BK", "Black ink, 7,500 pages", "btd100bk"], ["BTD100 C/M/Y", "Colour ink, 5,000 pages each", "btd100c|btd100m|btd100y"]],
+   "models": ["DCP-T230", "DCP-T430W", "DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "MFC-T930DW"]},
+  {"name": "Ink tank T220 / T310 / T4000 series", "sup": [["BTD60BK", "Black ink, 7,500 pages", "btd60bk"], ["BT5000 C/M/Y", "Colour ink, 5,000 pages each", "bt5000c|bt5000m|bt5000y"]],
+   "models": ["HL-T4000DW", "MFC-T4500DW", "DCP-T220", "DCP-T420W", "DCP-T520W", "DCP-T720DW", "DCP-T820DW", "MFC-T920DW", "DCP-T310", "DCP-T510W", "DCP-T710W", "MFC-T810W", "MFC-T910DW"]},
+  {"name": "Ink tank T300 / T500 / T700 series", "sup": [["BT6000BK", "Black ink, 6,000 pages", "bt6000bk"], ["BT5000 C/M/Y", "Colour ink, 5,000 pages each", "bt5000c|bt5000m|bt5000y"]],
+   "models": ["DCP-T300", "DCP-T500W", "DCP-T700W", "MFC-T800W"]}
+ ]
+}
