@@ -87,6 +87,26 @@ function go(){{const v=n(q.value);if(v.length<3){{r.innerHTML="";return}}const h
  r.innerHTML=hits.slice(0,4).map(([f,m])=>`<div class="ffam"><p class="fm">Fits <b>${{m.slice(0,6).map(esc).join(", ")}}</b>${{m.length>6?" and more":""}} <span>· ${{esc(f.n)}}</span></p><div class="fsup">${{f.s.map(([c,d,it])=>`<div class="fs${{it.length?"":" no"}}">${{it.length?`<a href="${{P}}p/${{it[0].id}}/"><img src="${{P}}${{it[0].img}}" alt="" loading="lazy" width="72" height="72"></a>`:`<span class="ph0" aria-hidden="true">${{/drum/i.test(d)?"Drum":/ink/i.test(d)?"Ink":"Toner"}}</span>`}}<div><b>${{esc(c)}}</b><small>${{esc(d)}}</small><small class="${{it.length?"in":"ord"}}">${{it.length?"In stock":"On order"}}</small></div><a class="btn sm wa" href="https://wa.me/${{WA}}?text=${{encodeURIComponent("Hello Abhi Sales, please share the price of Brother "+c+" for my "+m[0])}}" target="_blank" rel="noopener">${{it.length?"Ask price":"Ask"}}</a></div>`).join("")}}</div></div>`).join("")}}
 q.addEventListener("input",go);document.querySelectorAll("#fhint [data-m]").forEach(b=>b.onclick=()=>{{q.value=b.dataset.m;go();q.focus()}});
 const u=new URLSearchParams(location.search).get("model");if(u){{q.value=u;go()}}}})();</script>'''
+_I = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg>'
+ICO = {"drop": _I("M12 2.7C9 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3-7-6-11.3z"),
+       "tag": _I("M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"),
+       "grid": _I("M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"),
+       "doc": _I("M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"),
+       "pin": _I("M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"),
+       "dots": _I("M5 5h3v3H5zm5.5 0h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zm5.5 0h3v3h-3zm5.5 0h3v3h-3zM5 16h3v3H5zm5.5 0h3v3h-3zM16 16h3v3h-3z")}
+def fab(text="Hello Abhi Sales", tag="wa-float"):
+    """Floating ball: tap to open the important links (WhatsApp first)."""
+    L = [("wa", "WhatsApp us", wa(text, tag), SVG_WA, True), ("call", "Call 94171-73298", "/go/call/", SVG_PH, False),
+         ("t", "Toner & ink finder", "/toner/", ICO["drop"], False), ("o", "Current offers", "/#offers", ICO["tag"], False),
+         ("p", "All products", "/#catalogue", ICO["grid"], False), ("b", "Brochures", "/#brochures", ICO["doc"], False),
+         ("m", "Shop location", MAP, ICO["pin"], True), ("ig", "Instagram", IG, SVG_IG, True), ("fb", "Facebook", FB, SVG_FB, True)]
+    li = "".join(f'<li><a class="q-{k}" href="{e(h)}"{" target=_blank rel=noopener" if ext else ""}><span>{lab}</span><i>{ic}</i></a></li>' for k, lab, h, ic, ext in L)
+    return (f'<div class="ball" id="ball"><ul id="balllist" hidden>{li}</ul><button type="button" class="fab" aria-expanded="false" aria-controls="balllist" aria-label="Quick links: WhatsApp, call, toner finder, offers">'
+            f'<span class="b-on">{ICO["dots"]}</span><span class="b-x" aria-hidden="true">×</span></button></div>'
+            '<script>(function(){const b=document.querySelector("#ball .fab"),l=document.getElementById("balllist");'
+            'const t=o=>{b.setAttribute("aria-expanded",o);l.hidden=!o;document.getElementById("ball").classList.toggle("open",o)};'
+            'b.onclick=e=>{e.stopPropagation();t(l.hidden)};document.addEventListener("click",e=>{if(!e.target.closest("#ball"))t(false)});'
+            'document.addEventListener("keydown",e=>{if(e.key==="Escape")t(false)});l.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>t(false)))})();</script>')
 def brand_pill(name, f):
     p = f"img/brands/{f}.png"
     return f'<span><img src="{p}" alt="{e(name)}" height="28" style="height:28px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
@@ -133,7 +153,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="soc"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{SVG_IG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{SVG_FB}</a></div></div>
 <div class="card-addr"><b>ABHI SALES</b><p style="margin-top:8px">MCB Z3-03189, Street No. 2, Arya Nagar<br>Opp. Shree Kabir Park, Amrik Singh Road<br>Bathinda, Punjab</p><p>Head office: Giddarbaha</p><p>Mobile / WhatsApp: <a href="tel:+919417173298">94171-73298</a><br>Office: <a href="tel:+911645013298">0164-5013298</a></p></div></div></section>
 <footer><div class="wrap">© Abhi Sales, Bathinda. Prices on request, subject to stock. Brand names belong to their owners.</div></footer>
-<a class="fab" href="{e(wa("Hello Abhi Sales", "wa-float"))}" target="_blank" rel="noopener" aria-label="WhatsApp Abhi Sales">{SVG_WA}</a>
+{fab()}
 <script>
 const g=document.getElementById('grid'),q=document.getElementById('q'),em=document.getElementById('empty');let f='';
 function run(){{const s=q.value.trim().toLowerCase();let n=0;for(const c of g.children){{const ok=(!f||c.dataset.cat===f)&&(!s||c.dataset.name.includes(s));c.hidden=!ok;if(ok)n++}}em.hidden=n>0}}
@@ -154,7 +174,7 @@ def short(path, title, desc, img, target, button):
 <main class="page"><h1>{e(title)}</h1><p class="sub">{e(desc)}</p><img class="shot" src="../../{img}" alt="{e(title)}">
 <div class="cta"><a class="btn" href="{target}">{button}</a><a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price for: " + title, "ask-" + path.replace("/", "-")))}" target="_blank" rel="noopener">{SVG_WA}Ask price</a></div>
 <p class="addr">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda<br>Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
-<p><a class="btn line sm" href="../../">See all products</a></p></main></body></html>''')
+<p><a class="btn line sm" href="../../">See all products</a></p></main>{fab("Hello Abhi Sales, about: " + title, "wa-ball-" + path.replace("/", "-"))}</body></html>''')
 for b in D["brochures"]:
     short(f"b/{b['slug']}", f"{b['brand']} {b['model']} brochure", b["desc"], f"img/b/{b['slug']}.jpg", f"../../brochures/{b['slug']}.pdf", "Open PDF brochure")
 for o in O:
@@ -227,7 +247,7 @@ def ppage(i):
 {fitsh}
 <p class="note" style="margin-top:22px">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park, Amrik Singh Road, Bathinda · Office 0164-5013298</p></div></div>
 {f'<section class="blk" style="padding-top:0"><div class="head"><div><h2>More in {e(CATNAME.get(k, "this range"))}</h2></div></div><div class="grid">{relh}</div></section>' if relh else ""}
-</main><a class="fab" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener" aria-label="WhatsApp Abhi Sales">{SVG_WA}</a></body></html>''')
+</main>{fab("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"])}</body></html>''')
 for i in D["items"]: ppage(i)
 os.makedirs("toner", exist_ok=True)
 open("toner/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -239,7 +259,7 @@ open("toner/index.html", "w").write(f'''<!doctype html><html lang="en"><head><me
 <a class="btn wa" href="{e(wa("Hello Abhi Sales, which toner/ink fits my printer?", "wa-toner"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="wrap" style="padding:26px 0 50px"><h1 style="font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:800;font-stretch:110%">Which toner or ink fits my printer?</h1>
 <p style="color:var(--mute);margin:0 0 18px;max-width:60ch">Genuine Brother toner, drums and ink bottles from the Authorised Distributor in Bathinda. Type your printer model below.</p>{finder("../")}
-<p class="note" style="color:var(--mute);font-size:14px;margin-top:22px">ABHI SALES · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p></main></body></html>''')
+<p class="note" style="color:var(--mute);font-size:14px;margin-top:22px">ABHI SALES · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p></main>{fab("Hello Abhi Sales, which toner/ink fits my printer?", "wa-toner-ball")}</body></html>''')
 urls = [SITE, SITE + "toner/"] + [f"{SITE}p/{i['id']}/" for i in D["items"]] + [f"{SITE}b/{b['slug']}/" for b in D["brochures"]]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nDisallow: /staff/\nDisallow: /admin/\nDisallow: /s/\nDisallow: /go/\nSitemap: {SITE}sitemap.xml\n")
