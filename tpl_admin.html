@@ -49,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;b
 <div class="save" id="savebar" hidden><div class="wrap"><b id="dirty">Unsaved changes</b><span class="msg" id="smsg"></span><button class="btn line" id="undo">Undo</button><button class="btn" id="save">Save to website</button></div></div>
 <script>
 const API="https://abhisales-api.printsaathi.workers.dev",$=s=>document.querySelector(s),app=$("#app");
-let T="",DOC={},ORIG="",CAT={},SUP=[],OFF0=[],STATS=null,view="products",pf={q:"",g:""},open1=null,promo=null;
+let LEADS=[],T="",DOC={},ORIG="",CAT={},SUP=[],OFF0=[],STATS=null,view="leads",pf={q:"",g:""},open1=null,promo=null;
 try{T=localStorage.getItem("as.tok")||""}catch(e){}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const H=()=>({"Authorization":"Bearer "+T});
@@ -65,7 +65,7 @@ function login(msg){$("#savebar").hidden=true;app.innerHTML=`<div class="panel" 
 async function load(){if(!T)return login();app.innerHTML=`<div class="panel">Loading…</div>`;
  try{const [c,d,s,o]=await Promise.all([api("/prices"),fetch(API+"/site",{cache:"no-store"}).then(r=>r.json()),fetch("/supplies.json",{cache:"no-store"}).then(r=>r.json()),fetch("/offers.json",{cache:"no-store"}).then(r=>r.json())]);
   CAT=c;DOC=d||{};SUP=s.families;OFF0=o;ORIG=JSON.stringify(DOC);
-  try{STATS=await api("/stats")}catch(e){if(e.status===403)return login("This page is for the owner only.")}
+  try{STATS=await api("/stats");LEADS=await api("/leads")}catch(e){if(e.status===403)return login("This page is for the owner only.")}
   render()}catch(e){if(e.status===401||e.status===403)return login(e.status===403?"This page is for the owner only.":"Please log in again.");app.innerHTML=`<div class="panel msg err">${esc(e.message)}</div>`}}
 const dirty=()=>JSON.stringify(DOC)!==ORIG;
 function mark(){$("#savebar").hidden=!dirty();$("#smsg").textContent=""}
@@ -82,9 +82,23 @@ async function upImg(file,path,w,h,fit){const img=await new Promise((ok,no)=>{co
  DOC.imgs={...(DOC.imgs||{}),[path]:r.rev};DOC.rev=r.rev;ORIG=JSON.stringify({...JSON.parse(ORIG),imgs:DOC.imgs,rev:r.rev});return URL.createObjectURL(blob)}
 const imgFor=(id,it)=>DOC.imgs&&DOC.imgs["p/"+id+".jpg"]?API+"/site/img/p/"+id+".jpg?v="+DOC.imgs["p/"+id+".jpg"]:"/"+(it.img||"img/emblem.png");
 
-function tabs(){const t=[["products","Products"],["offers","Offers & banner"],["finder","Toner finder"],["stats","Website stats"]];
+function tabs(){const nl=LEADS.filter(l=>l.status==="new").length;const t=[["leads","Call backs"+(nl?" ("+nl+")":"")],["products","Products"],["offers","Offers & banner"],["finder","Toner finder"],["stats","Website stats"]];
  return `<div class="tabs seg" id="tabs">${t.map(([k,l])=>`<button data-v="${k}" aria-pressed="${view===k}">${l}</button>`).join("")}</div>`}
-function render(){({products,offers,finder,stats,promote})[view]();document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});mark()}
+function render(){({leads,products,offers,finder,stats,promote})[view]();document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});mark()}
+
+/* ---------- call-back requests ---------- */
+function leads(){const st={new:"New",called:"Called",done:"Done",spam:"Spam"};const show=leads.f||"open";
+ const L=LEADS.filter(l=>show==="all"||(show==="open"?l.status==="new"||l.status==="called":l.status===show));
+ const when=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+ app.innerHTML=tabs()+`<div class="panel"><h2>Call back requests</h2><p class="h">From the "Request a call back" form on the website. Call them, then mark Called or Done.</p>
+<div class="seg" id="lf">${[["open","To do"],["done","Done"],["all","All"]].map(([k,l])=>`<button data-l="${k}" aria-pressed="${show===k}">${l}</button>`).join("")}</div>
+<div class="pl">${L.map(l=>`<div class="pr"><div class="hd" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(l.name||"No name")} · ${esc(l.phone.replace(/(\d{5})(\d{5})/,"$1 $2"))}</b>
+<small>${when(l.at)} · call ${esc(l.when||"any time")} · from ${esc(l.page||"/")}</small><span class="bdg ${l.status==="new"?"n":l.status==="called"?"c":"h"}">${st[l.status]}</span>
+${l.need?`<p style="margin:6px 0 0;font-size:14px">${esc(l.need)}</p>`:""}</div>
+<div class="bt"><a class="btn xs" href="tel:+91${esc(l.phone)}">Call</a><a class="btn wa xs" target="_blank" rel="noopener" href="https://wa.me/91${esc(l.phone)}?text=${encodeURIComponent("Hello"+(l.name?" "+l.name:"")+", this is Abhi Sales, Bathinda. You asked for a call back"+(l.need?" about: "+l.need:"")+".")}">WhatsApp</a></div></div>
+<div class="row" style="margin-top:8px">${["called","done","spam"].filter(k=>k!==l.status).map(k=>`<button class="btn line xs" data-ls="${l.id}|${k}">Mark ${st[k]}</button>`).join("")}</div></div>`).join("")||"<p>Nothing here.</p>"}</div></div>`;
+ document.querySelectorAll("#lf button").forEach(b=>b.onclick=()=>{leads.f=b.dataset.l;render()});
+ document.querySelectorAll("[data-ls]").forEach(b=>b.onclick=async()=>{const [id,status]=b.dataset.ls.split("|");try{await api("/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,status})});LEADS.find(x=>x.id===id).status=status;render()}catch(e){alert(e.message)}})}
 
 /* ---------- products ---------- */
 function allItems(){const ed=DOC.items||{},ad=DOC.add||{};const L=Object.entries(CAT).filter(([id])=>!ad[id]).map(([id,x])=>({id,n:(ed[id]||{}).name||x.n,b:(ed[id]||{}).brand||x.b,c:(ed[id]||{}).cat||x.c,fire:(ed[id]||{}).fire??x.fire,img:x.img,q:x.q,hide:!!(ed[id]||{}).hide,sold:!!(ed[id]||{}).sold,isNew:false}));

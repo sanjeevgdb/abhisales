@@ -93,10 +93,11 @@ ICO = {"drop": _I("M12 2.7C9 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3-7-6-11.3z"),
        "grid": _I("M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"),
        "doc": _I("M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.4h8V18H8z"),
        "pin": _I("M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"),
+       "back": _I("M20 15.5a11.4 11.4 0 0 1-3.6-.57 1 1 0 0 0-1 .25l-2.2 2.2a15.1 15.1 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .25-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1zM19 12h2a9 9 0 0 0-9-9v2a7 7 0 0 1 7 7zm-4 0h2a5 5 0 0 0-5-5v2a3 3 0 0 1 3 3z"),
        "dots": _I("M5 5h3v3H5zm5.5 0h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zm5.5 0h3v3h-3zm5.5 0h3v3h-3zM5 16h3v3H5zm5.5 0h3v3h-3zM16 16h3v3h-3z")}
 def fab(text="Hello Abhi Sales", tag="wa-float"):
     """Floating ball: tap to open the important links (WhatsApp first)."""
-    L = [("wa", "WhatsApp us", wa(text, tag), SVG_WA, True), ("call", "Call 94171-73298", "/go/call/", SVG_PH, False),
+    L = [("wa", "WhatsApp us", wa(text, tag), SVG_WA, True), ("cb", "Request a call back", "#callback", ICO["back"], False), ("call", "Call 94171-73298", "/go/call/", SVG_PH, False),
          ("t", "Toner & ink finder", "/toner/", ICO["drop"], False), ("o", "Current offers", "/#offers", ICO["tag"], False),
          ("p", "All products", "/#catalogue", ICO["grid"], False), ("b", "Brochures", "/#brochures", ICO["doc"], False),
          ("m", "Shop location", MAP, ICO["pin"], True), ("ig", "Instagram", IG, SVG_IG, True), ("fb", "Facebook", FB, SVG_FB, True)]
@@ -106,7 +107,26 @@ def fab(text="Hello Abhi Sales", tag="wa-float"):
             '<script>(function(){const b=document.querySelector("#ball .fab"),l=document.getElementById("balllist");'
             'const t=o=>{b.setAttribute("aria-expanded",o);l.hidden=!o;document.getElementById("ball").classList.toggle("open",o)};'
             'b.onclick=e=>{e.stopPropagation();t(l.hidden)};document.addEventListener("click",e=>{if(!e.target.closest("#ball"))t(false)});'
-            'document.addEventListener("keydown",e=>{if(e.key==="Escape")t(false)});l.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>t(false)))})();</script>')
+            'document.addEventListener("keydown",e=>{if(e.key==="Escape")t(false)});l.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>t(false)))})();</script>' + CALLBACK)
+CALLBACK = """<dialog id="cbd" class="cbd" aria-labelledby="cbh"><form id="cbf" method="dialog" novalidate>
+<h2 id="cbh">Request a call back</h2><p class="cbs">Leave your number and Abhi Sales will call you.</p>
+<label>Your name<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Mobile number<input name="phone" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"></label>
+<label>What do you need?<textarea name="need" maxlength="300" rows="3" placeholder="e.g. Toner for DCP-T230, or a billing printer for my shop"></textarea></label>
+<fieldset><legend>Best time to call</legend><div class="cbt"><label><input type="radio" name="when" value="Now" checked>Now</label><label><input type="radio" name="when" value="Morning">Morning</label><label><input type="radio" name="when" value="Afternoon">Afternoon</label><label><input type="radio" name="when" value="Evening">Evening</label></div></fieldset>
+<input name="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<p class="cbm" id="cbm" role="status"></p>
+<div class="cba"><button type="button" class="btn line" id="cbx">Cancel</button><button type="submit" class="btn" id="cbgo">Call me back</button></div></form></dialog>
+<script>(function(){const d=document.getElementById("cbd"),f=document.getElementById("cbf"),m=document.getElementById("cbm");
+const open=e=>{if(e)e.preventDefault();m.textContent="";m.className="cbm";f.hidden=false;d.showModal?d.showModal():d.setAttribute("open","")};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#callback"]');if(a)open(e)});if(location.hash==="#callback")open();
+document.getElementById("cbx").onclick=()=>d.close();
+f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.page=location.pathname;const ph=v.phone.replace(/\\D/g,"").slice(-10);
+ if(!/^[6-9]\\d{9}$/.test(ph)){m.className="cbm err";m.textContent="Please enter a 10-digit mobile number.";f.phone.focus();return}
+ const g=document.getElementById("cbgo");g.disabled=true;g.textContent="Sending…";
+ try{const r=await fetch("https://abhisales-api.printsaathi.workers.dev/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)});const j=await r.json();if(!r.ok)throw new Error(j.error||"Could not send");
+  f.reset();m.className="cbm ok";m.textContent="Thank you. We will call you soon. For urgent needs, WhatsApp 94171-73298.";g.textContent="Sent";setTimeout(()=>{d.close();g.disabled=false;g.textContent="Call me back"},3500)}
+ catch(err){m.className="cbm err";m.textContent=err.message+" You can also WhatsApp 94171-73298.";g.disabled=false;g.textContent="Call me back"}}})();</script>"""
 def brand_pill(name, f):
     p = f"img/brands/{f}.png"
     return f'<span><img src="{p}" alt="{e(name)}" height="28" style="height:28px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
@@ -149,7 +169,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 </main>
 <section class="contact" id="contact"><div class="wrap"><div><h2>Visit or call us</h2>
 <p style="margin-top:14px">Talk to us for printers, supplies, POS setups or dealer rates. We reply on WhatsApp.</p>
-<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-contact"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp us</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
+<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-contact"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp us</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="#callback">Request a call back</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
 <div class="soc"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{SVG_IG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{SVG_FB}</a></div></div>
 <div class="card-addr"><b>ABHI SALES</b><p style="margin-top:8px">MCB Z3-03189, Street No. 2, Arya Nagar<br>Opp. Shree Kabir Park, Amrik Singh Road<br>Bathinda, Punjab</p><p>Head office: Giddarbaha</p><p>Mobile / WhatsApp: <a href="tel:+919417173298">94171-73298</a><br>Office: <a href="tel:+911645013298">0164-5013298</a></p></div></div></section>
 <footer><div class="wrap">© Abhi Sales, Bathinda. Prices on request, subject to stock. Brand names belong to their owners.</div></footer>
