@@ -105,12 +105,12 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="cmyk"></div>{BANNER}
 <header class="bar"><div class="wrap"><a class="logo" href="#top"><img src="img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="#toner">Toner finder</a><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
-<a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
+<a class="btn line sm offbtn" href="#toner">Toner</a><a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <section class="hero" id="top"><div class="wrap">
 <div><div class="adist"><span>Authorised Distributor</span><div class="lg"><img src="img/brands/brother.png" alt="Brother" height="40"><i aria-hidden="true"></i><img src="img/brands/tvse.png" alt="TVS Electronics" height="40"></div></div>
 <h1>Printers, ink and billing machines for Bathinda</h1>
 <p class="lead">Genuine Brother printers and supplies, TVS-E keyboards, receipt printers and office machines for shops, offices and dealers. Tell us what you need on WhatsApp and get a price quickly.</p>
-<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:", "wa-hero"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
+<div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:", "wa-hero"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#toner">Find toner / ink for my printer</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
 <div class="facts"><div><b>{len(D["items"])}</b>products in stock</div><div><b>{len(D["brochures"])}</b>brochures to download</div><div><b>Dealers</b>welcome, ask for rates</div></div></div>
 <div class="stage" aria-hidden="true"><div class="disc"></div>
 <img class="s-print" src="img/hero/brother-dcp-b7620dwb.png" alt=""><img class="s-pos" src="img/hero/gb-sp-pos893-3-usb-lan.png" alt="">
