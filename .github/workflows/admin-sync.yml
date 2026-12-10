@@ -1,0 +1,25 @@
+name: Admin panel sync
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: admin-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull settings and rebuild
+        run: python3 sync_admin.py
+      - name: Publish if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Abhi Sales admin"
+            git config user.email "noreply@abhisales.shop"
+            git add -A
+            git commit -m "Admin panel update"
+            git push
+          fi

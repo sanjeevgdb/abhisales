@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /staff/
+Disallow: /admin/
 Disallow: /s/
 Disallow: /go/
 Sitemap: https://abhisales.shop/sitemap.xml

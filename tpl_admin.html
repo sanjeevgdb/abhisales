@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Abhi Sales · Website admin</title><meta name="theme-color" content="#0b4fa3"><link rel="icon" href="/img/icon.png">
+{{FONT}}<style>{{CSS}}
+body{padding-bottom:90px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:16px 0}
+.panel h2{font-size:22px;margin:0 0 4px}.panel>p.h{color:var(--mute);margin:0 0 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute);flex:1 1 180px}
+.f input,.f select,.f textarea{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.f textarea{padding:10px 12px;min-height:70px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs{margin:16px 0 0}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;margin:6px 14px 6px 0}.sw input{width:20px;height:20px}
+.pl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pr .hd{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.pr img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#fff}
+.pr b{font-size:14px;line-height:1.3;display:block}.pr small{color:var(--mute);font-size:12px}
+.pr .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pr .ed{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.bdg{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:4px;vertical-align:1px}
+.bdg.h{background:#eceff4;color:#5a6880}.bdg.s{background:#fdecea;color:#b42318}.bdg.n{background:#e8f6ee;color:#1f6b3d}.bdg.c{background:#fff1d6;color:#7a4b00}
+.btn.xs{min-height:34px;padding:0 12px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpi div{background:var(--paper);border-radius:14px;padding:12px}.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}.kpi small{color:var(--mute);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);margin:8px 0 4px}
+.bars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n{text-align:right;font-weight:700;white-space:nowrap}
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(13,27,51,.08);padding:12px 0;z-index:25}
+.save .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.save b{margin-right:auto;font-size:14px}
+.msg{font-weight:600;font-size:14px}.msg.ok{color:#1f6b3d}.msg.err{color:#b42318}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:13px;font-weight:600;background:#fff}
+.chips span.add{border-color:#2f9e5b;background:#f2faf5}.chips button{border:0;background:none;color:#b42318;font-weight:800;cursor:pointer;padding:0 0 0 6px}
+.offl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.of{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.of img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--paper)}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.studio canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+@media (max-width:760px){.studio{grid-template-columns:1fr}}
+.cap{white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:10px;font-size:14px}
+.bar .wrap>span{display:flex;align-items:center;margin-left:auto}.bar .logo b{white-space:nowrap}
+@media (max-width:420px){.bar .logo b{font-size:17px}.site{padding:0 9px;margin-left:5px}}
+.site{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;margin-left:8px;text-decoration:none}
+</style></head><body>
+<div class="cmyk"></div>
+<header class="bar"><div class="wrap"><a class="logo" href="/"><img src="/img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a><span><a class="site" href="/staff/">Staff page</a><a class="site" href="/" target="_blank" rel="noopener">Website</a></span></div></header>
+<main class="wrap" id="app"></main>
+<div class="save" id="savebar" hidden><div class="wrap"><b id="dirty">Unsaved changes</b><span class="msg" id="smsg"></span><button class="btn line" id="undo">Undo</button><button class="btn" id="save">Save to website</button></div></div>
+<script>
+const API="https://abhisales-api.printsaathi.workers.dev",$=s=>document.querySelector(s),app=$("#app");
+let T="",DOC={},ORIG="",CAT={},SUP=[],OFF0=[],STATS=null,view="products",pf={q:"",g:""},open1=null,promo=null;
+try{T=localStorage.getItem("as.tok")||""}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const H=()=>({"Authorization":"Bearer "+T});
+async function api(p,o={}){const r=await fetch(API+p,{...o,headers:{...H(),...(o.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||("Error "+r.status)),{status:r.status,d});return d}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+const BR=["Brother","TVS-E","Gobbler","G-Link","Tp-Link","Other / unbranded"];
+const CATS0=["Printers","Genuine Toner & Drums","Ink","POS & Billing","Keyboards & Mice","Cables & Converters","Audio & Accessories","Networking","Office Equipment","Laptop & PC Parts","Others"];
+
+function login(msg){$("#savebar").hidden=true;app.innerHTML=`<div class="panel" style="max-width:420px;margin:40px auto"><h2>Website admin</h2><p class="h">Owner PIN only.</p>
+<label class="f">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label><p class="msg err">${esc(msg||"")}</p><button class="btn" id="go" style="width:100%">Log in</button></div>`;
+ const go=async()=>{try{const r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:$("#pin").value})});const d=await r.json();if(!r.ok)throw new Error(d.error);T=d.token;try{localStorage.setItem("as.tok",T);localStorage.setItem("as.name",d.name)}catch(e){}load()}catch(e){login(e.message)}};
+ $("#go").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()}}
+async function load(){if(!T)return login();app.innerHTML=`<div class="panel">Loading…</div>`;
+ try{const [c,d,s,o]=await Promise.all([api("/prices"),fetch(API+"/site",{cache:"no-store"}).then(r=>r.json()),fetch("/supplies.json",{cache:"no-store"}).then(r=>r.json()),fetch("/offers.json",{cache:"no-store"}).then(r=>r.json())]);
+  CAT=c;DOC=d||{};SUP=s.families;OFF0=o;ORIG=JSON.stringify(DOC);
+  try{STATS=await api("/stats")}catch(e){if(e.status===403)return login("This page is for the owner only.")}
+  render()}catch(e){if(e.status===401||e.status===403)return login(e.status===403?"This page is for the owner only.":"Please log in again.");app.innerHTML=`<div class="panel msg err">${esc(e.message)}</div>`}}
+const dirty=()=>JSON.stringify(DOC)!==ORIG;
+function mark(){$("#savebar").hidden=!dirty();$("#smsg").textContent=""}
+$("#undo").onclick=()=>{DOC=JSON.parse(ORIG);render();mark()};
+$("#save").onclick=async()=>{$("#smsg").className="msg";$("#smsg").textContent="Saving…";
+ try{const r=await api("/site",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(DOC)});DOC.rev=r.rev;ORIG=JSON.stringify(DOC);
+  $("#savebar").hidden=false;$("#dirty").textContent="Saved";$("#smsg").className="msg ok";$("#smsg").textContent="Live on the website in about 10 minutes.";setTimeout(()=>{if(!dirty())$("#savebar").hidden=true;$("#dirty").textContent="Unsaved changes"},6000)}
+ catch(e){$("#smsg").className="msg err";$("#smsg").textContent=e.message}};
+async function upImg(file,path,w,h,fit){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("Could not read the photo"));i.src=URL.createObjectURL(file)});
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);
+ const s=fit==="cover"?Math.max(w/img.width,h/img.height):Math.min(w*.92/img.width,h*.92/img.height);x.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s);
+ const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.86));
+ const r=await api("/site/img?path="+encodeURIComponent(path),{method:"POST",headers:{"Content-Type":"image/jpeg"},body:blob});
+ DOC.imgs={...(DOC.imgs||{}),[path]:r.rev};DOC.rev=r.rev;ORIG=JSON.stringify({...JSON.parse(ORIG),imgs:DOC.imgs,rev:r.rev});return URL.createObjectURL(blob)}
+const imgFor=(id,it)=>DOC.imgs&&DOC.imgs["p/"+id+".jpg"]?API+"/site/img/p/"+id+".jpg?v="+DOC.imgs["p/"+id+".jpg"]:"/"+(it.img||"img/emblem.png");
+
+function tabs(){const t=[["products","Products"],["offers","Offers & banner"],["finder","Toner finder"],["stats","Website stats"]];
+ return `<div class="tabs seg" id="tabs">${t.map(([k,l])=>`<button data-v="${k}" aria-pressed="${view===k}">${l}</button>`).join("")}</div>`}
+function render(){({products,offers,finder,stats,promote})[view]();document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});mark()}
+
+/* ---------- products ---------- */
+function allItems(){const ed=DOC.items||{},ad=DOC.add||{};const L=Object.entries(CAT).filter(([id])=>!ad[id]).map(([id,x])=>({id,n:(ed[id]||{}).name||x.n,b:(ed[id]||{}).brand||x.b,c:(ed[id]||{}).cat||x.c,fire:(ed[id]||{}).fire??x.fire,img:x.img,q:x.q,hide:!!(ed[id]||{}).hide,sold:!!(ed[id]||{}).sold,isNew:false}));
+ Object.entries(ad).forEach(([id,a])=>L.unshift({id,n:a.name,b:a.brand,c:a.cat,fire:!!a.fire,img:"img/emblem.png",hide:!!a.hide,sold:!!a.sold,isNew:true}));return L}
+function products(){const L=allItems(),q=pf.q.toLowerCase();
+ const S=L.filter(x=>(!q||(x.n+" "+x.b+" "+x.c).toLowerCase().includes(q))&&(!pf.g||(pf.g==="hide"&&x.hide)||(pf.g==="sold"&&x.sold)||(pf.g==="new"&&x.isNew)||(pf.g==="fire"&&x.fire)));
+ app.innerHTML=tabs()+`<div class="panel"><h2>Products on the website</h2><p class="h">Edit, hide or mark sold out. Tap Promote on any product to make a poster for WhatsApp, Instagram and Facebook.</p>
+<div class="row"><label class="f" style="flex:2 1 220px">Search<input id="q" value="${esc(pf.q)}" placeholder="Model or name"></label><button class="btn" id="addp">Add new product</button></div>
+<div class="seg" style="margin-top:10px" id="pg">${[["","All "+L.length],["new","New"],["fire","Clearance"],["sold","Sold out"],["hide","Hidden"]].map(([k,l])=>`<button data-g="${k}" aria-pressed="${pf.g===k}">${l}</button>`).join("")}</div>
+<div id="newp"></div><div class="pl">${S.slice(0,150).map(row).join("")||"<p>No products.</p>"}</div>${S.length>150?`<p class="h">Showing 150 of ${S.length}. Search to narrow.</p>`:""}</div>`;
+ $("#q").oninput=e=>{pf.q=e.target.value;const p=e.target.selectionStart;products();$("#q").focus();$("#q").setSelectionRange(p,p)};
+ document.querySelectorAll("#pg button").forEach(b=>b.onclick=()=>{pf.g=b.dataset.g;products()});
+ $("#addp").onclick=()=>{$("#newp").innerHTML=edForm({id:"",n:"",b:"Brother",c:"Printers",fire:false,isNew:true},true);bindEd(null)};
+ document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{open1=open1===b.dataset.ed?null:b.dataset.ed;products()});
+ document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{promo={id:b.dataset.pm};view="promote";render();scrollTo(0,0)});
+ if(open1)bindEd(open1);mark()}
+function row(x){return `<div class="pr"><div class="hd"><img src="${esc(imgFor(x.id,x))}" alt="" loading="lazy"><div><b>${esc(x.n)}</b><small>${esc(x.b)} · ${esc(x.c)}${x.q!=null?" · Stock "+x.q:""}</small>
+${x.isNew?'<span class="bdg n">New</span>':""}${x.fire?'<span class="bdg c">Clearance</span>':""}${x.sold?'<span class="bdg s">Sold out</span>':""}${x.hide?'<span class="bdg h">Hidden</span>':""}</div>
+<div class="bt"><button class="btn line xs" data-ed="${esc(x.id)}">${open1===x.id?"Close":"Edit"}</button><button class="btn xs" data-pm="${esc(x.id)}">Promote</button></div></div>${open1===x.id?edForm(x):""}</div>`}
+function edForm(x,neu){const cats=[...new Set([...CATS0,...Object.values(CAT).map(c=>c.c)])].filter(Boolean);
+ return `<div class="ed" id="ed"><div class="row"><label class="f" style="flex:2 1 260px">Name<input id="en" value="${esc(x.n)}" placeholder="e.g. Brother HL-L2460DN Mono Laser Printer"></label>
+<label class="f">Brand<select id="eb">${[...new Set([...BR,x.b])].map(b=>`<option ${b===x.b?"selected":""}>${esc(b)}</option>`).join("")}</select></label>
+<label class="f">Category<select id="ec">${[...new Set([...cats,x.c])].map(c=>`<option ${c===x.c?"selected":""}>${esc(c)}</option>`).join("")}</select></label></div>
+<div style="margin-top:8px"><label class="sw"><input type="checkbox" id="eh" ${x.hide?"":"checked"}>Show on website</label><label class="sw"><input type="checkbox" id="es" ${x.sold?"checked":""}>Sold out</label><label class="sw"><input type="checkbox" id="ef" ${x.fire?"checked":""}>Clearance</label></div>
+<div class="row" style="margin-top:8px"><label class="f">${neu?"Photo":"Replace photo"}<input type="file" id="ei" accept="image/*"></label>${neu?`<button class="btn" id="eadd">Add product</button>`:x.isNew?`<button class="btn line" id="edel" style="color:#b42318">Delete product</button>`:""}</div>
+<p class="msg" id="emsg"></p>${neu?`<p class="h" style="color:var(--mute);font-size:13px">After saving, set its dealer and customer price in Price review on the staff page.</p>`:""}</div>`}
+function bindEd(id){const g=k=>$(k);if(id===null){
+  g("#eadd").onclick=async()=>{const n=g("#en").value.trim();if(n.length<4){g("#emsg").className="msg err";g("#emsg").textContent="Type the product name.";return}
+   let nid=slug(n);while(CAT[nid]||(DOC.add||{})[nid])nid+="-2";
+   DOC.add={...(DOC.add||{}),[nid]:{name:n,brand:g("#eb").value,cat:g("#ec").value,fire:g("#ef").checked,sold:g("#es").checked,hide:!g("#eh").checked}};
+   const f=g("#ei").files[0];if(f){g("#emsg").textContent="Uploading photo…";try{await upImg(f,"p/"+nid+".jpg",800,800)}catch(e){g("#emsg").className="msg err";g("#emsg").textContent=e.message;return}}
+   CAT[nid]={n,b:g("#eb").value,c:g("#ec").value,img:"img/emblem.png",fire:g("#ef").checked};open1=null;products()};return}
+ const isNew=!!(DOC.add||{})[id];const set=(k,v)=>{if(isNew){DOC.add[id]={...DOC.add[id],[k==="n"?"name":k]:v}}else{DOC.items={...(DOC.items||{})};DOC.items[id]={...(DOC.items[id]||{}),[k]:v};
+   const base=CAT[id];const e=DOC.items[id];["name","brand","cat"].forEach(k2=>{const m={name:"n",brand:"b",cat:"c"}[k2];if(e[k2]===base[m])delete e[k2]});if(e.fire===base.fire)delete e.fire;if(!e.hide)delete e.hide;if(!e.sold)delete e.sold;if(!Object.keys(e).length)delete DOC.items[id]}mark()};
+ g("#en").onchange=e=>set(isNew?"n":"name",e.target.value.trim());g("#eb").onchange=e=>set("brand",e.target.value);g("#ec").onchange=e=>set("cat",e.target.value);
+ g("#eh").onchange=e=>set("hide",!e.target.checked);g("#es").onchange=e=>set("sold",e.target.checked);g("#ef").onchange=e=>set("fire",e.target.checked);
+ g("#ei").onchange=async e=>{const f=e.target.files[0];if(!f)return;g("#emsg").className="msg";g("#emsg").textContent="Uploading photo…";try{await upImg(f,"p/"+id+".jpg",800,800);g("#emsg").className="msg ok";g("#emsg").textContent="Photo saved. Live in about 10 minutes.";products()}catch(err){g("#emsg").className="msg err";g("#emsg").textContent=err.message}};
+ if(g("#edel"))g("#edel").onclick=()=>{if(!confirm("Delete this new product from the website?"))return;delete DOC.add[id];delete CAT[id];open1=null;products()}}
+
+/* ---------- offers & banner ---------- */
+function offers(){const B=DOC.banner||{};const L=DOC.offers||OFF0;
+ const pimg=o=>DOC.imgs&&DOC.imgs["offers/"+o.slug+".jpg"]?API+"/site/img/offers/"+o.slug+".jpg?v="+DOC.imgs["offers/"+o.slug+".jpg"]:"/img/offers/"+o.slug+".jpg";
+ app.innerHTML=tabs()+`<div class="panel"><h2>Top banner</h2><p class="h">A yellow strip at the top of every page. Keep it short.</p>
+<label class="sw"><input type="checkbox" id="bon" ${B.on?"checked":""}>Show banner</label>
+<div class="row"><label class="f" style="flex:3 1 280px">Text<input id="btx" maxlength="120" value="${esc(B.text||"")}" placeholder="e.g. Diwali offer: 5% off on all Brother toners till 31 Oct"></label>
+<label class="f" style="flex:2 1 200px">Link (optional)<input id="bln" value="${esc(B.link||"")}" placeholder="/#offers or /p/brother-tn-2570xl/"></label></div></div>
+<div class="panel"><h2>Offers</h2><p class="h">Posters in the Current offers and Clearance sections. Posters are cropped to 4:5 (1080 × 1350).</p>
+<details ${L.length?"":"open"}><summary class="btn line" style="display:inline-flex">Add new offer</summary><div class="row" style="margin-top:10px"><label class="f" style="flex:2 1 240px">Title<input id="ot" maxlength="90" placeholder="e.g. Buy 5 TN-B021 toners, get 1 drum free"></label>
+<label class="f" style="flex:2 1 240px">Short line<input id="od" maxlength="140" placeholder="e.g. Valid till stock lasts"></label><label class="f">Poster<input type="file" id="oi" accept="image/*"></label></div>
+<label class="sw"><input type="checkbox" id="ofi">Clearance offer</label><button class="btn" id="oadd">Add offer</button><p class="msg" id="omsg"></p></details>
+<div class="offl">${L.map((o,k)=>`<div class="of"><img src="${esc(pimg(o))}" alt="" loading="lazy"><b style="display:block;margin-top:8px;font-size:14px">${esc(o.title)}</b><small style="color:var(--mute)">${esc(o.desc||"")}</small>
+<div><label class="sw"><input type="checkbox" data-oh="${k}" ${o.hide?"":"checked"}>Show</label><label class="sw"><input type="checkbox" data-of="${k}" ${o.fire?"checked":""}>Clearance</label></div>
+<label class="f">Replace poster<input type="file" data-oi="${k}" accept="image/*"></label>${k>=OFF0.length||!OFF0.some(x=>x.slug===o.slug)?`<button class="btn line xs" data-od="${k}" style="color:#b42318;margin-top:6px">Delete</button>`:""}</div>`).join("")}</div></div>`;
+ const setB=()=>{DOC.banner={on:$("#bon").checked,text:$("#btx").value.trim(),link:$("#bln").value.trim()};if(!DOC.banner.text&&!DOC.banner.on)delete DOC.banner;mark()};
+ $("#bon").onchange=setB;$("#btx").oninput=setB;$("#bln").oninput=setB;
+ const own=()=>{if(!DOC.offers)DOC.offers=JSON.parse(JSON.stringify(OFF0));return DOC.offers};
+ document.querySelectorAll("[data-oh]").forEach(c=>c.onchange=()=>{own()[c.dataset.oh].hide=!c.checked;mark()});
+ document.querySelectorAll("[data-of]").forEach(c=>c.onchange=()=>{own()[c.dataset.of].fire=c.checked;mark()});
+ document.querySelectorAll("[data-od]").forEach(b=>b.onclick=()=>{if(confirm("Delete this offer?")){own().splice(+b.dataset.od,1);offers()}});
+ document.querySelectorAll("[data-oi]").forEach(i=>i.onchange=async()=>{const o=own()[i.dataset.oi];try{await upImg(i.files[0],"offers/"+o.slug+".jpg",1080,1350,"cover");offers()}catch(e){alert(e.message)}});
+ $("#oadd").onclick=async()=>{const t=$("#ot").value.trim(),f=$("#oi").files[0];if(!t||!f){$("#omsg").className="msg err";$("#omsg").textContent="Add a title and a poster.";return}
+  let s=slug(t);while(own().some(o=>o.slug===s))s+="-2";$("#omsg").className="msg";$("#omsg").textContent="Uploading poster…";
+  try{await upImg(f,"offers/"+s+".jpg",1080,1350,"cover")}catch(e){$("#omsg").className="msg err";$("#omsg").textContent=e.message;return}
+  own().unshift({slug:s,title:t,desc:$("#od").value.trim(),fire:$("#ofi").checked});offers()};mark()}
+
+/* ---------- toner finder ---------- */
+function finder(){const F=DOC.finder||{},more=F.more||{},fams=F.fams||[];
+ app.innerHTML=tabs()+`<div class="panel"><h2>Toner finder</h2><p class="h">When a customer asks about a printer model that the finder does not know, add it to the right family. Green models are ones you added.</p>
+${SUP.map((f,k)=>`<div class="pr" style="margin-top:10px"><b>${esc(f.name)}</b><small>${esc(f.sup.map(s=>s[0]).join(" · "))}</small>
+<div class="chips">${f.models.map(m=>`<span>${esc(m)}</span>`).join("")}${(more[f.name]||[]).map(m=>`<span class="add">${esc(m)}<button data-rm="${esc(f.name)}|${esc(m)}" aria-label="Remove ${esc(m)}">×</button></span>`).join("")}</div>
+<div class="row" style="margin-top:8px"><label class="f">Add printer model<input data-am="${esc(f.name)}" placeholder="e.g. DCP-L2520DW"></label><button class="btn line xs" data-ab="${esc(f.name)}">Add</button></div></div>`).join("")}
+${fams.map((f,k)=>`<div class="pr" style="margin-top:10px;border-color:#2f9e5b"><b>${esc(f.name)} <span class="bdg n">Added</span></b><small>${esc(f.sup.map(s=>s[0]).join(" · "))}</small><div class="chips">${f.models.map(m=>`<span class="add">${esc(m)}</span>`).join("")}</div><button class="btn line xs" data-fd="${k}" style="color:#b42318;margin-top:8px">Delete family</button></div>`).join("")}</div>
+<div class="panel"><h2>New printer family</h2><p class="h">For a printer range with different supplies. One supply per line: code, then a short description.</p>
+<div class="row"><label class="f" style="flex:2 1 240px">Family name<input id="fn" placeholder="e.g. Mono laser L2300 series"></label><label class="f" style="flex:2 1 240px">Printer models (comma separated)<input id="fm" placeholder="HL-L2321D, DCP-L2520D"></label></div>
+<label class="f" style="margin-top:8px">Supplies<textarea id="fs" placeholder="TN-2365, Toner 2,600 pages&#10;DR-2365, Drum 12,000 pages"></textarea></label><button class="btn" id="fadd" style="margin-top:10px">Add family</button><p class="msg" id="fmsg"></p></div>`;
+ const fx=()=>{DOC.finder={more:{...(DOC.finder||{}).more},fams:[...((DOC.finder||{}).fams||[])]};return DOC.finder};
+ const addM=name=>{const i=document.querySelector(`[data-am="${CSS.escape(name)}"]`);const m=i.value.trim().toUpperCase().replace(/\s+/g,"-");if(m.length<4)return;const d=fx();d.more[name]=[...new Set([...(d.more[name]||[]),m])];finder()};
+ document.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>addM(b.dataset.ab));document.querySelectorAll("[data-am]").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")addM(i.dataset.am)});
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const [n,m]=b.dataset.rm.split("|");const d=fx();d.more[n]=(d.more[n]||[]).filter(x=>x!==m);if(!d.more[n].length)delete d.more[n];finder()});
+ document.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{if(confirm("Delete this family?")){fx().fams.splice(+b.dataset.fd,1);finder()}});
+ $("#fadd").onclick=()=>{const n=$("#fn").value.trim(),m=$("#fm").value.split(",").map(s=>s.trim().toUpperCase()).filter(Boolean),s=$("#fs").value.split("\n").map(l=>l.split(",")).filter(p=>p[0].trim()).map(p=>[p[0].trim(),p.slice(1).join(",").trim(),null]);
+  if(!n||!m.length||!s.length){$("#fmsg").className="msg err";$("#fmsg").textContent="Fill the name, at least one model and one supply.";return}fx().fams.push({name:n,models:m,sup:s});finder()};mark()}
+
+/* ---------- stats ---------- */
+function stats(){const S=STATS||{};if(!S.d7){app.innerHTML=tabs()+`<div class="panel"><h2>Website stats</h2><p class="h">No numbers yet. They update every night with the 9 PM digest.</p></div>`;return}
+ const per=stats.per||"d7",B=S[per]||S.d7,mx=Math.max(1,...(S.byDay||[]).map(d=>d[1]));
+ app.innerHTML=tabs()+`<div class="panel"><h2>Website stats</h2><p class="h">Updated ${new Date(S.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · refreshes every night at 9 PM.</p>
+<div class="seg" id="per"><button data-p="d7" aria-pressed="${per==="d7"}">Last 7 days</button><button data-p="d1" aria-pressed="${per==="d1"}">Last 24 hours</button></div>
+<div class="kpi"><div><b>${B.visits}</b><small>Visits</small></div><div><b>${B.pageviews}</b><small>Pages viewed</small></div><div><b>${B.enquiries.reduce((a,x)=>a+x[x.length-1],0)}</b><small>WhatsApp / call taps</small></div></div>
+<h3 style="margin:14px 0 0;font-size:16px">Pages viewed per day</h3><div class="bars" role="img" aria-label="Pages viewed per day">${(S.byDay||[]).map(d=>`<i style="height:${Math.round(d[1]/mx*100)}%" title="${esc(d[0])}: ${d[1]}"></i>`).join("")}</div></div>
+<div class="panel"><h2>What people asked about</h2><p class="h">Taps on Ask price, Order, WhatsApp and Call buttons. Call these people back when they message.</p>
+<table>${B.enquiries.map(x=>`<tr><td>${esc(x.length===3?x[1]:x[0])}<br><small style="color:var(--mute)">${esc(x[0])}</small></td><td class="n">${x[x.length-1]}</td></tr>`).join("")||"<tr><td>No taps yet.</td></tr>"}</table></div>
+<div class="panel"><h2>Most viewed pages</h2><table>${B.pages.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td></tr>`).join("")}</table></div>
+<div class="panel"><h2>Where visitors came from (7 days)</h2><table>${(S.referers||[]).map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td></tr>`).join("")}</table>
+<h3 style="font-size:16px;margin:14px 0 4px">Countries</h3><table>${(S.countries||[]).map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td></tr>`).join("")}</table></div>`;
+ document.querySelectorAll("#per button").forEach(b=>b.onclick=()=>{stats.per=b.dataset.p;stats();document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()})})}
+
+/* ---------- promote: poster studio ---------- */
+const FIRM={n:"ABHI SALES",a1:"MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park,",a2:"Amrik Singh Road, Bathinda",c:"Call / WhatsApp 94171-73298 · Office 0164-5013298"};
+function promote(){const x=allItems().find(i=>i.id===promo.id);if(!x){view="products";return products()}
+ promo={fmt:"post",head:x.n,line:x.fire?"Clearance price · limited stock":"Now in stock in Bathinda",price:"",...promo};
+ app.innerHTML=tabs()+`<div class="panel"><button class="btn line xs" id="back">Back to products</button><h2 style="margin-top:10px">Promote: ${esc(x.n)}</h2><p class="h">Make a poster, then share it to WhatsApp status, Instagram or Facebook, or queue it for the 9 PM auto-post.</p>
+<div class="studio"><div><canvas id="cv" width="1080" height="1350" aria-label="Poster preview"></canvas></div><div>
+<div class="seg" id="fmt"><button data-f="post" aria-pressed="${promo.fmt==="post"}">Post 4:5</button><button data-f="status" aria-pressed="${promo.fmt==="status"}">Status 9:16</button></div>
+<label class="f" style="margin-top:10px">Headline<input id="ph" maxlength="70" value="${esc(promo.head)}"></label>
+<label class="f" style="margin-top:8px">Offer line<input id="pl" maxlength="70" value="${esc(promo.line)}" placeholder="e.g. Buy 2, get 1 roll free"></label>
+<label class="f" style="margin-top:8px">Price on poster (optional)<input id="pp" maxlength="30" value="${esc(promo.price)}" placeholder="e.g. ₹8,999 + GST · leave empty for Ask price"></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="psh">Share poster</button><button class="btn line" id="pdl">Download</button><button class="btn line" id="pq">Queue for Instagram & Facebook</button></div>
+<p class="msg" id="pmsg"></p><h3 style="font-size:15px;margin:14px 0 4px">Caption</h3><div class="cap" id="pc"></div><button class="btn line xs" id="pcc" style="margin-top:8px">Copy caption</button>
+<a class="btn wa xs" id="pwa" target="_blank" rel="noopener" style="margin-top:8px">Send product link on WhatsApp</a></div></div></div>`;
+ const im=new Image();im.crossOrigin="anonymous";im.src=imgFor(x.id,x);const logo=new Image();logo.src="/img/emblem.png";
+ const cap=()=>`${promo.head}\n${promo.line}${promo.price?"\n"+promo.price:""}\n\nAsk price: https://abhisales.shop/p/${x.id}/\nABHI SALES, Amrik Singh Road, Bathinda · Call/WhatsApp 94171-73298\n\n#AbhiSales #AbhiSalesBathinda`;
+ const draw=async()=>{await document.fonts.load("800 60px Archivo").catch(()=>{});const cv=$("#cv"),W=1080,Hh=promo.fmt==="post"?1350:1920;cv.height=Hh;const g=cv.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,W,Hh);["#00a3e0","#e6007e","#ffd500","#0d1b33"].forEach((c,k)=>{g.fillStyle=c;g.fillRect(k*W/4,0,W/4,14)});
+  const top=promo.fmt==="post"?60:150;g.drawImage(logo,60,top,90,90);g.fillStyle="#0d1b33";g.font="800 54px Archivo, sans-serif";g.fillText("ABHI SALES",168,top+64);
+  const auth=(x.b==="Brother"||x.b==="TVS-E")&&!x.fire;if(auth){g.fillStyle="#0b4fa3";g.font="700 30px Archivo, sans-serif";g.fillText("Authorised Distributor · "+x.b,168,top+104)}
+  const iy=top+150,ih=promo.fmt==="post"?560:800;g.fillStyle="#f3f6fb";g.beginPath();g.roundRect(60,iy,W-120,ih,36);g.fill();
+  if(im.complete&&im.naturalWidth){const s=Math.min((W-200)/im.naturalWidth,(ih-60)/im.naturalHeight);g.drawImage(im,(W-im.naturalWidth*s)/2,iy+(ih-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)}
+  let y=iy+ih+80;g.fillStyle="#0d1b33";g.font="800 58px Archivo, sans-serif";const wrap=(t,mw)=>{const w=t.split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
+  wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=68});
+  if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle="#e8f6ee";g.beginPath();g.roundRect(60,y-12,tw,64,32);g.fill();g.fillStyle="#1f6b3d";g.fillText(promo.line,88,y+32,W-176);y+=90}
+  g.font="800 52px Archivo, sans-serif";g.fillStyle="#0b4fa3";g.fillText(promo.price||"Ask price on WhatsApp",60,y+34,W-120);
+  const fy=Hh-(promo.fmt==="post"?190:260);g.fillStyle="#0d1b33";g.fillRect(0,fy,W,Hh-fy);g.fillStyle="#fff";g.font="800 40px Archivo, sans-serif";g.fillText(FIRM.n,60,fy+58);
+  g.font="500 27px Archivo, sans-serif";g.fillStyle="#d6deeb";g.fillText(FIRM.a1,60,fy+98);g.fillText(FIRM.a2+" · abhisales.shop",60,fy+132);g.fillStyle="#ffd500";g.font="700 30px Archivo, sans-serif";g.fillText(FIRM.c,60,fy+172,W-120);
+  $("#pc").textContent=cap();$("#pwa").href="https://wa.me/?text="+encodeURIComponent(promo.head+"\n"+promo.line+"\nAsk price: https://abhisales.shop/p/"+x.id+"/")};
+ im.onload=draw;logo.onload=draw;draw();
+ const blob=()=>new Promise(ok=>$("#cv").toBlob(ok,"image/jpeg",.9));const fname=()=>`AbhiSales-${x.id}-${promo.fmt}.jpg`;
+ $("#back").onclick=()=>{view="products";render()};
+ document.querySelectorAll("#fmt button").forEach(b=>b.onclick=()=>{promo.fmt=b.dataset.f;document.querySelectorAll("#fmt button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
+ $("#ph").oninput=e=>{promo.head=e.target.value;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
+ $("#pdl").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=fname();a.click()};
+ $("#psh").onclick=async()=>{const f=new File([await blob()],fname(),{type:"image/jpeg"});try{await navigator.clipboard.writeText(cap())}catch(e){}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap()})}catch(e){}}else $("#pdl").click();$("#pmsg").className="msg ok";$("#pmsg").textContent="Caption copied. Paste it when you post."};
+ $("#pcc").onclick=async()=>{try{await navigator.clipboard.writeText(cap());$("#pmsg").className="msg ok";$("#pmsg").textContent="Caption copied."}catch(e){}};
+ $("#pq").onclick=async()=>{if(promo.fmt!=="post"){$("#pmsg").className="msg err";$("#pmsg").textContent="Switch to Post 4:5 for Instagram and Facebook.";return}
+  $("#pmsg").className="msg";$("#pmsg").textContent="Queuing…";const pid=(x.id+"-"+Date.now().toString(36)).slice(0,80);
+  try{const r=await api("/site/img?path=posts/"+pid+".jpg",{method:"POST",headers:{"Content-Type":"image/jpeg"},body:await blob()});
+   const d=await fetch(API+"/site",{cache:"no-store"}).then(r=>r.json());d.posts=[...(d.posts||[]),{id:pid,img:"posts/"+pid+".jpg",caption:cap(),item:x.id,at:Date.now(),status:"queued"}];
+   const ed=JSON.parse(JSON.stringify(DOC));const r2=await api("/site",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d})});DOC.posts=d.posts;DOC.rev=r2.rev;
+   const o=JSON.parse(ORIG);o.posts=d.posts;o.rev=r2.rev;o.imgs=d.imgs;ORIG=JSON.stringify(o);DOC={...ed,posts:d.posts,rev:r2.rev,imgs:d.imgs};
+   $("#pmsg").className="msg ok";$("#pmsg").textContent="Queued. It will post to Instagram and Facebook at 9 PM tonight."}catch(e){$("#pmsg").className="msg err";$("#pmsg").textContent=e.message}};
+ mark()}
+load();
+</script></body></html>

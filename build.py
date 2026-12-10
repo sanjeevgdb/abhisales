@@ -5,6 +5,25 @@ SITE = "https://abhisales.shop/"
 WA = "919417173298"
 D = json.load(open("data.json")); O = json.load(open("offers.json"))
 e = lambda s: html.escape(str(s or ""), quote=True)
+# ---- admin panel settings (abhisales.shop/admin/ → worker KV "site" → sync_admin.py → site_admin.json) ----
+A = json.load(open("site_admin.json")) if os.path.exists("site_admin.json") else {}
+for i in D["items"]:
+    ed = (A.get("items") or {}).get(i["id"]) or {}
+    for k in ("name", "cat", "brand"):
+        if ed.get(k): i[k] = ed[k]
+    if "fire" in ed: i["fire"] = bool(ed["fire"])
+    if ed.get("img") and os.path.exists(ed["img"]): i["img"] = ed["img"]
+    i["sold"] = bool(ed.get("sold")); i["hide"] = bool(ed.get("hide"))
+for iid, a in (A.get("add") or {}).items():
+    img = f"img/p/{iid}.jpg"
+    D["items"].append({"id": iid, "name": a["name"], "brand": a.get("brand") or "Other / unbranded", "cat": a.get("cat") or "Others", "fire": bool(a.get("fire")),
+                       "img": img if os.path.exists(img) else "img/emblem.png", "stock": None, "bro": None, "sold": bool(a.get("sold")), "hide": bool(a.get("hide"))})
+D["items"] = [i for i in D["items"] if not i.get("hide")]
+if A.get("offers") is not None:
+    O = [o for o in A["offers"] if not o.get("hide") and os.path.exists(f"img/offers/{o['slug']}.jpg")]
+_b = A.get("banner") or {}
+BANNER = (f'<div class="ann" role="note">{"<a href=" + chr(34) + html.escape(_b.get("link"), quote=True) + chr(34) + ">" if _b.get("link") else ""}{html.escape(_b["text"])}{"</a>" if _b.get("link") else ""}</div>'
+          if _b.get("on") and _b.get("text") else "")
 BEACON = "<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"7e135fe3ff0a49e984707b14c1d513da\"}'></script>"
 GO = {}
 def wa(t, tag=None):
@@ -36,10 +55,10 @@ ORDER = {k: n for n, (k, *_r) in enumerate(CATS)}
 items = sorted([i for i in D["items"] if not i["fire"]], key=lambda i: ORDER.get(ckey(i), 9)); fire = [i for i in D["items"] if i["fire"]]
 def item(i, k=None):
     doc = f'<a class="doc" href="b/{e(i["bro"])}/">Brochure</a>' if i.get("bro") else ""
-    tag = '<span class="tag">Clearance</span>' if i["fire"] else ""
+    tag = '<span class="tag sold">Sold out</span>' if i.get("sold") else '<span class="tag">Clearance</span>' if i["fire"] else ""
     br = "" if i["brand"] == "Other / unbranded" else f'<span class="brand">{e(i["brand"])}</span>'
     return f'''<article class="item" data-cat="{e(k or "")}" data-name="{e((i["name"]+" "+i["brand"]).lower())}"><a class="ph" href="p/{e(i["id"])}/"><img src="{e(i["img"])}" alt="{e(i["name"])}" loading="lazy" width="520" height="520">{tag}</a>
-<div class="bd">{br}<h3><a href="p/{e(i["id"])}/">{e(i["name"])}</a></h3><div class="acts"><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener">Ask price</a>{doc}</div></div></article>'''
+<div class="bd">{br}<h3><a href="p/{e(i["id"])}/">{e(i["name"])}</a></h3><div class="acts"><a class="btn sm wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener">{"Ask for restock" if i.get("sold") else "Ask price"}</a>{doc}</div></div></article>'''
 tiles = "".join(f'<a class="cat" href="#catalogue" data-go="{k}"><img src="{img}" alt="" loading="lazy" width="200" height="200"><b>{e(lab)}</b><small>{e(sh)}</small></a>' for k, lab, sh, t, img in CATS)
 tiles += f'<a class="cat fire" href="#clearance"><img src="img/p/psf-300-mt.jpg" alt="" loading="lazy" width="200" height="200"><b>Clearance deals</b><small>{len(fire)} items at clearance prices</small></a>'
 chips = '<button class="chip" data-f="" aria-pressed="true">All</button>' + "".join(f'<button class="chip" data-f="{k}" aria-pressed="false">{e(lab)}</button>' for k, lab, *_ in CATS)
@@ -50,6 +69,8 @@ offers = "".join(offer(o) for o in O if not o.get("fire")); fire_offers = "".joi
 bros = "".join(f'<a class="bro" href="b/{e(b["slug"])}/"><img src="img/b/{e(b["slug"])}.jpg" alt="{e(b["brand"])} {e(b["model"])} brochure" loading="lazy"><div><b>{e(b["brand"])} {e(b["model"])}</b><small>{e(b["desc"])}</small></div></a>' for b in sorted(D["brochures"], key=lambda b: (not b["stock"], b["brand"] != "TVS-E")))
 
 SUP = json.load(open("supplies.json"))["families"]
+for f in SUP: f["models"] += [m for m in ((A.get("finder") or {}).get("more") or {}).get(f["name"], []) if m not in f["models"]]
+SUP += [f for f in ((A.get("finder") or {}).get("fams") or []) if f.get("name") and f.get("models")]
 BYID = {i["id"]: i for i in D["items"]}
 norm = lambda m: re.sub(r"[^A-Z0-9]", "", m.upper())
 def finder(prefix=""):
@@ -81,7 +102,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <meta property="og:image" content="{SITE}og.jpg"><meta property="og:url" content="{SITE}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3">
 <link rel="canonical" href="{SITE}"><link rel="icon" href="img/icon.png">{FONT}<style>{CSS}</style>{BEACON}
 <script type="application/ld+json">{json.dumps(LD, ensure_ascii=False)}</script></head><body>
-<div class="cmyk"></div>
+<div class="cmyk"></div>{BANNER}
 <header class="bar"><div class="wrap"><a class="logo" href="#top"><img src="img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="#toner">Toner finder</a><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
 <a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
@@ -128,7 +149,7 @@ def short(path, title, desc, img, target, button):
     open(f"{path}/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · Abhi Sales</title><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)} · Abhi Sales, Bathinda">
 <meta property="og:image" content="{SITE}{img}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../../img/icon.png">{FONT}<style>{CSS}</style>{BEACON}</head><body class="short">
-<div class="cmyk"></div><header class="bar"><div class="wrap"><a class="logo" href="../../"><img src="../../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
+<div class="cmyk"></div>{BANNER}<header class="bar"><div class="wrap"><a class="logo" href="../../"><img src="../../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <a class="btn wa" href="{e(wa("Hello Abhi Sales, about: " + title, "wa-" + path.replace("/", "-")))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="page"><h1>{e(title)}</h1><p class="sub">{e(desc)}</p><img class="shot" src="../../{img}" alt="{e(title)}">
 <div class="cta"><a class="btn" href="{target}">{button}</a><a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price for: " + title, "ask-" + path.replace("/", "-")))}" target="_blank" rel="noopener">{SVG_WA}Ask price</a></div>
@@ -147,7 +168,7 @@ for tag, url in GO.items():
 <body style="font:16px system-ui;text-align:center;padding:40px 20px;color:#0d1b33">Opening {"the phone" if url.startswith("tel:") else "WhatsApp"}…<br><br><a href="{e(url)}" style="color:#0b4fa3;font-weight:700">Tap here if it does not open</a>
 <script>setTimeout(function(){{location.replace({json.dumps(url)})}},400)</script></body></html>''')
 print("go pages", len(GO))
-for tpl, out in (("tpl_s.html", "s/index.html"), ("tpl_staff.html", "staff/index.html")):
+for tpl, out in (("tpl_s.html", "s/index.html"), ("tpl_staff.html", "staff/index.html"), ("tpl_admin.html", "admin/index.html")):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(open(tpl).read().replace("{{CSS}}", CSS).replace("{{FONT}}", FONT).replace("{{BEACON}}", BEACON))
 print("share pages built")
@@ -187,7 +208,7 @@ def ppage(i):
             cells.append(f'<a href="../{e(ids[0])}/">{e(c)}</a>' if ids else f"<span>{e(c)} (on order)</span>")
         fitsh = f'<h2>Genuine supplies for this printer</h2><div class="fitl">{"".join(cells)}</div><p class="note">{e(" · ".join(c + ": " + d for c, d, _ in sups))}</p>'
     bro = f'<a class="btn line" href="../../b/{e(i["bro"])}/">Brochure (PDF)</a>' if i.get("bro") else ""
-    tags = [i["brand"] if i["brand"] != "Other / unbranded" else "", i["cat"], "In stock in Bathinda" if not i["fire"] else "Clearance"]
+    tags = [i["brand"] if i["brand"] != "Other / unbranded" else "", i["cat"], "Sold out · ask for restock" if i.get("sold") else "In stock in Bathinda" if not i["fire"] else "Clearance"]
     relh = "".join(f'<article class="item"><a class="ph" href="../{e(x["id"])}/"><img src="../../{e(x["img"])}" alt="{e(x["name"])}" loading="lazy" width="520" height="520"></a><div class="bd"><h3><a href="../{e(x["id"])}/">{e(x["name"])}</a></h3></div></article>' for x in rel)
     os.makedirs(f"p/{i['id']}", exist_ok=True)
     open(f"p/{i['id']}/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -195,7 +216,7 @@ def ppage(i):
 <meta property="og:title" content="{e(i["name"])}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{e(i["img"])}"><meta property="og:url" content="{url}"><meta property="og:type" content="product">
 <meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../../img/icon.png">{FONT}<style>{CSS}{PCSS}</style>{BEACON}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>
-<div class="cmyk"></div><header class="bar"><div class="wrap"><a class="logo" href="../../"><img src="../../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
+<div class="cmyk"></div>{BANNER}<header class="bar"><div class="wrap"><a class="logo" href="../../"><img src="../../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="../../toner/">Toner finder</a><a href="../../#catalogue">Products</a><a href="../../#contact">Contact</a></nav>
 <a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="wrap"><p class="crumb"><a href="../../">Home</a> / <a href="../../{"#clearance" if i["fire"] else "#" + (k or "catalogue")}">{e(CATNAME.get(k, "Clearance" if i["fire"] else "Products"))}</a></p>
@@ -213,7 +234,7 @@ open("toner/index.html", "w").write(f'''<!doctype html><html lang="en"><head><me
 <title>Brother toner & ink finder · Abhi Sales, Bathinda</title><meta name="description" content="Find the genuine Brother toner, drum or ink bottle for your printer. Authorised Distributor in Bathinda. WhatsApp 94171-73298 for price.">
 <link rel="canonical" href="{SITE}toner/"><meta property="og:title" content="Which toner or ink fits my Brother printer?"><meta property="og:description" content="Type your printer model and see the genuine Brother supplies. Abhi Sales, Bathinda."><meta property="og:image" content="{SITE}og.jpg">
 <meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../img/icon.png">{FONT}<style>{CSS}{PCSS}</style>{BEACON}</head><body>
-<div class="cmyk"></div><header class="bar"><div class="wrap"><a class="logo" href="../"><img src="../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
+<div class="cmyk"></div>{BANNER}<header class="bar"><div class="wrap"><a class="logo" href="../"><img src="../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="../#catalogue">Products</a><a href="../#offers">Offers</a><a href="../#contact">Contact</a></nav>
 <a class="btn wa" href="{e(wa("Hello Abhi Sales, which toner/ink fits my printer?", "wa-toner"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="wrap" style="padding:26px 0 50px"><h1 style="font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:800;font-stretch:110%">Which toner or ink fits my printer?</h1>
@@ -221,5 +242,5 @@ open("toner/index.html", "w").write(f'''<!doctype html><html lang="en"><head><me
 <p class="note" style="color:var(--mute);font-size:14px;margin-top:22px">ABHI SALES · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p></main></body></html>''')
 urls = [SITE, SITE + "toner/"] + [f"{SITE}p/{i['id']}/" for i in D["items"]] + [f"{SITE}b/{b['slug']}/" for b in D["brochures"]]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-open("robots.txt", "w").write(f"User-agent: *\nDisallow: /staff/\nDisallow: /s/\nDisallow: /go/\nSitemap: {SITE}sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nDisallow: /staff/\nDisallow: /admin/\nDisallow: /s/\nDisallow: /go/\nSitemap: {SITE}sitemap.xml\n")
 print("product pages", len(D["items"]), "· sitemap", len(urls))
