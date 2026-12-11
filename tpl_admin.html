@@ -210,6 +210,8 @@ function promote(){const ALL=allItems();if(!promo.ids)promo.ids=[promo.id];const
 <p class="h" style="margin:0 0 6px;font-weight:700;color:var(--ink)">Products on this poster (up to 4)</p>
 <div class="pl" style="margin-top:0">${XS.map((i,k)=>`<div class="pr" style="padding:8px 10px"><div class="hd" style="grid-template-columns:40px minmax(0,1fr) auto"><img src="${esc(imgFor(i.id,i))}" alt="" style="width:40px;height:40px"><div><b>${esc(i.n)}</b>${multi?`<input class="ipr" data-k="${esc(i.id)}" maxlength="24" value="${esc(promo.pr[i.id]||"")}" placeholder="Price for this one (optional)" style="margin-top:4px;width:100%;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px">`:""}</div>${XS.length>1?`<button class="btn line xs" data-rmv="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button>`:""}</div></div>`).join("")}</div>
 ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input id="addq" placeholder="Type model, e.g. 3230" autocomplete="off"></label><div id="addl" class="pl" style="margin-top:6px"></div>`:""}
+<p class="h" style="margin:12px 0 6px;font-weight:700;color:var(--ink)">Layout</p><div class="seg" id="lay">${(multi?[["auto","Auto"],["row","Side by side"],["column","One below other"],["grid","Grid"]]:[["auto","Photo on top"],["texttop","Text on top"],["side","Photo left"],["center","Centred"]]).map(([k,l])=>`<button data-l="${k}" aria-pressed="${(promo.lay||"auto")===k}">${l}</button>`).join("")}</div>
+<p class="h" style="margin:8px 0 0">Drag the logo, headline, offer line, price or products on the poster to move them. <button type="button" class="btn line xs" id="preset">Reset positions</button></p>
 <div class="seg" id="fmt" style="margin-top:12px"><button data-f="post" aria-pressed="${promo.fmt==="post"}">Post 4:5</button><button data-f="status" aria-pressed="${promo.fmt==="status"}">Status 9:16</button></div>
 <p class="h" style="margin:12px 0 6px;font-weight:700;color:var(--ink)">Background colour</p><div class="sw8" id="bgc">${BGS.map(([c,n])=>`<button type="button" data-c="${c}" aria-label="${n}" aria-pressed="${promo.bg===c}" style="background:${c}"></button>`).join("")}<label class="cpick" title="Any colour"><input type="color" id="bgx" value="${promo.bg}">Other</label></div>
 <label class="f" style="margin-top:10px">Headline<input id="ph" maxlength="70" value="${esc(promo.head)}"></label>
@@ -225,38 +227,58 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
  const links=()=>XS.map(i=>(multi?short(i.n)+(promo.pr[i.id]?" · "+promo.pr[i.id]:"")+"\n":"")+"https://abhisales.shop/p/"+i.id+"/").join("\n");
  const cap=()=>`${promo.head}\n${promo.line}${promo.price?"\n"+promo.price:""}\n\n${multi?"":"Ask price: "}${links()}\n\nABHI SALES, Amrik Singh Road, Bathinda · Call/WhatsApp 94171-73298\n\n#AbhiSales #AbhiSalesBathinda`;
  const lum=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*gg+.0722*b};
- const draw=async()=>{await document.fonts.load("800 60px Archivo").catch(()=>{});const cv=$("#cv"),W=1080,Hh=promo.fmt==="post"?1350:1920;cv.height=Hh;const g=cv.getContext("2d");
+ let BOX=[];
+ const draw=async()=>{await document.fonts.load("800 60px Archivo").catch(()=>{});const cv=$("#cv"),W=1080,Hh=promo.fmt==="post"?1350:1920;cv.height=Hh;const g=cv.getContext("2d");BOX=[];
   const dark=lum(promo.bg)<.5,ink=dark?"#ffffff":"#0d1b33",soft=dark?"rgba(255,255,255,.78)":"rgba(13,27,51,.72)",accent=dark?"#ffd500":"#0b4fa3";
-  const wrap=(t,mw)=>{const w=t.split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
+  const wrap=(t,mw)=>{const w=String(t).split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
+  const OFF=promo.off||{};const blk=(k,fn)=>{const o=OFF[k]||[0,0];g.save();g.translate(o[0],o[1]);const b=fn();g.restore();if(b)BOX.push({k,x:b[0]+o[0],y:b[1]+o[1],w:b[2],h:b[3]})};
   g.fillStyle=promo.bg;g.fillRect(0,0,W,Hh);
-  const top=promo.fmt==="post"?64:140;g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);
-  const br=[...new Set(XS.map(i=>i.b))],auth=br.length===1&&(br[0]==="Brother"||br[0]==="TVS-E")&&XS.every(i=>!i.fire);g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+br[0]:"Bathinda",166,top+102);
-  const drawPic=(o,bx,by,bw,bh,bot)=>{let src=null,wd,ht;if(o.cutOk){src=o.ct;wd=o.ct.width;ht=o.ct.height}else if(o.im.complete&&o.im.naturalWidth){src=o.im;wd=o.im.naturalWidth;ht=o.im.naturalHeight}if(!src)return;
+  const top=promo.fmt==="post"?64:140,fy=Hh-(promo.fmt==="post"?196:300),cy0=top+140,cy1=fy-36;
+  const br=[...new Set(XS.map(i=>i.b))],auth=br.length===1&&(br[0]==="Brother"||br[0]==="TVS-E")&&XS.every(i=>!i.fire);
+  blk("brand",()=>{g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+br[0]:"Bathinda",166,top+102);return [60,top,620,110]});
+  const dim=o=>o.cutOk?[o.ct.width,o.ct.height]:(o.im.complete&&o.im.naturalWidth?[o.im.naturalWidth,o.im.naturalHeight]:null);
+  const drawPic=(o,bx,by,bw,bh,bot)=>{const d=dim(o);if(!d)return 0;const src=o.cutOk?o.ct:o.im,[wd,ht]=d;
    const s=Math.min(bw/wd,bh/ht),dw=wd*s,dh=ht*s,dx=bx+(bw-dw)/2,dy=bot?by+bh-dh:by+(bh-dh)/2;
-   if(o.cutOk){g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(16px)";g.beginPath();g.ellipse(dx+dw/2,dy+dh+5,dw*.42,Math.max(10,bh*.035),0,0,Math.PI*2);g.fill();g.restore();
+   if(o.cutOk){g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(16px)";g.beginPath();g.ellipse(dx+dw/2,dy+dh+5,dw*.42,Math.max(10,dh*.04),0,0,Math.PI*2);g.fill();g.restore();
     g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=34;g.shadowOffsetY=14;g.drawImage(src,dx,dy,dw,dh);g.restore()}
    else if(lum(promo.bg)>.8){g.save();g.globalCompositeOperation="multiply";g.drawImage(src,dx,dy,dw,dh);g.restore()}
-   else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-16,dy-16,dw+32,dh+32,24);g.fill();g.restore();g.drawImage(src,dx,dy,dw,dh)}};
-  const iy=top+140;let y;
-  if(!multi){const ih=promo.fmt==="post"?560:820;drawPic(PICS[0],80,iy,W-160,ih);y=iy+ih+(promo.fmt==="post"?78:110)}
-  else{/* headline first, then a row (2-3) or grid (4) of products, each with its name and optional price */
-   y=iy+40;g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=64});
-   if(promo.line){g.font="700 34px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+52,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-8,tw,58,29);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,86,y+32,W-172);y+=80}
-   if(promo.price){g.font="800 42px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price,60,y+30,W-120);y+=62}
-   const n=XS.length,cols=n===4?2:n,rows=n===4?2:1,gx=30,cw=(W-120-gx*(cols-1))/cols,fy0=Hh-(promo.fmt==="post"?196:300),avail=fy0-y-30,cellH=avail/rows,picH=cellH-(n===4?120:150);
-   const dim=o=>o.cutOk?[o.ct.width,o.ct.height]:(o.im.naturalWidth?[o.im.naturalWidth,o.im.naturalHeight]:[1,1]);
-   const usedH=Math.min(picH,Math.max(...PICS.map(o=>{const [wd,ht]=dim(o);return ht*Math.min(cw/wd,picH/ht)})));const pad=Math.max(0,(picH-usedH)*rows/2);
-   XS.forEach((it,k)=>{const cx=60+(k%cols)*(cw+gx),cy=y+10+pad+Math.floor(k/cols)*(cellH-(picH-usedH)),ph2=usedH;drawPic(PICS[k],cx,cy,cw,ph2,1);const picH0=picH;{const picH=ph2;
-    let ty=cy+picH+38;g.fillStyle=ink;g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.textAlign="center";wrap(short(it.n).replace(/\s*\(.*$/,""),cw-10).slice(0,3).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=n>=3?34:38});
-    g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"}});
-   y=null}
-  if(y!==null){g.fillStyle=ink;g.font="800 60px Archivo, sans-serif";wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=70});
-   if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-14,tw,66,33);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,88,y+32,W-176);y+=96}
-   g.font="800 54px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price||"Ask price on WhatsApp",60,y+36,W-120)}
-  const fy=Hh-(promo.fmt==="post"?196:300);g.fillStyle=soft;g.fillRect(60,fy,W-120,2);
-  g.fillStyle=ink;g.font="800 38px Archivo, sans-serif";g.fillText(FIRM.n,60,fy+58);g.font="500 27px Archivo, sans-serif";g.fillStyle=soft;g.fillText(FIRM.a1,60,fy+98);g.fillText(FIRM.a2+" · abhisales.shop",60,fy+132);
+   else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-16,dy-16,dw+32,dh+32,24);g.fill();g.restore();g.drawImage(src,dx,dy,dw,dh)}return dh};
+  const big=multi?56:60;
+  const texts=(x0,y0,mw,center)=>{let y=y0;
+   blk("head",()=>{g.fillStyle=ink;g.font=`800 ${big}px Archivo, sans-serif`;g.textAlign=center?"center":"left";const L=wrap(promo.head,mw).slice(0,3),tx=center?x0+mw/2:x0;L.forEach((l,i)=>g.fillText(l,tx,y+i*(big+10)));g.textAlign="left";const h=L.length*(big+10);const b=[x0,y-big,mw,h+10];y+=h;return b});
+   if(promo.line)blk("line",()=>{g.font="700 36px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+54,mw),lx=center?x0+(mw-tw)/2:x0;g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(lx,y,tw,62,31);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,lx+27,y+42,tw-54);const b=[lx,y,tw,62];y+=90;return b});
+   const pt=multi?promo.price:(promo.price||"Ask price on WhatsApp");
+   if(pt)blk("price",()=>{g.font=`800 ${multi?44:52}px Archivo, sans-serif`;g.fillStyle=accent;g.textAlign=center?"center":"left";g.fillText(pt,center?x0+mw/2:x0,y+44,mw);g.textAlign="left";const b=[x0,y,mw,62];y+=74;return b});
+   return y};
+  const L=promo.lay||"auto";
+  if(!multi){
+   if(L==="side"){const pw=470;blk("pics",()=>{drawPic(PICS[0],60,cy0,pw,cy1-cy0);return [60,cy0,pw,cy1-cy0]});
+    g.font=`800 ${big}px Archivo, sans-serif`;const est=Math.min(3,wrap(promo.head,W-60-(pw+100)).length)*(big+10)+90+74;texts(pw+100,cy0+(cy1-cy0-est)/2+big,W-60-(pw+100))}
+   else if(L==="texttop"){const ye=texts(60,cy0+big-6,W-120);blk("pics",()=>{drawPic(PICS[0],80,ye+10,W-160,cy1-ye-10);return [80,ye+10,W-160,cy1-ye-10]})}
+   else if(L==="center"){const ih=promo.fmt==="post"?520:780;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+70,W-120,true)}
+   else{const ih=promo.fmt==="post"?560:820;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+78,W-120)}}
+  else{const ye=texts(60,cy0+40,W-120);const n=XS.length,lay=L==="auto"?(n===4?"grid":"row"):L;const nm=it=>short(it.n).replace(/\s*\(.*$/,"");
+   blk("pics",()=>{const y0=ye+10,avail=cy1-y0;
+    if(lay==="column"){const bh=avail/n;XS.forEach((it,k)=>{const by=y0+k*bh;drawPic(PICS[k],60,by+8,380,bh-16);let ty=by+bh/2-((n>=4?30:36)*1.2);g.fillStyle=ink;g.font=`800 ${n>=4?32:38}px Archivo, sans-serif`;
+      const nl=wrap(nm(it),W-60-480).slice(0,2);ty=by+(bh-(nl.length*(n>=4?36:44)+44))/2+(n>=4?32:38);nl.forEach(l=>{g.fillText(l,480,ty);ty+=n>=4?36:44});g.fillStyle=accent;g.font=`800 ${n>=4?30:36}px Archivo, sans-serif`;g.fillText(promo.pr[it.id]||"Ask price",480,ty+6)});return [60,y0,W-120,avail]}
+    const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),gx=30,cw=(W-120-gx*(cols-1))/cols,txH=n>=3?150:150,cellH=avail/rows,picH=cellH-txH;
+    const usedH=Math.min(picH,Math.max(...PICS.map(o=>{const d=dim(o);if(!d)return 0;return d[1]*Math.min(cw/d[0],picH/d[1])})));const free=(picH-usedH)*rows,pad=free/2;
+    XS.forEach((it,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cw+(inRow-1)*gx,cx=60+(W-120-rowW)/2+(k%cols)*(cw+gx),cy=y0+pad+r*(usedH+txH);drawPic(PICS[k],cx,cy,cw,usedH,1);
+     let ty=cy+usedH+40;const fs=n>=3?30:34;g.fillStyle=ink;g.font=`800 ${fs}px Archivo, sans-serif`;g.textAlign="center";wrap(nm(it),cw-10).slice(0,3).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=fs+4});
+     g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"});return [60,y0+pad,W-120,avail-free]})}
+  g.fillStyle=soft;g.fillRect(60,fy,W-120,2);g.fillStyle=ink;g.font="800 38px Archivo, sans-serif";g.fillText(FIRM.n,60,fy+58);g.font="500 27px Archivo, sans-serif";g.fillStyle=soft;g.fillText(FIRM.a1,60,fy+98);g.fillText(FIRM.a2+" · abhisales.shop",60,fy+132);
   g.fillStyle=accent;g.font="700 30px Archivo, sans-serif";g.fillText(FIRM.c,60,fy+174,W-120);
+  if(DRAG){const b=BOX.find(z=>z.k===DRAG.k);if(b){g.save();g.strokeStyle=dark?"#ffd500":"#0b4fa3";g.lineWidth=4;g.setLineDash([14,10]);g.strokeRect(b.x-10,b.y-10,b.w+20,b.h+20);g.restore()}}
   $("#pc").textContent=cap();$("#pwa").href="https://wa.me/?text="+encodeURIComponent(promo.head+"\n"+promo.line+"\n"+(multi?"":"Ask price: ")+links())};
+ /* drag any block (logo, headline, offer line, price, products) to move it; the firm footer stays fixed */
+ let DRAG=null;{const cv=$("#cv");cv.style.touchAction="none";cv.style.cursor="grab";
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener("pointerdown",e=>{const [px,py]=pt(e);const b=[...BOX].reverse().find(z=>px>=z.x-12&&px<=z.x+z.w+12&&py>=z.y-12&&py<=z.y+z.h+12);if(!b)return;
+   DRAG={k:b.k,sx:px,sy:py,o:(promo.off&&promo.off[b.k])||[0,0]};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";draw()});
+  cv.addEventListener("pointermove",e=>{if(!DRAG)return;const [px,py]=pt(e);promo.off={...(promo.off||{}),[DRAG.k]:[Math.round(DRAG.o[0]+px-DRAG.sx),Math.round(DRAG.o[1]+py-DRAG.sy)]};draw()});
+  const end=()=>{if(DRAG){DRAG=null;cv.style.cursor="grab";draw()}};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end)}
+ document.querySelectorAll("#lay button").forEach(b=>b.onclick=()=>{promo.lay=b.dataset.l;promo.off={};document.querySelectorAll("#lay button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
+ $("#preset").onclick=()=>{promo.off={};draw()};
  const setBg=c=>{promo.bg=c;document.querySelectorAll("#bgc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));draw()};
  document.querySelectorAll("#bgc button").forEach(b=>b.onclick=()=>setBg(b.dataset.c));$("#bgx").oninput=e=>setBg(e.target.value);
  logo.onload=draw;draw();
