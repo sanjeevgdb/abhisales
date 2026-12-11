@@ -473,16 +473,16 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    if(st==="burst"){g.font="900 40px Archivo, sans-serif";const L=wrap(t,300).slice(0,4),R=Math.max(150,Math.min(230,40+L.length*28+Math.max(...L.map(l=>g.measureText(l).width))/2)),cx=center?x0+mw/2:x0+R,cy=y+R;
     g.save();g.translate(cx,cy);g.rotate(-0.12);g.shadowColor="rgba(0,0,0,.28)";g.shadowBlur=24;g.shadowOffsetY=10;g.fillStyle=fill;g.beginPath();for(let i=0;i<36;i++){const r=i%2?R*.86:R,a=i*Math.PI/18;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.shadowColor="transparent";
     g.fillStyle=txt;g.textAlign="center";L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*46+14));g.restore();g.textAlign="left";return [cx-R,y,R*2,R*2]}
-   if(st==="curved"){g.font="900 50px Archivo, sans-serif";const tw=g.measureText(t).width,Rr=Math.max(520,tw*0.9),ang=Math.min(tw/Rr,2.2),cx=center?x0+mw/2:x0+Math.min(mw,tw*1.02)/2,cy=y+Rr+20;
+   if(st==="curved"){g.font="900 50px Archivo, sans-serif";let fs0=50;while(fs0>30&&g.measureText(t).width>mw*1.05){fs0-=2;g.font=`900 ${fs0}px Archivo, sans-serif`}const tw=g.measureText(t).width,Rr=Math.max(520,tw*0.9),ang=Math.min(tw/Rr,2.2),cx=center?x0+mw/2:x0+Math.min(mw,tw*1.02)/2,cy=y+Rr+20;
     g.save();g.fillStyle=fill;g.strokeStyle=dark?"rgba(0,0,0,.35)":"rgba(255,255,255,.9)";g.lineWidth=8;g.lineJoin="round";let a=-Math.PI/2-ang/2;
     for(const ch of t){const w=g.measureText(ch).width,da=w/Rr;g.save();g.translate(cx+Math.cos(a+da/2)*Rr,cy+Math.sin(a+da/2)*Rr);g.rotate(a+da/2+Math.PI/2);g.strokeText(ch,-w/2,0);g.fillText(ch,-w/2,0);g.restore();a+=da}
     g.restore();const hgt=Rr-Rr*Math.cos(ang/2)+60;return [cx-Math.sin(ang/2)*Rr-20,y-10,Math.sin(ang/2)*Rr*2+40,hgt+20]}
-   g.font="800 38px Archivo, sans-serif";const pad=st==="ribbon"?60:30,tw=Math.min(g.measureText(t).width+pad*2,mw),lx=center?x0+(mw-tw)/2:x0,H=st==="bubble"?74:66;
+   g.font="800 38px Archivo, sans-serif";const pad=st==="ribbon"?60:30,TL=g.measureText(t).width+pad*2>mw?wrap(t,mw-pad*2).slice(0,2):[t],tw=Math.min(Math.max(...TL.map(l=>g.measureText(l).width))+pad*2,mw),lx=center?x0+(mw-tw)/2:x0,H=(st==="bubble"?74:66)+(TL.length-1)*46;
    g.save();g.shadowColor="rgba(0,0,0,.22)";g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle=fill;g.beginPath();
    if(st==="bubble"){g.roundRect(lx,y,tw,H,22);g.moveTo(lx+50,y+H-2);g.lineTo(lx+40,y+H+30);g.lineTo(lx+90,y+H-2)}
    else if(st==="ribbon"){const k=26;g.moveTo(lx,y);g.lineTo(lx+tw,y);g.lineTo(lx+tw-k,y+H/2);g.lineTo(lx+tw,y+H);g.lineTo(lx,y+H);g.lineTo(lx+k,y+H/2);g.closePath()}
    else g.roundRect(lx,y,tw,H,H/2);
-   g.fill();g.restore();g.fillStyle=txt;g.fillText(t,lx+pad,y+H/2+14,tw-pad*2);return [lx,y,tw,H+(st==="bubble"?30:0)]};
+   g.fill();g.restore();g.fillStyle=txt;TL.forEach((l,i)=>g.fillText(l,lx+pad,y+H/2+14+(i-(TL.length-1)/2)*46,tw-pad*2));return [lx,y,tw,H+(st==="bubble"?30:0)]};
   const big=multi?56:60;
   const texts=(x0,y0,mw,center)=>{let y=y0;
    blk("head",()=>{g.fillStyle=ink;g.font=`800 ${big}px Archivo, sans-serif`;g.textAlign=center?"center":"left";const L=wrap(promo.head,mw).slice(0,3),tx=center?x0+mw/2:x0;L.forEach((l,i)=>g.fillText(l,tx,y+i*(big+10)));g.textAlign="left";const h=L.length*(big+10);const b=[x0,y-big,mw,h+10];y+=h;return b});
@@ -490,14 +490,15 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    const pt=multi?promo.price:(promo.price||"Ask price on WhatsApp");
    if(pt)blk("price",()=>{g.font=`800 ${multi?44:52}px Archivo, sans-serif`;g.fillStyle=accent;g.textAlign=center?"center":"left";g.fillText(pt,center?x0+mw/2:x0,y+44,mw);g.textAlign="left";const b=[x0,y,mw,62];y+=74;return b});
    return y};
-  const L=promo.lay||"auto";
+  const L=promo.lay||"auto",GR=promo.fmt==="post"?150:170,HASG=!!(promo.gsrc&&GIMG.complete&&GIMG.naturalWidth),GW=HASG?GR*2+30:0;
+  const textFirst=multi||L==="texttop";const GPOS=HASG?(textFirst?[W-60-GR,cy0-10+GR]:(L==="side"?[60+GR,cy1-GR]:[W-60-GR,cy0+(promo.fmt==="post"?560:820)-GR])):null;
   if(!multi){
    if(L==="side"){const pw=470;blk("pics",()=>{drawPic(PICS[0],60,cy0,pw,cy1-cy0);return [60,cy0,pw,cy1-cy0]});
     g.font=`800 ${big}px Archivo, sans-serif`;const est=Math.min(3,wrap(promo.head,W-60-(pw+100)).length)*(big+10)+90+74;texts(pw+100,cy0+(cy1-cy0-est)/2+big,W-60-(pw+100))}
-   else if(L==="texttop"){const ye=texts(60,cy0+big-6,W-120);blk("pics",()=>{drawPic(PICS[0],80,ye+10,W-160,cy1-ye-10);return [80,ye+10,W-160,cy1-ye-10]})}
+   else if(L==="texttop"){const ye=Math.max(texts(60,cy0+big-6,W-120-GW),HASG?GPOS[1]+GR+50:0);blk("pics",()=>{drawPic(PICS[0],80,ye+10,W-160,cy1-ye-10);return [80,ye+10,W-160,cy1-ye-10]})}
    else if(L==="center"){const ih=promo.fmt==="post"?520:780;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+70,W-120,true)}
    else{const ih=promo.fmt==="post"?560:820;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+78,W-120)}}
-  else{const ye=texts(60,cy0+40,W-120);const n=XS.length,D2=PICS.map(o=>dim(o)||[4,3]),avA=cy1-ye-10,colW=D2.reduce((a,d)=>a+d[0]/d[1],0)/n>1.4?580:400;
+  else{const ye=Math.max(texts(60,cy0+40,W-120-GW),HASG?GPOS[1]+GR+50:0);const n=XS.length,D2=PICS.map(o=>dim(o)||[4,3]),avA=cy1-ye-10,colW=D2.reduce((a,d)=>a+d[0]/d[1],0)/n>1.4?580:400;
    const score=lay=>{if(lay==="column"){const bh=avA/n;return D2.reduce((a,[w,h])=>{const k=Math.min(colW/w,(bh-16)/h);return a+k*k*w*h},0)}
     const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),cw=(W-120-30*(cols-1))/cols,ph=avA/rows-150;return D2.reduce((a,[w,h])=>{const k=Math.min(cw/w,ph/h);return a+k*k*w*h},0)};
    const lay=L==="auto"?["row","column",...(n>=3?["grid"]:[])].sort((a,b)=>score(b)-score(a))[0]:L;const nm=it=>short(it.n).replace(/\s*\(.*$/,"");
@@ -509,7 +510,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
     XS.forEach((it,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cw+(inRow-1)*gx,cx=60+(W-120-rowW)/2+(k%cols)*(cw+gx),cy=y0+pad+r*(usedH+txH);drawPic(PICS[k],cx,cy,cw,usedH,1);
      let ty=cy+usedH+40;const fs=n>=3?30:34;g.fillStyle=ink;g.font=`800 ${fs}px Archivo, sans-serif`;g.textAlign="center";wrap(nm(it),cw-10).slice(0,3).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=fs+4});
      g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"});return [60,y0+pad,W-120,avail-free]})}
-  if(promo.gsrc&&GIMG.complete&&GIMG.naturalWidth)blk("gift",()=>{const R=promo.fmt==="post"?150:170,cx=W-60-R,cyy=(multi?cy0-10:cy0+20)+R;
+  if(promo.gsrc&&GIMG.complete&&GIMG.naturalWidth)blk("gift",()=>{const R=GR,cx=GPOS[0],cyy=GPOS[1];
     g.save();g.shadowColor="rgba(0,0,0,.30)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.arc(cx,cyy,R,0,Math.PI*2);g.fill();g.restore();
     g.save();g.beginPath();g.arc(cx,cyy,R-10,0,Math.PI*2);g.clip();const k=Math.min((R*1.55)/GIMG.naturalWidth,(R*1.45)/GIMG.naturalHeight);g.drawImage(GIMG,cx-GIMG.naturalWidth*k/2,cyy-GIMG.naturalHeight*k/2-12,GIMG.naturalWidth*k,GIMG.naturalHeight*k);g.restore();
     g.lineWidth=8;g.strokeStyle=dark?"#ffd500":"#b3261e";g.beginPath();g.arc(cx,cyy,R-4,0,Math.PI*2);g.stroke();
