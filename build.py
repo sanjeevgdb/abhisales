@@ -141,7 +141,7 @@ LD = {"@context": "https://schema.org", "@type": "ComputerStore", "name": "Abhi 
 LD["address"]["postalCode"] = "151001"; del LD["postalCode"]
 BRANDS = brand_pill("Brother", "brother") + brand_pill("TVS-E", "tvse")
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abhi Sales Bathinda · Exclusive Brother & TVS-E Distributor · Printers, Toner, Keyboards</title>
+<title>Abhi Sales Bathinda · Exclusive Brother & TVS-E Distributor for the Bathinda region · Printers, Toner, Keyboards</title>
 <meta name="description" content="Abhi Sales, Bathinda: Brother BC1 Partner, exclusive distributor for South Punjab, and TVS-E Channel Distribution Partner. Printers, original toner and ink, keyboards, receipt printers and billing machines. Call or WhatsApp 94171-73298.">
 <meta property="og:title" content="Abhi Sales, Bathinda"><meta property="og:description" content="Exclusive distributor of Brother (South Punjab) and TVS-E (Bathinda region). Printers, toner, ink, keyboards and POS.">
 <meta property="og:image" content="{SITE}og.jpg"><meta property="og:url" content="{SITE}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3">
@@ -152,7 +152,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <nav aria-label="Sections"><a href="#toner">Toner finder</a><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
 <a class="btn line sm offbtn" href="#toner">Toner</a><a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <section class="hero" id="top"><div class="wrap">
-<div><div class="adist"><span>Exclusive Distributor</span><div class="lg"><a href="brother-bathinda/" title="Brother dealer in Bathinda"><img src="img/brands/brother.png" alt="Brother" height="40"></a><i aria-hidden="true"></i><a href="tvs-e-bathinda/" title="TVS-E dealer in Bathinda"><img src="img/brands/tvse.png" alt="TVS Electronics" height="40"></a></div></div>
+<div><div class="adist"><span>Exclusive Distributor · Bathinda region</span><div class="lg"><a href="brother-bathinda/" title="Brother dealer in Bathinda"><img src="img/brands/brother.png" alt="Brother" height="40"></a><i aria-hidden="true"></i><a href="tvs-e-bathinda/" title="TVS-E dealer in Bathinda"><img src="img/brands/tvse.png" alt="TVS Electronics" height="40"></a></div></div>
 <h1>Printers, ink and billing machines for Bathinda</h1>
 <p class="lead">Genuine Brother printers and supplies, TVS-E keyboards, receipt printers and office machines for shops, offices and dealers. Tell us what you need on WhatsApp and get a price quickly.</p>
 <div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:", "wa-hero"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#toner">Find toner / ink for my printer</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
