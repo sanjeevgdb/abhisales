@@ -115,7 +115,7 @@ function products(){const L=allItems(),q=pf.q.toLowerCase();
  document.querySelectorAll("#pg button").forEach(b=>b.onclick=()=>{pf.g=b.dataset.g;products()});
  $("#addp").onclick=()=>{$("#newp").innerHTML=edForm({id:"",n:"",b:"Brother",c:"Printers",fire:false,isNew:true},true);bindEd(null)};
  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{open1=open1===b.dataset.ed?null:b.dataset.ed;products()});
- document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{promo={id:b.dataset.pm};view="promote";render();scrollTo(0,0)});
+ document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{promo={id:b.dataset.pm,ids:[b.dataset.pm]};view="promote";render();scrollTo(0,0)});
  if(open1)bindEd(open1);mark()}
 function row(x){return `<div class="pr"><div class="hd"><img src="${esc(imgFor(x.id,x))}" alt="" loading="lazy"><div><b>${esc(x.n)}</b><small>${esc(x.b)} · ${esc(x.c)}${x.q!=null?" · Stock "+x.q:""}</small>
 ${x.isNew?'<span class="bdg n">New</span>':""}${x.fire?'<span class="bdg c">Clearance</span>':""}${x.sold?'<span class="bdg s">Sold out</span>':""}${x.hide?'<span class="bdg h">Hidden</span>':""}</div>
@@ -200,60 +200,83 @@ function stats(){const S=STATS||{};if(!S.d7){app.innerHTML=tabs()+`<div class="p
 
 /* ---------- promote: poster studio ---------- */
 const FIRM={n:"ABHI SALES",a1:"MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park,",a2:"Amrik Singh Road, Bathinda",c:"Call / WhatsApp 94171-73298 · Office 0164-5013298"};
-function promote(){const x=allItems().find(i=>i.id===promo.id);if(!x){view="products";return products()}
- promo={fmt:"post",head:x.n,line:x.fire?"Clearance price · limited stock":"Now in stock in Bathinda",price:"",bg:"#0b4fa3",...promo};
+function promote(){const ALL=allItems();if(!promo.ids)promo.ids=[promo.id];const XS=promo.ids.map(id=>ALL.find(i=>i.id===id)).filter(Boolean);if(!XS.length){view="products";return products()}
+ const x=XS[0],multi=XS.length>1;
+ promo={fmt:"post",head:x.n,line:x.fire?"Clearance price · limited stock":"Now in stock in Bathinda",price:"",bg:"#0b4fa3",pr:{},...promo};
  const BGS=[["#0b4fa3","Blue"],["#0d1b33","Navy"],["#b3261e","Red"],["#1f6b3d","Green"],["#ffffff","White"],["#fff4d6","Cream"],["#eaf2ff","Sky"]];
- app.innerHTML=tabs()+`<div class="panel"><button class="btn line xs" id="back">Back to products</button><h2 style="margin-top:10px">Promote: ${esc(x.n)}</h2><p class="h">Make a poster, then share it to WhatsApp status, Instagram or Facebook, or queue it for the 9 PM auto-post.</p>
+ const short=n=>n.replace(/^(Brother|TVS-E|Gobbler|G-Link|Tp-Link)\s+/i,"");
+ app.innerHTML=tabs()+`<div class="panel"><button class="btn line xs" id="back">Back to products</button><h2 style="margin-top:10px">Promote ${multi?XS.length+" products":esc(x.n)}</h2><p class="h">Make a poster, then share it to WhatsApp status, Instagram or Facebook, or queue it for the 9 PM auto-post.</p>
 <div class="studio"><div><canvas id="cv" width="1080" height="1350" aria-label="Poster preview"></canvas></div><div>
-<div class="seg" id="fmt"><button data-f="post" aria-pressed="${promo.fmt==="post"}">Post 4:5</button><button data-f="status" aria-pressed="${promo.fmt==="status"}">Status 9:16</button></div>
+<p class="h" style="margin:0 0 6px;font-weight:700;color:var(--ink)">Products on this poster (up to 4)</p>
+<div class="pl" style="margin-top:0">${XS.map((i,k)=>`<div class="pr" style="padding:8px 10px"><div class="hd" style="grid-template-columns:40px minmax(0,1fr) auto"><img src="${esc(imgFor(i.id,i))}" alt="" style="width:40px;height:40px"><div><b>${esc(i.n)}</b>${multi?`<input class="ipr" data-k="${esc(i.id)}" maxlength="24" value="${esc(promo.pr[i.id]||"")}" placeholder="Price for this one (optional)" style="margin-top:4px;width:100%;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px">`:""}</div>${XS.length>1?`<button class="btn line xs" data-rmv="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button>`:""}</div></div>`).join("")}</div>
+${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input id="addq" placeholder="Type model, e.g. 3230" autocomplete="off"></label><div id="addl" class="pl" style="margin-top:6px"></div>`:""}
+<div class="seg" id="fmt" style="margin-top:12px"><button data-f="post" aria-pressed="${promo.fmt==="post"}">Post 4:5</button><button data-f="status" aria-pressed="${promo.fmt==="status"}">Status 9:16</button></div>
 <p class="h" style="margin:12px 0 6px;font-weight:700;color:var(--ink)">Background colour</p><div class="sw8" id="bgc">${BGS.map(([c,n])=>`<button type="button" data-c="${c}" aria-label="${n}" aria-pressed="${promo.bg===c}" style="background:${c}"></button>`).join("")}<label class="cpick" title="Any colour"><input type="color" id="bgx" value="${promo.bg}">Other</label></div>
 <label class="f" style="margin-top:10px">Headline<input id="ph" maxlength="70" value="${esc(promo.head)}"></label>
 <label class="f" style="margin-top:8px">Offer line<input id="pl" maxlength="70" value="${esc(promo.line)}" placeholder="e.g. Buy 2, get 1 roll free"></label>
-<label class="f" style="margin-top:8px">Price on poster (optional)<input id="pp" maxlength="30" value="${esc(promo.price)}" placeholder="e.g. ₹8,999 + GST · leave empty for Ask price"></label>
+<label class="f" style="margin-top:8px">${multi?"Price line under headline (optional)":"Price on poster (optional)"}<input id="pp" maxlength="30" value="${esc(promo.price)}" placeholder="${multi?"e.g. Starting ₹5,499 + GST":"e.g. ₹8,999 + GST · leave empty for Ask price"}"></label>
 <div class="row" style="margin-top:12px"><button class="btn" id="psh">Share poster</button><button class="btn line" id="pdl">Download</button><button class="btn line" id="pq">Queue for Instagram & Facebook</button></div>
 <p class="msg" id="pmsg"></p><h3 style="font-size:15px;margin:14px 0 4px">Caption</h3><div class="cap" id="pc"></div><button class="btn line xs" id="pcc" style="margin-top:8px">Copy caption</button>
-<a class="btn wa xs" id="pwa" target="_blank" rel="noopener" style="margin-top:8px">Send product link on WhatsApp</a></div></div></div>`;
- const im=new Image();im.crossOrigin="anonymous";im.src=imgFor(x.id,x);const logo=new Image();logo.src="/img/emblem.png";
- const cap=()=>`${promo.head}\n${promo.line}${promo.price?"\n"+promo.price:""}\n\nAsk price: https://abhisales.shop/p/${x.id}/\nABHI SALES, Amrik Singh Road, Bathinda · Call/WhatsApp 94171-73298\n\n#AbhiSales #AbhiSalesBathinda`;
+<a class="btn wa xs" id="pwa" target="_blank" rel="noopener" style="margin-top:8px">Send product link${multi?"s":""} on WhatsApp</a></div></div></div>`;
+ const logo=new Image();logo.src="/img/emblem.png";
  /* product cut-outs are made with an AI background remover (img/cut/<id>.webp); a photo uploaded later has no cut-out yet */
- const ct=new Image();let cutOk=false;if(!(DOC.imgs&&DOC.imgs["p/"+x.id+".jpg"])){ct.onload=()=>{cutOk=true;draw()};ct.src="/img/cut/"+x.id+".webp"}
+ const PICS=XS.map(i=>{const o={im:new Image(),ct:new Image(),cutOk:false};o.im.crossOrigin="anonymous";o.im.onload=()=>draw();o.im.src=imgFor(i.id,i);
+  if(!(DOC.imgs&&DOC.imgs["p/"+i.id+".jpg"])){o.ct.onload=()=>{o.cutOk=true;draw()};o.ct.src="/img/cut/"+i.id+".webp"}return o});
+ const links=()=>XS.map(i=>(multi?short(i.n)+(promo.pr[i.id]?" · "+promo.pr[i.id]:"")+"\n":"")+"https://abhisales.shop/p/"+i.id+"/").join("\n");
+ const cap=()=>`${promo.head}\n${promo.line}${promo.price?"\n"+promo.price:""}\n\n${multi?"":"Ask price: "}${links()}\n\nABHI SALES, Amrik Singh Road, Bathinda · Call/WhatsApp 94171-73298\n\n#AbhiSales #AbhiSalesBathinda`;
  const lum=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*gg+.0722*b};
  const draw=async()=>{await document.fonts.load("800 60px Archivo").catch(()=>{});const cv=$("#cv"),W=1080,Hh=promo.fmt==="post"?1350:1920;cv.height=Hh;const g=cv.getContext("2d");
   const dark=lum(promo.bg)<.5,ink=dark?"#ffffff":"#0d1b33",soft=dark?"rgba(255,255,255,.78)":"rgba(13,27,51,.72)",accent=dark?"#ffd500":"#0b4fa3";
+  const wrap=(t,mw)=>{const w=t.split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
   g.fillStyle=promo.bg;g.fillRect(0,0,W,Hh);
   const top=promo.fmt==="post"?64:140;g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);
-  const auth=(x.b==="Brother"||x.b==="TVS-E")&&!x.fire;g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+x.b:"Bathinda",166,top+102);
-  const iy=top+140,ih=promo.fmt==="post"?560:820;
-  const fit=(o)=>{const s=Math.min((W-160)/o.width,ih/o.height),dw=o.width*s,dh=o.height*s;return [(W-dw)/2,iy+(ih-dh)/2,dw,dh]};
-  if(cutOk){const [dx,dy,dw,dh]=fit(ct);
-   g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(18px)";g.beginPath();g.ellipse(W/2,dy+dh+6,dw*.42,22,0,0,Math.PI*2);g.fill();g.restore();
-   g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=40;g.shadowOffsetY=16;g.drawImage(ct,dx,dy,dw,dh);g.restore()}
-  else if(im.complete&&im.naturalWidth){const [dx,dy,dw,dh]=fit({width:im.naturalWidth,height:im.naturalHeight});
-   if(lum(promo.bg)>.8){g.save();g.globalCompositeOperation="multiply";g.drawImage(im,dx,dy,dw,dh);g.restore()}
-   else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=36;g.shadowOffsetY=14;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-24,dy-24,dw+48,dh+48,32);g.fill();g.restore();g.drawImage(im,dx,dy,dw,dh)}}
-  let y=iy+ih+(promo.fmt==="post"?78:110);g.fillStyle=ink;g.font="800 60px Archivo, sans-serif";const wrap=(t,mw)=>{const w=t.split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
-  wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=70});
-  if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-14,tw,66,33);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,88,y+32,W-176);y+=96}
-  g.font="800 54px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price||"Ask price on WhatsApp",60,y+36,W-120);
+  const br=[...new Set(XS.map(i=>i.b))],auth=br.length===1&&(br[0]==="Brother"||br[0]==="TVS-E")&&XS.every(i=>!i.fire);g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+br[0]:"Bathinda",166,top+102);
+  const drawPic=(o,bx,by,bw,bh)=>{let src=null,wd,ht;if(o.cutOk){src=o.ct;wd=o.ct.width;ht=o.ct.height}else if(o.im.complete&&o.im.naturalWidth){src=o.im;wd=o.im.naturalWidth;ht=o.im.naturalHeight}if(!src)return;
+   const s=Math.min(bw/wd,bh/ht),dw=wd*s,dh=ht*s,dx=bx+(bw-dw)/2,dy=by+(bh-dh)/2;
+   if(o.cutOk){g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(16px)";g.beginPath();g.ellipse(dx+dw/2,dy+dh+5,dw*.42,Math.max(10,bh*.035),0,0,Math.PI*2);g.fill();g.restore();
+    g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=34;g.shadowOffsetY=14;g.drawImage(src,dx,dy,dw,dh);g.restore()}
+   else if(lum(promo.bg)>.8){g.save();g.globalCompositeOperation="multiply";g.drawImage(src,dx,dy,dw,dh);g.restore()}
+   else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-16,dy-16,dw+32,dh+32,24);g.fill();g.restore();g.drawImage(src,dx,dy,dw,dh)}};
+  const iy=top+140;let y;
+  if(!multi){const ih=promo.fmt==="post"?560:820;drawPic(PICS[0],80,iy,W-160,ih);y=iy+ih+(promo.fmt==="post"?78:110)}
+  else{/* headline first, then a row (2-3) or grid (4) of products, each with its name and optional price */
+   y=iy+40;g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=64});
+   if(promo.line){g.font="700 34px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+52,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-8,tw,58,29);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,86,y+32,W-172);y+=80}
+   if(promo.price){g.font="800 42px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price,60,y+30,W-120);y+=62}
+   const n=XS.length,cols=n===4?2:n,rows=n===4?2:1,gx=30,cw=(W-120-gx*(cols-1))/cols,fy0=Hh-(promo.fmt==="post"?196:300),avail=fy0-y-30,cellH=avail/rows,picH=cellH-(n===4?92:108);
+   XS.forEach((it,k)=>{const cx=60+(k%cols)*(cw+gx),cy=y+10+Math.floor(k/cols)*cellH;drawPic(PICS[k],cx,cy,cw,picH);
+    let ty=cy+picH+38;g.fillStyle=ink;g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.textAlign="center";wrap(short(it.n).replace(/\s*\(.*$/,""),cw-10).slice(0,2).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=n>=3?34:38});
+    g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"});
+   y=null}
+  if(y!==null){g.fillStyle=ink;g.font="800 60px Archivo, sans-serif";wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=70});
+   if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-14,tw,66,33);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,88,y+32,W-176);y+=96}
+   g.font="800 54px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price||"Ask price on WhatsApp",60,y+36,W-120)}
   const fy=Hh-(promo.fmt==="post"?196:300);g.fillStyle=soft;g.fillRect(60,fy,W-120,2);
   g.fillStyle=ink;g.font="800 38px Archivo, sans-serif";g.fillText(FIRM.n,60,fy+58);g.font="500 27px Archivo, sans-serif";g.fillStyle=soft;g.fillText(FIRM.a1,60,fy+98);g.fillText(FIRM.a2+" · abhisales.shop",60,fy+132);
   g.fillStyle=accent;g.font="700 30px Archivo, sans-serif";g.fillText(FIRM.c,60,fy+174,W-120);
-  $("#pc").textContent=cap();$("#pwa").href="https://wa.me/?text="+encodeURIComponent(promo.head+"\n"+promo.line+"\nAsk price: https://abhisales.shop/p/"+x.id+"/")};
+  $("#pc").textContent=cap();$("#pwa").href="https://wa.me/?text="+encodeURIComponent(promo.head+"\n"+promo.line+"\n"+(multi?"":"Ask price: ")+links())};
  const setBg=c=>{promo.bg=c;document.querySelectorAll("#bgc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));draw()};
  document.querySelectorAll("#bgc button").forEach(b=>b.onclick=()=>setBg(b.dataset.c));$("#bgx").oninput=e=>setBg(e.target.value);
- im.onload=draw;logo.onload=draw;draw();
- const blob=()=>new Promise(ok=>$("#cv").toBlob(ok,"image/jpeg",.9));const fname=()=>`AbhiSales-${x.id}-${promo.fmt}.jpg`;
+ logo.onload=draw;draw();
+ document.querySelectorAll(".ipr").forEach(i=>i.oninput=()=>{promo.pr[i.dataset.k]=i.value;draw()});
+ document.querySelectorAll("[data-rmv]").forEach(b=>b.onclick=()=>{promo.ids=promo.ids.filter(z=>z!==b.dataset.rmv);if(promo.ids.length===1&&promo.headAuto)promo.head=ALL.find(i=>i.id===promo.ids[0]).n;promote()});
+ if($("#addq"))$("#addq").oninput=e=>{const q=e.target.value.trim().toLowerCase(),nq=q.toUpperCase().replace(/[^A-Z0-9]/g,"");if(q.length<2){$("#addl").innerHTML="";return}
+  const M=ALL.filter(i=>!promo.ids.includes(i.id)&&(i.n.toUpperCase().replace(/[^A-Z0-9]/g,"").includes(nq)||q.split(/\s+/).every(w=>(i.n+" "+i.b).toLowerCase().includes(w)))).slice(0,6);
+  $("#addl").innerHTML=M.map(i=>`<button type="button" class="pr" data-addp="${esc(i.id)}" style="text-align:left;cursor:pointer;font:inherit"><div class="hd" style="grid-template-columns:40px minmax(0,1fr)"><img src="${esc(imgFor(i.id,i))}" alt="" style="width:40px;height:40px"><b>${esc(i.n)}</b></div></button>`).join("")||"<p class='h'>No match.</p>";
+  document.querySelectorAll("[data-addp]").forEach(b=>b.onclick=()=>{const first=promo.ids.length===1;promo.ids.push(b.dataset.addp);
+   if(first&&promo.head===x.n){const br2=[...new Set(promo.ids.map(id=>ALL.find(i=>i.id===id).b))];promo.head=(br2.length===1&&br2[0]!=="Other / unbranded"?br2[0]+" ":"")+"range now in stock";promo.headAuto=1;if(promo.line==="Now in stock in Bathinda")promo.line="Choose the one that fits your shop"}promote()})};
+ const blob=()=>new Promise(ok=>$("#cv").toBlob(ok,"image/jpeg",.9));const fname=()=>`AbhiSales-${promo.ids.join("+").slice(0,60)}-${promo.fmt}.jpg`;
  $("#back").onclick=()=>{view="products";render()};
  document.querySelectorAll("#fmt button").forEach(b=>b.onclick=()=>{promo.fmt=b.dataset.f;document.querySelectorAll("#fmt button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
- $("#ph").oninput=e=>{promo.head=e.target.value;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
+ $("#ph").oninput=e=>{promo.head=e.target.value;promo.headAuto=0;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
  $("#pdl").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=fname();a.click()};
  $("#psh").onclick=async()=>{const f=new File([await blob()],fname(),{type:"image/jpeg"});try{await navigator.clipboard.writeText(cap())}catch(e){}
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap()})}catch(e){}}else $("#pdl").click();$("#pmsg").className="msg ok";$("#pmsg").textContent="Caption copied. Paste it when you post."};
  $("#pcc").onclick=async()=>{try{await navigator.clipboard.writeText(cap());$("#pmsg").className="msg ok";$("#pmsg").textContent="Caption copied."}catch(e){}};
  $("#pq").onclick=async()=>{if(promo.fmt!=="post"){$("#pmsg").className="msg err";$("#pmsg").textContent="Switch to Post 4:5 for Instagram and Facebook.";return}
-  $("#pmsg").className="msg";$("#pmsg").textContent="Queuing…";const pid=(x.id+"-"+Date.now().toString(36)).slice(0,80);
+  $("#pmsg").className="msg";$("#pmsg").textContent="Queuing…";const pid=(x.id+(multi?"-set":"")+"-"+Date.now().toString(36)).slice(0,80);
   try{const r=await api("/site/img?path=posts/"+pid+".jpg",{method:"POST",headers:{"Content-Type":"image/jpeg"},body:await blob()});
-   const d=await fetch(API+"/site",{cache:"no-store"}).then(r=>r.json());d.posts=[...(d.posts||[]),{id:pid,img:"posts/"+pid+".jpg",caption:cap(),item:x.id,at:Date.now(),status:"queued"}];
+   const d=await fetch(API+"/site",{cache:"no-store"}).then(r=>r.json());d.posts=[...(d.posts||[]),{id:pid,img:"posts/"+pid+".jpg",caption:cap(),item:promo.ids.join(","),at:Date.now(),status:"queued"}];
    const ed=JSON.parse(JSON.stringify(DOC));const r2=await api("/site",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...d})});DOC.posts=d.posts;DOC.rev=r2.rev;
    const o=JSON.parse(ORIG);o.posts=d.posts;o.rev=r2.rev;o.imgs=d.imgs;ORIG=JSON.stringify(o);DOC={...ed,posts:d.posts,rev:r2.rev,imgs:d.imgs};
    $("#pmsg").className="msg ok";$("#pmsg").textContent="Queued. It will post to Instagram and Facebook at 9 PM tonight."}catch(e){$("#pmsg").className="msg err";$("#pmsg").textContent=e.message}};
