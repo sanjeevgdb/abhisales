@@ -499,12 +499,8 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    else if(L==="center"){const ih=promo.fmt==="post"?520:780;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+70,W-120,true)}
    else{const ih=promo.fmt==="post"?560:820;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+78,W-120)}}
   else{const ye=Math.max(texts(60,cy0+40,W-120-GW),HASG?GPOS[1]+GR+50:0);const n=XS.length,D2=PICS.map(o=>dim(o)||[4,3]),avA=cy1-ye-10,colW=D2.reduce((a,d)=>a+d[0]/d[1],0)/n>1.4?580:400;
-   const score=lay=>{if(lay==="column"){const bh=avA/n;return D2.reduce((a,[w,h])=>{const k=Math.min(colW/w,(bh-16)/h);return a+k*k*w*h},0)}
-    const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),cw=(W-120-30*(cols-1))/cols,ph=avA/rows-150;return D2.reduce((a,[w,h])=>{const k=Math.min(cw/w,ph/h);return a+k*k*w*h},0)};
-   const lay=L==="auto"?["row","column",...(n>=3?["grid"]:[])].sort((a,b)=>score(b)-score(a))[0]:L;const nm=it=>short(it.n).replace(/\s*\(.*$/,"");
-   blk("pics",()=>{const y0=ye+10,avail=cy1-y0;
-    if(lay==="column"){const bh=avail/n,tx=60+colW+40;XS.forEach((it,k)=>{const by=y0+k*bh;drawPic(PICS[k],60,by+8,colW,bh-16);let ty=by+bh/2-((n>=4?30:36)*1.2);g.fillStyle=ink;g.font=`800 ${n>=4?30:34}px Archivo, sans-serif`;
-      const nl=wrap(nm(it),W-60-tx).slice(0,4);ty=by+(bh-(nl.length*(n>=4?34:40)+44))/2+(n>=4?32:38);nl.forEach(l=>{g.fillText(l,tx,ty);ty+=n>=4?34:40});g.fillStyle=accent;g.font=`800 ${n>=4?30:36}px Archivo, sans-serif`;g.fillText(promo.pr[it.id]||"Ask price",tx,ty+6)});return [60,y0,W-120,avail]}
+   const score=lay=>{if(lay==="column"){const bh=avail/n,tx=60+colW+40,fs=Math.max(22,Math.min(n>=4?30:34,(bh-8)/5.2)),lh=fs+6;XS.forEach((it,k)=>{const by=y0+k*bh;drawPic(PICS[k],60,by+8,colW,bh-16);g.fillStyle=ink;g.font=`800 ${fs}px Archivo, sans-serif`;
+      const nl=wrap(nm(it),W-60-tx).slice(0,Math.max(2,Math.floor((bh-fs-14)/lh)));let ty=by+(bh-(nl.length*lh+fs+8))/2+fs;nl.forEach(l=>{g.fillText(l,tx,ty);ty+=lh});g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",tx,ty+4)});return [60,y0,W-120,avail]}
     const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),gx=30,cw=(W-120-gx*(cols-1))/cols,txH=n>=3?150:150,cellH=avail/rows,picH=cellH-txH;
     const usedH=Math.min(picH,Math.max(...PICS.map(o=>{const d=dim(o);if(!d)return 0;return d[1]*Math.min(cw/d[0],picH/d[1])})));const free=(picH-usedH)*rows,pad=free/2;
     XS.forEach((it,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cw+(inRow-1)*gx,cx=60+(W-120-rowW)/2+(k%cols)*(cw+gx),cy=y0+pad+r*(usedH+txH);drawPic(PICS[k],cx,cy,cw,usedH,1);
