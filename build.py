@@ -132,7 +132,7 @@ def brand_pill(name, f):
     return f'<span><img src="{p}" alt="{e(name)}" height="28" style="height:28px;width:auto"></span>' if os.path.exists(p) else f"<span>{e(name)}</span>"
 AREAS = ["Bathinda", "Mansa", "Sri Muktsar Sahib", "Faridkot", "Barnala", "Moga", "Rampura Phul", "Talwandi Sabo", "Goniana", "Malout"]
 LD = {"@context": "https://schema.org", "@type": "ComputerStore", "name": "Abhi Sales", "url": SITE, "image": SITE + "og.jpg", "logo": SITE + "img/icon.png",
-      "telephone": "+91-94171-73298", "description": "Authorised Distributor of Brother and TVS-E in Bathinda: printers, original toner and ink, keyboards, POS and billing machines.",
+      "telephone": "+91-94171-73298", "description": "Exclusive distributor in Bathinda: Brother Channel 1 Partner (BC1), Exclusive Distributor for South Punjab; TVS-E Channel Distribution Partner (CDP), exclusive for the Bathinda region. Printers, original toner and ink, keyboards, POS and billing machines.",
       "address": {"@type": "PostalAddress", "streetAddress": "MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park, Amrik Singh Road", "addressLocality": "Bathinda", "addressRegion": "Punjab", "addressCountry": "IN"},
       "sameAs": [IG, FB], "alternateName": ["Abhi Sales Bathinda", "AbhiSales"], "postalCode": "151001",
       "brand": [{"@type": "Brand", "name": "Brother"}, {"@type": "Brand", "name": "TVS-E"}], "hasMap": MAP,
@@ -141,9 +141,9 @@ LD = {"@context": "https://schema.org", "@type": "ComputerStore", "name": "Abhi 
 LD["address"]["postalCode"] = "151001"; del LD["postalCode"]
 BRANDS = brand_pill("Brother", "brother") + brand_pill("TVS-E", "tvse")
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abhi Sales Bathinda · Authorised Brother & TVS-E Distributor · Printers, Toner, Keyboards</title>
-<meta name="description" content="Abhi Sales, Bathinda: Authorised Distributor of Brother and TVS-E. Printers, original toner and ink, keyboards, receipt printers and billing machines. Call or WhatsApp 94171-73298.">
-<meta property="og:title" content="Abhi Sales, Bathinda"><meta property="og:description" content="Authorised Distributor of Brother and TVS-E. Printers, toner, ink, keyboards and POS.">
+<title>Abhi Sales Bathinda · Exclusive Brother & TVS-E Distributor · Printers, Toner, Keyboards</title>
+<meta name="description" content="Abhi Sales, Bathinda: Brother BC1 Partner, exclusive distributor for South Punjab, and TVS-E Channel Distribution Partner. Printers, original toner and ink, keyboards, receipt printers and billing machines. Call or WhatsApp 94171-73298.">
+<meta property="og:title" content="Abhi Sales, Bathinda"><meta property="og:description" content="Exclusive distributor of Brother (South Punjab) and TVS-E (Bathinda region). Printers, toner, ink, keyboards and POS.">
 <meta property="og:image" content="{SITE}og.jpg"><meta property="og:url" content="{SITE}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b4fa3">
 <link rel="canonical" href="{SITE}"><link rel="icon" href="img/icon.png">{FONT}<style>{CSS}</style>{BEACON}
 <script type="application/ld+json">{json.dumps(LD, ensure_ascii=False)}</script></head><body>
@@ -152,7 +152,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <nav aria-label="Sections"><a href="#toner">Toner finder</a><a href="#offers">Offers</a><a href="#catalogue">Products</a><a href="#brochures">Brochures</a><a href="#contact">Contact</a></nav>
 <a class="btn line sm offbtn" href="#toner">Toner</a><a class="btn line sm offbtn" href="#offers">Offers</a><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-topbar"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <section class="hero" id="top"><div class="wrap">
-<div><div class="adist"><span>Authorised Distributor</span><div class="lg"><a href="brother-bathinda/" title="Brother dealer in Bathinda"><img src="img/brands/brother.png" alt="Brother" height="40"></a><i aria-hidden="true"></i><a href="tvs-e-bathinda/" title="TVS-E dealer in Bathinda"><img src="img/brands/tvse.png" alt="TVS Electronics" height="40"></a></div></div>
+<div><div class="adist"><span>Exclusive Distributor</span><div class="lg"><a href="brother-bathinda/" title="Brother dealer in Bathinda"><img src="img/brands/brother.png" alt="Brother" height="40"></a><i aria-hidden="true"></i><a href="tvs-e-bathinda/" title="TVS-E dealer in Bathinda"><img src="img/brands/tvse.png" alt="TVS Electronics" height="40"></a></div></div>
 <h1>Printers, ink and billing machines for Bathinda</h1>
 <p class="lead">Genuine Brother printers and supplies, TVS-E keyboards, receipt printers and office machines for shops, offices and dealers. Tell us what you need on WhatsApp and get a price quickly.</p>
 <div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need a price for:", "wa-hero"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp 94171-73298</a><a class="btn line" href="#toner">Find toner / ink for my printer</a><a class="btn line" href="#offers">Current offers</a><a class="btn line" href="#catalogue">See products</a></div>
@@ -239,7 +239,7 @@ def ppage(i):
     url = f"{SITE}p/{i['id']}/"; k = ckey(i)
     model, sups = sup_for(i); fits = fits_for(i)
     rel = [x for x in D["items"] if x["id"] != i["id"] and ckey(x) == k and not x["fire"]][:4]
-    desc = f"{i['name']} in stock at Abhi Sales, Bathinda ({'Authorised Distributor' if i['brand'] in ('Brother', 'TVS-E') else 'dealer'}). Ask price on WhatsApp 94171-73298."
+    desc = f"{i['name']} in stock at Abhi Sales, Bathinda ({'Brother BC1 Partner, exclusive distributor for South Punjab' if i['brand']=='Brother' else 'TVS-E Channel Distribution Partner' if i['brand']=='TVS-E' else 'dealer'}). Ask price on WhatsApp 94171-73298."
     ld = [{"@context": "https://schema.org", "@type": "Product", "name": i["name"], "image": SITE + i["img"], "brand": {"@type": "Brand", "name": i["brand"]}, "url": url, "category": i["cat"]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Abhi Sales", "item": SITE},
            {"@type": "ListItem", "position": 2, "name": CATNAME.get(k, "Clearance" if i["fire"] else "Products"), "item": SITE + ("#clearance" if i["fire"] else f"#{k}")}, {"@type": "ListItem", "position": 3, "name": i["name"], "item": url}]}]
@@ -270,35 +270,35 @@ def ppage(i):
 <p>Price depends on quantity and stock, so we quote on WhatsApp in a few minutes. Dealers get dealer rates.</p>
 <div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"]))}" target="_blank" rel="noopener">{SVG_WA}Ask price</a><a class="btn line" href="../../go/call/">{SVG_PH}Call 94171-73298</a>{bro}</div>
 {fitsh}
-{f'<p style="margin-top:18px"><a href="../../{"brother-bathinda" if i["brand"]=="Brother" else "tvs-e-bathinda"}/">All {e(i["brand"])} products at the Authorised Distributor in Bathinda</a></p>' if i["brand"] in ("Brother","TVS-E") else ""}
+{f'<p style="margin-top:18px"><a href="../../{"brother-bathinda" if i["brand"]=="Brother" else "tvs-e-bathinda"}/">All {e(i["brand"])} products at the exclusive distributor in Bathinda</a></p>' if i["brand"] in ("Brother","TVS-E") else ""}
 <p class="note" style="margin-top:22px">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park, Amrik Singh Road, Bathinda · Office 0164-5013298</p></div></div>
 {f'<section class="blk" style="padding-top:0"><div class="head"><div><h2>More in {e(CATNAME.get(k, "this range"))}</h2></div></div><div class="grid">{relh}</div></section>' if relh else ""}
 </main>{fab("Hello Abhi Sales, please share the price of: " + i["name"], "p-" + i["id"])}</body></html>''')
 for i in D["items"]: ppage(i)
 os.makedirs("toner", exist_ok=True)
 open("toner/index.html", "w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brother toner & ink finder · Abhi Sales, Bathinda</title><meta name="description" content="Find the genuine Brother toner, drum or ink bottle for your printer. Authorised Distributor in Bathinda. WhatsApp 94171-73298 for price.">
+<title>Brother toner & ink finder · Abhi Sales, Bathinda</title><meta name="description" content="Find the genuine Brother toner, drum or ink bottle for your printer. Brother BC1 Partner, exclusive distributor for South Punjab. WhatsApp 94171-73298 for price.">
 <link rel="canonical" href="{SITE}toner/"><meta property="og:title" content="Which toner or ink fits my Brother printer?"><meta property="og:description" content="Type your printer model and see the genuine Brother supplies. Abhi Sales, Bathinda."><meta property="og:image" content="{SITE}og.jpg">
 <meta name="theme-color" content="#0b4fa3"><link rel="icon" href="../img/icon.png">{FONT}<style>{CSS}{PCSS}</style>{BEACON}</head><body>
 <div class="cmyk"></div>{BANNER}<header class="bar"><div class="wrap"><a class="logo" href="../"><img src="../img/emblem.png" alt="" width="38" height="38"><b>ABHI SALES</b></a>
 <nav aria-label="Sections"><a href="../#catalogue">Products</a><a href="../#offers">Offers</a><a href="../#contact">Contact</a></nav>
 <a class="btn wa" href="{e(wa("Hello Abhi Sales, which toner/ink fits my printer?", "wa-toner"))}" target="_blank" rel="noopener">{SVG_WA}<span>WhatsApp</span></a></div></header>
 <main class="wrap" style="padding:26px 0 50px"><h1 style="font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:800;font-stretch:110%">Which toner or ink fits my printer?</h1>
-<p style="color:var(--mute);margin:0 0 18px;max-width:60ch">Genuine Brother toner, drums and ink bottles from the Authorised Distributor in Bathinda. Type your printer model below.</p>{finder("../")}
+<p style="color:var(--mute);margin:0 0 18px;max-width:60ch">Genuine Brother toner, drums and ink bottles from Abhi Sales, Bathinda, Brother Channel 1 Partner and exclusive distributor for South Punjab. Type your printer model below.</p>{finder("../")}
 <p class="note" style="color:var(--mute);font-size:14px;margin-top:22px">ABHI SALES · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p></main>{fab("Hello Abhi Sales, which toner/ink fits my printer?", "wa-toner-ball")}</body></html>''')
 # ---- brand landing pages for local search: /brother-bathinda/ and /tvs-e-bathinda/ ----
 BRANDPAGES = [
  ("brother-bathinda", "Brother", "Brother printers, toner and ink in Bathinda",
-  "Brother Printer Dealer in Bathinda · Authorised Brother Distributor · Abhi Sales",
-  "Abhi Sales is the Authorised Distributor of Brother in Bathinda. Laser and ink tank printers, Toner Box printers, genuine toner, drums and ink bottles, label printers and scanners, for shops, offices, schools and dealers across Bathinda and nearby towns.",
-  [("Where can I buy a Brother printer in Bathinda?", "At Abhi Sales, Amrik Singh Road, Bathinda, the Authorised Distributor of Brother. Call or WhatsApp 94171-73298 for price and stock."),
+  "Brother Printer Dealer in Bathinda · Exclusive Brother Distributor for South Punjab (BC1) · Abhi Sales",
+  "Abhi Sales is the Brother Channel 1 Partner (BC1) and exclusive Brother distributor for South Punjab, based in Bathinda. Laser and ink tank printers, Toner Box printers, genuine toner, drums and ink bottles, label printers and scanners, for shops, offices, schools and dealers across Bathinda and nearby towns.",
+  [("Where can I buy a Brother printer in Bathinda?", "At Abhi Sales, Amrik Singh Road, Bathinda, the Brother Channel 1 Partner and exclusive Brother distributor for South Punjab. Call or WhatsApp 94171-73298 for price and stock."),
    ("Do you sell genuine Brother toner and ink?", "Yes. Only genuine Brother toner, drums and ink bottles, with company warranty. Use the toner finder at abhisales.shop/toner/ to see what fits your printer."),
    ("Do you supply dealers?", "Yes. Dealers in Bathinda, Mansa, Muktsar, Faridkot, Barnala and Moga get dealer rates. WhatsApp us for the dealer price list."),
    ("Is Brother printer service available in Bathinda?", "Yes. Bring the printer to Abhi Sales, or call 94171-73298, and we will guide you to the Brother service process.")]),
  ("tvs-e-bathinda", "TVS-E", "TVS-E keyboards, receipt printers and scanners in Bathinda",
-  "TVS-E Dealer in Bathinda · Authorised TVS-E Distributor · Keyboards, Receipt Printers · Abhi Sales",
-  "Abhi Sales is the Authorised Distributor of TVS-E in Bathinda. Gold and Champ keyboards, wireless combos, RP thermal receipt printers, barcode scanners and dot-matrix printers and ribbons, for shops, billing counters, offices and dealers.",
-  [("Where can I buy TVS-E products in Bathinda?", "At Abhi Sales, Amrik Singh Road, Bathinda, the Authorised Distributor of TVS-E. Call or WhatsApp 94171-73298 for price and stock."),
+  "TVS-E Dealer in Bathinda · Exclusive TVS-E Channel Distribution Partner · Keyboards, Receipt Printers · Abhi Sales",
+  "Abhi Sales is the TVS-E Channel Distribution Partner (CDP), exclusive for the Bathinda region. Gold and Champ keyboards, wireless combos, RP thermal receipt printers, barcode scanners and dot-matrix printers and ribbons, for shops, billing counters, offices and dealers.",
+  [("Where can I buy TVS-E products in Bathinda?", "At Abhi Sales, Amrik Singh Road, Bathinda, the exclusive TVS-E Channel Distribution Partner for the region. Call or WhatsApp 94171-73298 for price and stock."),
    ("Which TVS-E receipt printer should I buy for my shop?", "RP 3200 Lite for most billing counters, RP 3230 for faster printing, RP 3200 Plus for heavy daily use. Tell us your billing software and we will suggest the right one."),
    ("Do you sell the TVS Gold keyboard?", "Yes, the TVS-E Gold range including the Gold Platina wireless mechanical combo, with company warranty."),
    ("Do you supply dealers?", "Yes. Dealers in Bathinda and nearby towns get dealer rates. WhatsApp us for the dealer price list.")])]
@@ -319,7 +319,7 @@ def brandpage(slug, brand, h1, title, intro, faqs):
 <main class="wrap" style="padding:26px 0 50px"><p class="crumb"><a href="/">Home</a> / {e(h1)}</p>
 <h1 style="font-size:clamp(28px,5vw,46px);line-height:1.08;margin:6px 0 10px;font-weight:800;font-stretch:110%">{e(h1)}</h1>
 <p style="max-width:68ch;font-size:18px">{e(intro)}</p>
-<p style="font-weight:700">Authorised Distributor of {e(brand)} · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
+<p style="font-weight:700">{"Brother Channel 1 Partner (BC1) · Exclusive Distributor for South Punjab" if brand=="Brother" else "TVS-E Channel Distribution Partner (CDP) · Exclusive for the Bathinda region"} · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
 <div class="cta" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need " + brand + " products. Please share the price.", "wa-" + slug))}" target="_blank" rel="noopener">{SVG_WA}Ask price on WhatsApp</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="#callback">Request a call back</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
 <h2 style="font-size:24px;margin:10px 0 12px">{e(brand)} products in stock in Bathinda</h2><div class="grid">{cards}</div>
 <h2 style="font-size:24px;margin:34px 0 10px">Questions</h2>{"".join(f'<details style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0"><summary style="font-weight:700;cursor:pointer">{e(q)}</summary><p style="margin:8px 0 0">{e(a)}</p></details>' for q, a in faqs)}
