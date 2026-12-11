@@ -9,6 +9,10 @@
 .sl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sl-meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
 .price{font-size:20px;font-weight:800;color:var(--blue-d)}.pw{font-size:14px;color:var(--ink)}.pm{font-size:13px;color:var(--mute)}.price small{font-size:12px;color:var(--mute);font-weight:500}
 .ask{font-weight:700;color:var(--mute)}
+.sfind{position:sticky;top:64px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--paper);padding:10px 0;margin-bottom:12px}
+.sfind input{flex:1;min-width:0;height:50px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;font:inherit;font-size:17px;font-weight:600;background:#fff}
+.sfind span{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.item[hidden]{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .was{font-size:14px;color:var(--mute);text-decoration:line-through;font-weight:500;margin-left:6px}
 .ofr{display:inline-block;background:#e8f6ee;color:#1f6b3d;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700;margin-top:6px}
 .gift{background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;display:flex;gap:10px;align-items:center;max-width:640px}
@@ -47,19 +51,26 @@ function render(){
   const p=D.mode==="price";
   app.innerHTML=`<section class="sl-head"><div class="wrap"><p>${D.to?"Prepared for "+esc(D.to):"Prepared by Abhi Sales"}</p><h1>${p?(D.aud==="dealer"?"Dealer price list":"Special prices for you"):"Products for you"}</h1>
   ${D.note?`<p>${esc(D.note)}</p>`:""}<div class="sl-meta"><span>${D.items.length} items</span><span>Valid till ${day(D.expires)}</span>${p?"<span>Basic price + GST "+D.gst+"%</span>":""}${D.disc?`<span class="off">Extra ${D.disc}% off${p?" applied":" on our price"}</span>`:""}</div>${D.free?`<div class="gift"><span aria-hidden="true" style="font-size:22px">🎁</span><span>Free gift: ${esc(D.free)}</span></div>`:""}</div></section>
-  <main class="wrap" style="padding-top:22px"><p class="head" style="display:block;color:var(--mute)">Set the quantity on any item and send your order in one WhatsApp message, or tap Order on a single item.</p><div class="grid">${D.items.map(x=>`
-  <article class="item"><div class="ph"><img src="/${esc(x.img)}" alt="${esc(x.n)}" loading="lazy"></div><div class="bd">
+  <main class="wrap" style="padding-top:22px"><p class="head" style="display:block;color:var(--mute)">Set the quantity on any item and send your order in one WhatsApp message, or tap Order on a single item.</p>
+  ${D.items.length>6?`<div class="sfind"><label for="sq" class="vh">Search this list</label><input id="sq" type="search" placeholder="Search model, e.g. 2440 or TN-B021" autocomplete="off"><span id="scount" aria-live="polite">${D.items.length} items</span></div>`:""}
+  <div class="grid" id="sgrid">${D.items.map(x=>`
+  <article class="item" data-s="${esc(nrm(x.n+" "+x.b))}" data-w="${esc((x.n+" "+x.b).toLowerCase())}"><div class="ph"><img src="/${esc(x.img)}" alt="${esc(x.n)}" loading="lazy"></div><div class="bd">
   <span class="brand">${esc(x.b==="Other / unbranded"?"":x.b)}</span><h3>${esc(x.n)}</h3>
   <div>${x.price?`<div class="price">${inr(np(x))} <small>basic</small>${D.disc?`<span class="was">${inr(x.price)}</span>`:""}</div><div class="pw">With GST (${D.gst}%): <b>${inr(Math.round(np(x)*(1+D.gst/100)))}</b></div>${x.mrp?`<div class="pm">MRP ${inr(x.mrp)}</div>`:""}`:`<span class="ask">Ask price</span>${D.disc?`<div class="pw" style="color:#1f6b3d;font-weight:600">${D.disc}% off on our price</div>`:""}`}${x.o?`<div class="ofr">Offer: ${esc(x.o)}</div>`:""}</div>
   <div class="acts" style="justify-content:space-between"><div class="qty" data-id="${esc(x.id)}"><button aria-label="Less">−</button><output>${Q[x.id]||0}</output><button aria-label="More">+</button></div>
   <a class="btn sm wa" data-tap="${esc(x.id)}" href="${wa("Hello Abhi Sales, from list "+id+": "+x.n+(x.price?" @ "+inr(np(x))+" + GST":" — please share price")+(x.o?" (offer: "+x.o+")":""))}" target="_blank" rel="noopener">Order</a></div>
-  ${x.bro?`<a class="doc" style="font-size:14px;font-weight:600;color:var(--blue)" href="/b/${esc(x.bro)}/">Brochure</a>`:""}</div></article>`).join("")}</div>
+  ${x.bro?`<a class="doc" style="font-size:14px;font-weight:600;color:var(--blue)" href="/b/${esc(x.bro)}/">Brochure</a>`:""}</div></article>`).join("")}</div><div id="snone" class="fnone" hidden></div>
   <p class="addr" style="color:var(--mute);font-size:14px;margin:26px 0">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298<br>Subject to stock. This list is valid till ${day(D.expires)}.</p></main>`;
   app.querySelectorAll(".qty").forEach(q=>{const [m,o,pl]=q.children;const k=q.dataset.id;
     m.onclick=()=>{Q[k]=Math.max(0,(Q[k]||0)-1);o.textContent=Q[k];basket()};pl.onclick=()=>{Q[k]=(Q[k]||0)+1;o.textContent=Q[k];basket()}});
   app.querySelectorAll("[data-tap]").forEach(a=>a.addEventListener("click",()=>tap(a.dataset.tap)));
   document.getElementById("bsend").addEventListener("click",()=>tap("_all"));
+  const sq=document.getElementById("sq");if(sq)sq.addEventListener("input",()=>{const v=sq.value.trim(),n=nrm(v),words=v.toLowerCase().split(/\s+/).filter(Boolean);let k=0;
+    app.querySelectorAll("#sgrid .item").forEach(el=>{const ok=!v||el.dataset.s.includes(n)||words.every(w=>el.dataset.w.includes(w));el.hidden=!ok;if(ok)k++});
+    document.getElementById("scount").textContent=v?k+" of "+D.items.length:D.items.length+" items";
+    const no=document.getElementById("snone");no.hidden=!!k||!v;if(!k&&v)no.innerHTML=`<b>"${esc(v)}" is not in this list.</b> We may still have it.<a class="btn sm wa" target="_blank" rel="noopener" href="${wa("Hello Abhi Sales, from list "+id+": do you have "+v+"? Please share the price.")}">Ask on WhatsApp</a>`})
 }
+const nrm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
 (async()=>{
   if(!id){app.innerHTML=`<div class="msg-box"><h1>Link not found</h1><p>Please ask Abhi Sales for a fresh link.</p><a class="btn wa" href="https://wa.me/919417173298">WhatsApp Abhi Sales</a></div>`;return}
   try{const r=await fetch(API+"/l/"+id);const d=await r.json();
