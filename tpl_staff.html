@@ -90,7 +90,7 @@ function ui(){$("#tray").hidden=!sel.size;app.innerHTML=tabs()+`<div class="pane
 <label class="f" style="margin-top:12px">Note on top (optional)<input id="note" placeholder="e.g. Year-end rates, valid while stock lasts"></label>
 <div class="offerbox"><h3>Offer (optional)</h3><p style="color:var(--mute);margin:0 0 8px;font-size:14px">Works with both With price and Ask price. For an offer on one item, tick it and type in the green box on its row.</p>
 <div class="row"><label class="f" style="flex:0 1 170px">Discount on all items %<input id="disc" inputmode="decimal" placeholder="0" value="${DISC||""}"></label><label class="f" style="flex:2 1 240px">Free gift<input id="free" maxlength="120" placeholder="e.g. 2 thermal rolls free with every printer" value="${esc(FREE)}"></label></div>
-<div class="quick" id="dchips">${[0,2,5,10].map(v=>`<button class="chip" data-d="${v}" aria-pressed="${DISC===v}">${v?v+"% off":"No discount"}</button>`).join("")}</div></div></div>
+<div class="quick" id="dchips">${[0,1.5,2,5,10].map(v=>`<button class="chip" data-d="${v}" aria-pressed="${DISC===v}">${v?v+"% off":"No discount"}</button>`).join("")}</div></div></div>
 <div class="panel"><div class="row"><label class="f" style="flex:3">Search<input id="q" type="search" placeholder="Model or name"></label></div>
 <div class="quick" id="quick"><button class="chip" data-g="" aria-pressed="true">All</button>${GROUPS.map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="false">${g[0]}</button>`).join("")}</div>
 <div class="quick"><button class="btn sm line" id="selall">Select all shown</button><button class="btn sm line" id="clr">Clear selection</button></div>
@@ -102,8 +102,8 @@ function ui(){$("#tray").hidden=!sel.size;app.innerHTML=tabs()+`<div class="pane
  document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
  document.querySelectorAll("#quick .chip").forEach(b=>b.onclick=()=>{f.g=b.dataset.g;document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
  $("#q").oninput=e=>{f.q=e.target.value;list()};
- const setD=v=>{DISC=Math.min(Math.max(+v||0,0),50);$("#disc").value=DISC||"";document.querySelectorAll("#dchips .chip").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.d===DISC));list()};
- $("#disc").oninput=e=>setD(e.target.value);document.querySelectorAll("#dchips .chip").forEach(b=>b.onclick=()=>setD(b.dataset.d));$("#free").oninput=e=>FREE=e.target.value;
+ const setD=(v,typed)=>{DISC=Math.round(Math.min(Math.max(parseFloat(String(v).replace(",","."))||0,0),50)*100)/100;if(!typed)$("#disc").value=DISC||"";document.querySelectorAll("#dchips .chip").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.d===DISC));list()};
+ $("#disc").oninput=e=>setD(e.target.value,1);document.querySelectorAll("#dchips .chip").forEach(b=>b.onclick=()=>setD(b.dataset.d));$("#free").oninput=e=>FREE=e.target.value;
  $("#selall").onclick=()=>{shown().forEach(([id])=>sel.add(id));list()};$("#clr").onclick=()=>{sel.clear();list()};
  $("#to").oninput=()=>{showPlan();list()};$("#aud").addEventListener("click",showPlan);
  $("#lload").onclick=()=>{const l=LISTS.find(x=>x.name===$("#lsel").value);if(!l)return;sel=new Set(l.ids.filter(i=>P[i]));f.g="";f.q="";$("#q").value="";document.querySelectorAll("#quick .chip").forEach(x=>x.setAttribute("aria-pressed",!x.dataset.g));list();tray()};
@@ -147,7 +147,7 @@ function dealers(){$("#tray").hidden=true;const rows=Object.entries(DL).sort((a,
 <div class="panel"><h2 style="font-size:22px">Dealers with a plan</h2>${rows.length?`<table><tr><th>Dealer</th><th>Extra</th><th>Note</th><th></th></tr>${rows.map(([n,d])=>`<tr><td>${esc(n)}</td><td><b>+${d.extra}%</b></td><td>${esc(d.note||"")}</td><td><button class="btn sm line" data-del="${esc(n)}">Remove</button></td></tr>`).join("")}</table>`:"<p>No dealers yet. Everyone gets the normal dealer price.</p>"}</div>`;
  bindTabs();document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>$("#dx").value=b.dataset.x);
  const send=async(method,body)=>{const r=await fetch(API+"/dealers",{method,headers:H(),body:JSON.stringify(body)});const d=await r.json();if(!r.ok)return alert(d.error);DL=d;dealers()};
- $("#dadd").onclick=()=>{const name=$("#dn").value.trim(),extra=+$("#dx").value;if(!name)return alert("Type the dealer name.");if(!(extra>0))return alert("Enter the extra %.");send("POST",{name,extra,note:$("#dnote").value.trim()})};
+ $("#dadd").onclick=()=>{const name=$("#dn").value.trim(),extra=Math.round(parseFloat($("#dx").value.replace(",","."))*100)/100;if(!name)return alert("Type the dealer name.");if(!(extra>0))return alert("Enter the extra %.");send("POST",{name,extra,note:$("#dnote").value.trim()})};
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirm("Remove plan for "+b.dataset.del+"?")&&send("DELETE",{name:b.dataset.del}))}
 function tray(){$("#tray").hidden=!sel.size;$("#cnt").textContent=sel.size+" selected"}
 function payload(){return {extra:plan(),to:$("#to").value.trim(),days:+$("#days").value,gst:+$("#gst").value||18,aud,mode,note:$("#note").value.trim(),disc:DISC,free:FREE.trim(),items:[...sel].map(id=>({id,price:mode==="price"?price(id):null,o:OFF[id]||""}))}}
