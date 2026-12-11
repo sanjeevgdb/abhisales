@@ -466,9 +466,11 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    if(promo.line){g.font="700 34px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+52,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-8,tw,58,29);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,86,y+32,W-172);y+=80}
    if(promo.price){g.font="800 42px Archivo, sans-serif";g.fillStyle=accent;g.fillText(promo.price,60,y+30,W-120);y+=62}
    const n=XS.length,cols=n===4?2:n,rows=n===4?2:1,gx=30,cw=(W-120-gx*(cols-1))/cols,fy0=Hh-(promo.fmt==="post"?196:300),avail=fy0-y-30,cellH=avail/rows,picH=cellH-(n===4?120:150);
-   XS.forEach((it,k)=>{const cx=60+(k%cols)*(cw+gx),cy=y+10+Math.floor(k/cols)*cellH;drawPic(PICS[k],cx,cy,cw,picH,1);
+   const dim=o=>o.cutOk?[o.ct.width,o.ct.height]:(o.im.naturalWidth?[o.im.naturalWidth,o.im.naturalHeight]:[1,1]);
+   const usedH=Math.min(picH,Math.max(...PICS.map(o=>{const [wd,ht]=dim(o);return ht*Math.min(cw/wd,picH/ht)})));const pad=Math.max(0,(picH-usedH)*rows/2);
+   XS.forEach((it,k)=>{const cx=60+(k%cols)*(cw+gx),cy=y+10+pad+Math.floor(k/cols)*(cellH-(picH-usedH)),ph2=usedH;drawPic(PICS[k],cx,cy,cw,ph2,1);const picH0=picH;{const picH=ph2;
     let ty=cy+picH+38;g.fillStyle=ink;g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.textAlign="center";wrap(short(it.n).replace(/\s*\(.*$/,""),cw-10).slice(0,3).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=n>=3?34:38});
-    g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"});
+    g.font=`800 ${n>=3?30:34}px Archivo, sans-serif`;g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"}});
    y=null}
   if(y!==null){g.fillStyle=ink;g.font="800 60px Archivo, sans-serif";wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=70});
    if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-14,tw,66,33);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,88,y+32,W-176);y+=96}
