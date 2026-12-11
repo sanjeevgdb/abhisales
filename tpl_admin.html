@@ -213,21 +213,10 @@ function promote(){const x=allItems().find(i=>i.id===promo.id);if(!x){view="prod
 <div class="row" style="margin-top:12px"><button class="btn" id="psh">Share poster</button><button class="btn line" id="pdl">Download</button><button class="btn line" id="pq">Queue for Instagram & Facebook</button></div>
 <p class="msg" id="pmsg"></p><h3 style="font-size:15px;margin:14px 0 4px">Caption</h3><div class="cap" id="pc"></div><button class="btn line xs" id="pcc" style="margin-top:8px">Copy caption</button>
 <a class="btn wa xs" id="pwa" target="_blank" rel="noopener" style="margin-top:8px">Send product link on WhatsApp</a></div></div></div>`;
- const im=new Image();im.crossOrigin="anonymous";im.src=imgFor(x.id,x);const logo=new Image();logo.src="/img/emblem.png";let cut=null,cut0=0;
+ const im=new Image();im.crossOrigin="anonymous";im.src=imgFor(x.id,x);const logo=new Image();logo.src="/img/emblem.png";
  const cap=()=>`${promo.head}\n${promo.line}${promo.price?"\n"+promo.price:""}\n\nAsk price: https://abhisales.shop/p/${x.id}/\nABHI SALES, Amrik Singh Road, Bathinda · Call/WhatsApp 94171-73298\n\n#AbhiSales #AbhiSalesBathinda`;
- /* lift the product off its photo background: flood-fill from the edges, soft 1px edge, trim to the product */
- const cutout=()=>{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0);
-  let d;try{d=g.getImageData(0,0,w,h)}catch(e){return c}const p=d.data,N=w*h,seen=new Uint8Array(N),st=[];
-  let r0=0,g0=0,b0=0,n0=0;for(let i=0;i<w;i++)for(const j of[0,h-1]){const k=(j*w+i)*4;r0+=p[k];g0+=p[k+1];b0+=p[k+2];n0++}for(let j=0;j<h;j++)for(const i of[0,w-1]){const k=(j*w+i)*4;r0+=p[k];g0+=p[k+1];b0+=p[k+2];n0++}
-  r0/=n0;g0/=n0;b0/=n0;const T=14,dist=k=>Math.max(Math.abs(p[k]-r0),Math.abs(p[k+1]-g0),Math.abs(p[k+2]-b0));
-  if(r0+g0+b0<600&&Math.min(r0,g0,b0)<200){}  /* coloured photo backgrounds are removed the same way */
-  for(let i=0;i<w;i++){st.push(i,(h-1)*w+i)}for(let j=0;j<h;j++){st.push(j*w,j*w+w-1)}
-  while(st.length){const q=st.pop();if(seen[q])continue;const k=q*4;if(dist(k)>T)continue;seen[q]=1;p[k+3]=0;const x0=q%w;
-   if(x0>0)st.push(q-1);if(x0<w-1)st.push(q+1);if(q>=w)st.push(q-w);if(q<N-w)st.push(q+w)}
-  for(let q=0;q<N;q++){if(seen[q])continue;const x0=q%w;if((x0>0&&seen[q-1])||(x0<w-1&&seen[q+1])||(q>=w&&seen[q-w])||(q<N-w&&seen[q+w])){const k=q*4;p[k+3]=Math.min(p[k+3],Math.round(255*Math.min(1,dist(k)/(T*2.2))))}}
-  let op=0;for(let q=0;q<N;q++)if(p[q*4+3]>20)op++;if(op<N*.1)return null;  /* product nearly the colour of its background (e.g. a white printer): keep the photo as it is */
-  let x1=w,y1=h,x2=0,y2=0;for(let q=0;q<N;q++)if(p[q*4+3]>20){const xx=q%w,yy=(q/w)|0;if(xx<x1)x1=xx;if(xx>x2)x2=xx;if(yy<y1)y1=yy;if(yy>y2)y2=yy}
-  g.putImageData(d,0,0);if(x2<=x1)return c;const o=document.createElement("canvas");o.width=x2-x1+1;o.height=y2-y1+1;o.getContext("2d").drawImage(c,x1,y1,o.width,o.height,0,0,o.width,o.height);return o};
+ /* product cut-outs are made with an AI background remover (img/cut/<id>.webp); a photo uploaded later has no cut-out yet */
+ const ct=new Image();let cutOk=false;if(!(DOC.imgs&&DOC.imgs["p/"+x.id+".jpg"])){ct.onload=()=>{cutOk=true;draw()};ct.src="/img/cut/"+x.id+".webp"}
  const lum=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,gg=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*gg+.0722*b};
  const draw=async()=>{await document.fonts.load("800 60px Archivo").catch(()=>{});const cv=$("#cv"),W=1080,Hh=promo.fmt==="post"?1350:1920;cv.height=Hh;const g=cv.getContext("2d");
   const dark=lum(promo.bg)<.5,ink=dark?"#ffffff":"#0d1b33",soft=dark?"rgba(255,255,255,.78)":"rgba(13,27,51,.72)",accent=dark?"#ffd500":"#0b4fa3";
@@ -235,11 +224,13 @@ function promote(){const x=allItems().find(i=>i.id===promo.id);if(!x){view="prod
   const top=promo.fmt==="post"?64:140;g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);
   const auth=(x.b==="Brother"||x.b==="TVS-E")&&!x.fire;g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+x.b:"Bathinda",166,top+102);
   const iy=top+140,ih=promo.fmt==="post"?560:820;
-  if(im.complete&&im.naturalWidth){if(cut===null&&!cut0){cut0=1;cut=cutout()||"card"}
-   if(cut==="card"){const s=Math.min((W-160)/im.naturalWidth,ih/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s,dx=(W-dw)/2,dy=iy+(ih-dh)/2;g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=36;g.shadowOffsetY=14;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-24,dy-24,dw+48,dh+48,32);g.fill();g.restore();g.drawImage(im,dx,dy,dw,dh)}else{
-   const s=Math.min((W-160)/cut.width,ih/cut.height),dw=cut.width*s,dh=cut.height*s,dx=(W-dw)/2,dy=iy+(ih-dh)/2;
-   g.save();g.fillStyle=dark?"rgba(0,0,0,.28)":"rgba(13,27,51,.14)";g.filter="blur(18px)";g.beginPath();g.ellipse(W/2,dy+dh+6,dw*.42,24,0,0,Math.PI*2);g.fill();g.restore();
-   g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=40;g.shadowOffsetY=16;g.drawImage(cut,dx,dy,dw,dh);g.restore()}}
+  const fit=(o)=>{const s=Math.min((W-160)/o.width,ih/o.height),dw=o.width*s,dh=o.height*s;return [(W-dw)/2,iy+(ih-dh)/2,dw,dh]};
+  if(cutOk){const [dx,dy,dw,dh]=fit(ct);
+   g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(18px)";g.beginPath();g.ellipse(W/2,dy+dh+6,dw*.42,22,0,0,Math.PI*2);g.fill();g.restore();
+   g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=40;g.shadowOffsetY=16;g.drawImage(ct,dx,dy,dw,dh);g.restore()}
+  else if(im.complete&&im.naturalWidth){const [dx,dy,dw,dh]=fit({width:im.naturalWidth,height:im.naturalHeight});
+   if(lum(promo.bg)>.8){g.save();g.globalCompositeOperation="multiply";g.drawImage(im,dx,dy,dw,dh);g.restore()}
+   else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=36;g.shadowOffsetY=14;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-24,dy-24,dw+48,dh+48,32);g.fill();g.restore();g.drawImage(im,dx,dy,dw,dh)}}
   let y=iy+ih+(promo.fmt==="post"?78:110);g.fillStyle=ink;g.font="800 60px Archivo, sans-serif";const wrap=(t,mw)=>{const w=t.split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
   wrap(promo.head,W-120).slice(0,2).forEach(l=>{g.fillText(l,60,y);y+=70});
   if(promo.line){g.font="700 38px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+56,W-120);g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(60,y-14,tw,66,33);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,88,y+32,W-176);y+=96}
