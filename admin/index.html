@@ -438,6 +438,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
 <p class="h" style="margin:12px 0 6px;font-weight:700;color:var(--ink)">Background colour</p><div class="sw8" id="bgc">${BGS.map(([c,n])=>`<button type="button" data-c="${c}" aria-label="${n}" aria-pressed="${promo.bg===c}" style="background:${c}"></button>`).join("")}<label class="cpick" title="Any colour"><input type="color" id="bgx" value="${promo.bg}">Other</label></div>
 <label class="f" style="margin-top:10px">Headline<input id="ph" maxlength="70" value="${esc(promo.head)}"></label>
 <label class="f" style="margin-top:8px">Offer line<input id="pl" maxlength="70" value="${esc(promo.line)}" placeholder="e.g. Buy 2, get 1 roll free"></label>
+<div class="seg" id="ost" style="margin-top:6px">${[["pill","Pill"],["bubble","Bubble"],["burst","Star burst"],["curved","Curved"],["ribbon","Ribbon"]].map(([k,l])=>`<button data-o="${k}" aria-pressed="${(promo.ost||"pill")===k}">${l}</button>`).join("")}</div>
 <div class="row" style="margin-top:8px;align-items:end"><label class="f" style="flex:2 1 220px">Offer picture (optional, e.g. the free gift)<input type="file" id="gimg" accept="image/*"></label><label class="f" style="flex:1 1 120px">Sticker text<input id="gtx" maxlength="16" value="${esc(promo.gtx??"FREE")}"></label>${promo.gsrc?`<button type="button" class="btn line xs" id="grm">Remove picture</button>`:""}</div>
 <label class="f" style="margin-top:8px">Points at the bottom (separate with ·, leave empty for none)<input id="pts" maxlength="90" value="${esc(promo.pts??"Genuine product · GST bill · Service in Bathinda")}"></label>
 <label class="f" style="margin-top:8px">${multi?"Price line under headline (optional)":"Price on poster (optional)"}<input id="pp" maxlength="30" value="${esc(promo.price)}" placeholder="${multi?"e.g. Starting ₹5,499 + GST":"e.g. ₹8,999 + GST · leave empty for Ask price"}"></label>
@@ -467,10 +468,25 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
     g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=34;g.shadowOffsetY=14;g.drawImage(src,dx,dy,dw,dh);g.restore()}
    else if(lum(promo.bg)>.8){g.save();g.globalCompositeOperation="multiply";g.drawImage(src,dx,dy,dw,dh);g.restore()}
    else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-16,dy-16,dw+32,dh+32,24);g.fill();g.restore();g.drawImage(src,dx,dy,dw,dh)}return dh};
+  /* offer line styles: pill, bubble, burst, curved, ribbon */
+  const offerShape=(x0,y,mw,center)=>{const st=promo.ost||"pill",t=promo.line,fill=dark?"#ffd500":(lum(promo.bg)>.8?"#b3261e":"#0b4fa3"),txt=dark?"#0d1b33":"#ffffff";
+   if(st==="burst"){g.font="900 40px Archivo, sans-serif";const L=wrap(t,300).slice(0,4),R=Math.max(150,Math.min(230,40+L.length*28+Math.max(...L.map(l=>g.measureText(l).width))/2)),cx=center?x0+mw/2:x0+R,cy=y+R;
+    g.save();g.translate(cx,cy);g.rotate(-0.12);g.shadowColor="rgba(0,0,0,.28)";g.shadowBlur=24;g.shadowOffsetY=10;g.fillStyle=fill;g.beginPath();for(let i=0;i<36;i++){const r=i%2?R*.86:R,a=i*Math.PI/18;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.shadowColor="transparent";
+    g.fillStyle=txt;g.textAlign="center";L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*46+14));g.restore();g.textAlign="left";return [cx-R,y,R*2,R*2]}
+   if(st==="curved"){g.font="900 50px Archivo, sans-serif";const tw=g.measureText(t).width,Rr=Math.max(520,tw*0.9),ang=Math.min(tw/Rr,2.2),cx=center?x0+mw/2:x0+Math.min(mw,tw*1.02)/2,cy=y+Rr+20;
+    g.save();g.fillStyle=fill;g.strokeStyle=dark?"rgba(0,0,0,.35)":"rgba(255,255,255,.9)";g.lineWidth=8;g.lineJoin="round";let a=-Math.PI/2-ang/2;
+    for(const ch of t){const w=g.measureText(ch).width,da=w/Rr;g.save();g.translate(cx+Math.cos(a+da/2)*Rr,cy+Math.sin(a+da/2)*Rr);g.rotate(a+da/2+Math.PI/2);g.strokeText(ch,-w/2,0);g.fillText(ch,-w/2,0);g.restore();a+=da}
+    g.restore();const hgt=Rr-Rr*Math.cos(ang/2)+60;return [cx-Math.sin(ang/2)*Rr-20,y-10,Math.sin(ang/2)*Rr*2+40,hgt+20]}
+   g.font="800 38px Archivo, sans-serif";const pad=st==="ribbon"?60:30,tw=Math.min(g.measureText(t).width+pad*2,mw),lx=center?x0+(mw-tw)/2:x0,H=st==="bubble"?74:66;
+   g.save();g.shadowColor="rgba(0,0,0,.22)";g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle=fill;g.beginPath();
+   if(st==="bubble"){g.roundRect(lx,y,tw,H,22);g.moveTo(lx+50,y+H-2);g.lineTo(lx+40,y+H+30);g.lineTo(lx+90,y+H-2)}
+   else if(st==="ribbon"){const k=26;g.moveTo(lx,y);g.lineTo(lx+tw,y);g.lineTo(lx+tw-k,y+H/2);g.lineTo(lx+tw,y+H);g.lineTo(lx,y+H);g.lineTo(lx+k,y+H/2);g.closePath()}
+   else g.roundRect(lx,y,tw,H,H/2);
+   g.fill();g.restore();g.fillStyle=txt;g.fillText(t,lx+pad,y+H/2+14,tw-pad*2);return [lx,y,tw,H+(st==="bubble"?30:0)]};
   const big=multi?56:60;
   const texts=(x0,y0,mw,center)=>{let y=y0;
    blk("head",()=>{g.fillStyle=ink;g.font=`800 ${big}px Archivo, sans-serif`;g.textAlign=center?"center":"left";const L=wrap(promo.head,mw).slice(0,3),tx=center?x0+mw/2:x0;L.forEach((l,i)=>g.fillText(l,tx,y+i*(big+10)));g.textAlign="left";const h=L.length*(big+10);const b=[x0,y-big,mw,h+10];y+=h;return b});
-   if(promo.line)blk("line",()=>{g.font="700 36px Archivo, sans-serif";const tw=Math.min(g.measureText(promo.line).width+54,mw),lx=center?x0+(mw-tw)/2:x0;g.fillStyle=dark?"#ffd500":"#0b4fa3";g.beginPath();g.roundRect(lx,y,tw,62,31);g.fill();g.fillStyle=dark?"#0d1b33":"#ffffff";g.fillText(promo.line,lx+27,y+42,tw-54);const b=[lx,y,tw,62];y+=90;return b});
+   if(promo.line)blk("line",()=>{const b=offerShape(x0,y,mw,center);y+=b[3]+28;return b});
    const pt=multi?promo.price:(promo.price||"Ask price on WhatsApp");
    if(pt)blk("price",()=>{g.font=`800 ${multi?44:52}px Archivo, sans-serif`;g.fillStyle=accent;g.textAlign=center?"center":"left";g.fillText(pt,center?x0+mw/2:x0,y+44,mw);g.textAlign="left";const b=[x0,y,mw,62];y+=74;return b});
    return y};
@@ -528,6 +544,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
  $("#back").onclick=()=>{view="products";render()};
  document.querySelectorAll("#fmt button").forEach(b=>b.onclick=()=>{promo.fmt=b.dataset.f;document.querySelectorAll("#fmt button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
  $("#ph").oninput=e=>{promo.head=e.target.value;promo.headAuto=0;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pts").oninput=e=>{promo.pts=e.target.value;draw()};$("#gtx").oninput=e=>{promo.gtx=e.target.value;draw()};
+ document.querySelectorAll("#ost button").forEach(b=>b.onclick=()=>{promo.ost=b.dataset.o;if(promo.off)delete promo.off.line;document.querySelectorAll("#ost button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
  $("#gimg").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{promo.gsrc=r.result;promote()};r.readAsDataURL(f)};
  if($("#grm"))$("#grm").onclick=()=>{delete promo.gsrc;if(promo.off)delete promo.off.gift;promote()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
  $("#pdl").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=fname();a.click()};
