@@ -216,6 +216,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
 <p class="h" style="margin:12px 0 6px;font-weight:700;color:var(--ink)">Background colour</p><div class="sw8" id="bgc">${BGS.map(([c,n])=>`<button type="button" data-c="${c}" aria-label="${n}" aria-pressed="${promo.bg===c}" style="background:${c}"></button>`).join("")}<label class="cpick" title="Any colour"><input type="color" id="bgx" value="${promo.bg}">Other</label></div>
 <label class="f" style="margin-top:10px">Headline<input id="ph" maxlength="70" value="${esc(promo.head)}"></label>
 <label class="f" style="margin-top:8px">Offer line<input id="pl" maxlength="70" value="${esc(promo.line)}" placeholder="e.g. Buy 2, get 1 roll free"></label>
+<label class="f" style="margin-top:8px">Points at the bottom (separate with ·, leave empty for none)<input id="pts" maxlength="90" value="${esc(promo.pts??"Genuine product · GST bill · Service in Bathinda")}"></label>
 <label class="f" style="margin-top:8px">${multi?"Price line under headline (optional)":"Price on poster (optional)"}<input id="pp" maxlength="30" value="${esc(promo.price)}" placeholder="${multi?"e.g. Starting ₹5,499 + GST":"e.g. ₹8,999 + GST · leave empty for Ask price"}"></label>
 <div class="row" style="margin-top:12px"><button class="btn" id="psh">Share poster</button><button class="btn line" id="pdl">Download</button><button class="btn line" id="pq">Queue for Instagram & Facebook</button></div>
 <p class="msg" id="pmsg"></p><h3 style="font-size:15px;margin:14px 0 4px">Caption</h3><div class="cap" id="pc"></div><button class="btn line xs" id="pcc" style="margin-top:8px">Copy caption</button>
@@ -233,7 +234,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
   const wrap=(t,mw)=>{const w=String(t).split(" "),L=[];let l="";w.forEach(z=>{const tt=l?l+" "+z:z;if(g.measureText(tt).width>mw&&l){L.push(l);l=z}else l=tt});if(l)L.push(l);return L};
   const OFF=promo.off||{};const blk=(k,fn)=>{const o=OFF[k]||[0,0];g.save();g.translate(o[0],o[1]);const b=fn();g.restore();if(b)BOX.push({k,x:b[0]+o[0],y:b[1]+o[1],w:b[2],h:b[3]})};
   g.fillStyle=promo.bg;g.fillRect(0,0,W,Hh);
-  const top=promo.fmt==="post"?64:140,fy=Hh-(promo.fmt==="post"?196:300),cy0=top+140,cy1=fy-36;
+  const top=promo.fmt==="post"?64:140,fy=Hh-(promo.fmt==="post"?196:300),cy0=top+140,PTS=(promo.pts??"Genuine product · GST bill · Service in Bathinda").split("·").map(z=>z.trim()).filter(Boolean).slice(0,4),cy1=fy-36-(PTS.length?84:0);
   const br=[...new Set(XS.map(i=>i.b))],auth=br.length===1&&(br[0]==="Brother"||br[0]==="TVS-E")&&XS.every(i=>!i.fire);
   blk("brand",()=>{g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+br[0]:"Bathinda",166,top+102);return [60,top,620,110]});
   const dim=o=>o.cutOk?[o.ct.width,o.ct.height]:(o.im.complete&&o.im.naturalWidth?[o.im.naturalWidth,o.im.naturalHeight]:null);
@@ -257,15 +258,20 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    else if(L==="texttop"){const ye=texts(60,cy0+big-6,W-120);blk("pics",()=>{drawPic(PICS[0],80,ye+10,W-160,cy1-ye-10);return [80,ye+10,W-160,cy1-ye-10]})}
    else if(L==="center"){const ih=promo.fmt==="post"?520:780;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+70,W-120,true)}
    else{const ih=promo.fmt==="post"?560:820;blk("pics",()=>{drawPic(PICS[0],80,cy0,W-160,ih);return [80,cy0,W-160,ih]});texts(60,cy0+ih+78,W-120)}}
-  else{const ye=texts(60,cy0+40,W-120);const n=XS.length,lay=L==="auto"?(n===4?"grid":"row"):L;const nm=it=>short(it.n).replace(/\s*\(.*$/,"");
+  else{const ye=texts(60,cy0+40,W-120);const n=XS.length,D2=PICS.map(o=>dim(o)||[4,3]),avA=cy1-ye-10,colW=D2.reduce((a,d)=>a+d[0]/d[1],0)/n>1.4?580:400;
+   const score=lay=>{if(lay==="column"){const bh=avA/n;return D2.reduce((a,[w,h])=>{const k=Math.min(colW/w,(bh-16)/h);return a+k*k*w*h},0)}
+    const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),cw=(W-120-30*(cols-1))/cols,ph=avA/rows-150;return D2.reduce((a,[w,h])=>{const k=Math.min(cw/w,ph/h);return a+k*k*w*h},0)};
+   const lay=L==="auto"?["row","column",...(n>=3?["grid"]:[])].sort((a,b)=>score(b)-score(a))[0]:L;const nm=it=>short(it.n).replace(/\s*\(.*$/,"");
    blk("pics",()=>{const y0=ye+10,avail=cy1-y0;
-    if(lay==="column"){const bh=avail/n;XS.forEach((it,k)=>{const by=y0+k*bh;drawPic(PICS[k],60,by+8,380,bh-16);let ty=by+bh/2-((n>=4?30:36)*1.2);g.fillStyle=ink;g.font=`800 ${n>=4?32:38}px Archivo, sans-serif`;
-      const nl=wrap(nm(it),W-60-480).slice(0,2);ty=by+(bh-(nl.length*(n>=4?36:44)+44))/2+(n>=4?32:38);nl.forEach(l=>{g.fillText(l,480,ty);ty+=n>=4?36:44});g.fillStyle=accent;g.font=`800 ${n>=4?30:36}px Archivo, sans-serif`;g.fillText(promo.pr[it.id]||"Ask price",480,ty+6)});return [60,y0,W-120,avail]}
+    if(lay==="column"){const bh=avail/n,tx=60+colW+40;XS.forEach((it,k)=>{const by=y0+k*bh;drawPic(PICS[k],60,by+8,colW,bh-16);let ty=by+bh/2-((n>=4?30:36)*1.2);g.fillStyle=ink;g.font=`800 ${n>=4?32:38}px Archivo, sans-serif`;
+      const nl=wrap(nm(it),W-60-tx).slice(0,3);ty=by+(bh-(nl.length*(n>=4?36:44)+44))/2+(n>=4?32:38);nl.forEach(l=>{g.fillText(l,tx,ty);ty+=n>=4?36:44});g.fillStyle=accent;g.font=`800 ${n>=4?30:36}px Archivo, sans-serif`;g.fillText(promo.pr[it.id]||"Ask price",tx,ty+6)});return [60,y0,W-120,avail]}
     const cols=lay==="grid"?2:n,rows=Math.ceil(n/cols),gx=30,cw=(W-120-gx*(cols-1))/cols,txH=n>=3?150:150,cellH=avail/rows,picH=cellH-txH;
     const usedH=Math.min(picH,Math.max(...PICS.map(o=>{const d=dim(o);if(!d)return 0;return d[1]*Math.min(cw/d[0],picH/d[1])})));const free=(picH-usedH)*rows,pad=free/2;
     XS.forEach((it,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cw+(inRow-1)*gx,cx=60+(W-120-rowW)/2+(k%cols)*(cw+gx),cy=y0+pad+r*(usedH+txH);drawPic(PICS[k],cx,cy,cw,usedH,1);
      let ty=cy+usedH+40;const fs=n>=3?30:34;g.fillStyle=ink;g.font=`800 ${fs}px Archivo, sans-serif`;g.textAlign="center";wrap(nm(it),cw-10).slice(0,3).forEach(l=>{g.fillText(l,cx+cw/2,ty,cw);ty+=fs+4});
      g.fillStyle=accent;g.fillText(promo.pr[it.id]||"Ask price",cx+cw/2,ty+4,cw);g.textAlign="left"});return [60,y0+pad,W-120,avail-free]})}
+  if(PTS.length)blk("points",()=>{g.font="700 30px Archivo, sans-serif";const pad=26,gap=14,ws=PTS.map(t=>g.measureText("✓ "+t).width+pad*2),tot=ws.reduce((a,b)=>a+b,0)+gap*(PTS.length-1),sc=Math.min(1,(W-120)/tot);
+    let px=60+((W-120)-tot*sc)/2;const py=fy-36-64;g.save();g.translate(px,py);g.scale(sc,sc);let xx=0;PTS.forEach((t,i)=>{g.strokeStyle=soft;g.lineWidth=2.5;g.beginPath();g.roundRect(xx,0,ws[i],58,29);g.stroke();g.fillStyle=ink;g.fillText("✓ "+t,xx+pad,39);xx+=ws[i]+gap});g.restore();return [px,py,tot*sc,58]});
   g.fillStyle=soft;g.fillRect(60,fy,W-120,2);g.fillStyle=ink;g.font="800 38px Archivo, sans-serif";g.fillText(FIRM.n,60,fy+58);g.font="500 27px Archivo, sans-serif";g.fillStyle=soft;g.fillText(FIRM.a1,60,fy+98);g.fillText(FIRM.a2+" · abhisales.shop",60,fy+132);
   g.fillStyle=accent;g.font="700 30px Archivo, sans-serif";g.fillText(FIRM.c,60,fy+174,W-120);
   if(DRAG){const b=BOX.find(z=>z.k===DRAG.k);if(b){g.save();g.strokeStyle=dark?"#ffd500":"#0b4fa3";g.lineWidth=4;g.setLineDash([14,10]);g.strokeRect(b.x-10,b.y-10,b.w+20,b.h+20);g.restore()}}
@@ -292,7 +298,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
  const blob=()=>new Promise(ok=>$("#cv").toBlob(ok,"image/jpeg",.9));const fname=()=>`AbhiSales-${promo.ids.join("+").slice(0,60)}-${promo.fmt}.jpg`;
  $("#back").onclick=()=>{view="products";render()};
  document.querySelectorAll("#fmt button").forEach(b=>b.onclick=()=>{promo.fmt=b.dataset.f;document.querySelectorAll("#fmt button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
- $("#ph").oninput=e=>{promo.head=e.target.value;promo.headAuto=0;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
+ $("#ph").oninput=e=>{promo.head=e.target.value;promo.headAuto=0;draw()};$("#pl").oninput=e=>{promo.line=e.target.value;draw()};$("#pts").oninput=e=>{promo.pts=e.target.value;draw()};$("#pp").oninput=e=>{promo.price=e.target.value;draw()};
  $("#pdl").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=fname();a.click()};
  $("#psh").onclick=async()=>{const f=new File([await blob()],fname(),{type:"image/jpeg"});try{await navigator.clipboard.writeText(cap())}catch(e){}
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap()})}catch(e){}}else $("#pdl").click();$("#pmsg").className="msg ok";$("#pmsg").textContent="Caption copied. Paste it when you post."};
