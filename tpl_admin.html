@@ -240,7 +240,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
   const br=[...new Set(XS.map(i=>i.b))],auth=br.length===1&&(br[0]==="Brother"||br[0]==="TVS-E")&&XS.every(i=>!i.fire);
   blk("brand",()=>{g.drawImage(logo,60,top,88,88);g.fillStyle=ink;g.font="800 56px Archivo, sans-serif";g.fillText("ABHI SALES",166,top+62);g.font="700 29px Archivo, sans-serif";g.fillStyle=accent;g.fillText(auth?"Authorised Distributor · "+br[0]:"Bathinda",166,top+102);return [60,top,620,110]});
   const dim=o=>o.cutOk?[o.ct.width,o.ct.height]:(o.im.complete&&o.im.naturalWidth?[o.im.naturalWidth,o.im.naturalHeight]:null);
-  const drawPic=(o,bx,by,bw,bh,bot)=>{const d=dim(o);if(!d)return 0;const src=o.cutOk?o.ct:o.im,[wd,ht]=d;
+  const drawPic=(o,bx,by,bw,bh,bot)=>{const d=dim(o);if(!d||bw<20||bh<20)return 0;const src=o.cutOk?o.ct:o.im,[wd,ht]=d;
    const s=Math.min(bw/wd,bh/ht),dw=wd*s,dh=ht*s,dx=bx+(bw-dw)/2,dy=bot?by+bh-dh:by+(bh-dh)/2;
    if(o.cutOk){g.save();g.fillStyle=dark?"rgba(0,0,0,.30)":"rgba(13,27,51,.16)";g.filter="blur(16px)";g.beginPath();g.ellipse(dx+dw/2,dy+dh+5,dw*.42,Math.max(10,dh*.04),0,0,Math.PI*2);g.fill();g.restore();
     g.save();g.shadowColor=dark?"rgba(0,0,0,.35)":"rgba(13,27,51,.18)";g.shadowBlur=34;g.shadowOffsetY=14;g.drawImage(src,dx,dy,dw,dh);g.restore()}
@@ -248,7 +248,7 @@ ${XS.length<4?`<label class="f" style="margin-top:8px">Add another product<input
    else{g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;g.fillStyle="#fff";g.beginPath();g.roundRect(dx-16,dy-16,dw+32,dh+32,24);g.fill();g.restore();g.drawImage(src,dx,dy,dw,dh)}return dh};
   /* offer line styles: pill, bubble, burst, curved, ribbon */
   const offerShape=(x0,y,mw,center)=>{const st=promo.ost||"pill",t=promo.line,fill=dark?"#ffd500":(lum(promo.bg)>.8?"#b3261e":"#0b4fa3"),txt=dark?"#0d1b33":"#ffffff";
-   if(st==="burst"){g.font="900 40px Archivo, sans-serif";const L=wrap(t,300).slice(0,4),R=Math.max(150,Math.min(230,40+L.length*28+Math.max(...L.map(l=>g.measureText(l).width))/2)),cx=center?x0+mw/2:x0+R,cy=y+R;
+   if(st==="burst"){g.font="900 40px Archivo, sans-serif";const L=wrap(t,HASG?240:300).slice(0,4),R=Math.max(130,Math.min(HASG?170:230,40+L.length*28+Math.max(...L.map(l=>g.measureText(l).width))/2)),cx=center?x0+mw/2:x0+R,cy=y+R;
     g.save();g.translate(cx,cy);g.rotate(-0.12);g.shadowColor="rgba(0,0,0,.28)";g.shadowBlur=24;g.shadowOffsetY=10;g.fillStyle=fill;g.beginPath();for(let i=0;i<36;i++){const r=i%2?R*.86:R,a=i*Math.PI/18;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.shadowColor="transparent";
     g.fillStyle=txt;g.textAlign="center";L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*46+14));g.restore();g.textAlign="left";return [cx-R,y,R*2,R*2]}
    if(st==="curved"){g.font="900 50px Archivo, sans-serif";let fs0=50;while(fs0>30&&g.measureText(t).width>mw*1.05){fs0-=2;g.font=`900 ${fs0}px Archivo, sans-serif`}const tw=g.measureText(t).width,Rr=Math.max(520,tw*0.9),ang=Math.min(tw/Rr,2.2),cx=center?x0+mw/2:x0+Math.min(mw,tw*1.02)/2,cy=y+Rr+20;
