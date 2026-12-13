@@ -172,7 +172,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 {f'<div class="rail" style="margin-bottom:18px">{fire_offers}</div>' if fire_offers else ""}<div class="grid">{"".join(item(i) for i in fire)}</div></div></section>
 <section class="blk" id="brochures"><div class="wrap"><div class="head"><div><h2>Brochures</h2><p>Open, save or forward any brochure. Every brochure has its own short link.</p></div></div><div class="rail">{bros}</div></div></section>
 </main>
-<section class="contact" id="contact"><div class="wrap"><div><h2>Visit or call us</h2><p style="margin:0 0 10px"><a href="brother-bathinda/">Brother printer dealer in Bathinda</a> · <a href="tvs-e-bathinda/">TVS-E dealer in Bathinda</a> · <a href="toner/">Brother toner finder</a></p>
+<section class="contact" id="contact"><div class="wrap"><div><h2>Visit or call us</h2><p style="margin:0 0 10px"><a href="printer-shop-bathinda/">Printer shop in Bathinda</a> · <a href="brother-bathinda/">Brother printer dealer in Bathinda</a> · <a href="tvs-e-bathinda/">TVS-E dealer in Bathinda</a> · <a href="toner/">Brother toner finder</a></p>
 <p style="margin-top:14px">Talk to us for printers, supplies, POS setups or dealer rates. We reply on WhatsApp.</p>
 <div class="cta"><a class="btn wa" href="{e(wa("Hello Abhi Sales", "wa-contact"))}" target="_blank" rel="noopener">{SVG_WA}WhatsApp us</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="#callback">Request a call back</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
 <div class="soc"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{SVG_IG}</a><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{SVG_FB}</a></div></div>
@@ -302,8 +302,16 @@ BRANDPAGES = [
    ("Which TVS-E receipt printer should I buy for my shop?", "RP 3200 Lite for most billing counters, RP 3230 for faster printing, RP 3200 Plus for heavy daily use. Tell us your billing software and we will suggest the right one."),
    ("Do you sell the TVS Gold keyboard?", "Yes, the TVS-E Gold range including the Gold Platina wireless mechanical combo, with company warranty."),
    ("Do you supply dealers?", "Yes. Dealers in Bathinda and nearby towns get dealer rates. WhatsApp us for the dealer price list.")])]
+BRANDPAGES.append(("printer-shop-bathinda", "Printer", "Printer shop in Bathinda: laser, ink tank and receipt printers",
+  "Printer Shop in Bathinda · Laser, Ink Tank & Receipt Printers · Abhi Sales",
+  "Looking for a printer in Bathinda? Abhi Sales on Amrik Singh Road stocks Brother laser and ink tank printers, Toner Box printers, colour printers, TVS-E receipt and label printers and dot-matrix printers, with genuine toner and ink, GST bill and company warranty, for homes, shops, offices, schools and dealers.",
+  [("Which printer is best for home or students?", "An ink tank printer such as the Brother DCP-T230 or DCP-T530DW: very low cost per page, print, copy and scan. Ask us on WhatsApp 94171-73298 for today's price."),
+   ("Which printer is best for an office?", "A mono laser like the Brother HL-L2440DW, or a Toner Box printer like the DCP-B7620DWB for high volume at low cost. For colour, the Brother HL-L3220CDW."),
+   ("Which printer do I need for billing in my shop?", "A thermal receipt printer: TVS-E RP 3200 Lite, RP 3230 or RP 3200 Plus. We help set it up with your billing software."),
+   ("Where can I buy printer toner and ink in Bathinda?", "At Abhi Sales: genuine Brother toner, drums and ink bottles. Use the toner finder at abhisales.shop/toner/ to see what fits your printer."),
+   ("Do you sell printers to dealers?", "Yes. Abhi Sales is the Brother Channel 1 Partner and exclusive Brother distributor for South Punjab, and TVS-E Channel Distribution Partner for the Bathinda region. Dealers get dealer rates.")]))
 def brandpage(slug, brand, h1, title, intro, faqs):
-    its = [i for i in D["items"] if i["brand"] == brand and not i["fire"]]
+    its = [i for i in D["items"] if not i["fire"] and (i["brand"] == brand if brand != "Printer" else "printer" in i["name"].lower())]
     cards = "".join(f'<article class="item"><a class="ph" href="/p/{e(i["id"])}/"><img src="/{e(i["img"])}" alt="{e(i["name"])}" loading="lazy" width="520" height="520"></a><div class="bd"><h3><a href="/p/{e(i["id"])}/">{e(i["name"])}</a></h3></div></article>' for i in its)
     ld = [dict(LD, **{"@id": SITE + "#store"}), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Abhi Sales", "item": SITE}, {"@type": "ListItem", "position": 2, "name": h1, "item": SITE + slug + "/"}]}]
@@ -319,9 +327,9 @@ def brandpage(slug, brand, h1, title, intro, faqs):
 <main class="wrap" style="padding:26px 0 50px"><p class="crumb"><a href="/">Home</a> / {e(h1)}</p>
 <h1 style="font-size:clamp(28px,5vw,46px);line-height:1.08;margin:6px 0 10px;font-weight:800;font-stretch:110%">{e(h1)}</h1>
 <p style="max-width:68ch;font-size:18px">{e(intro)}</p>
-<p style="font-weight:700">{"Brother Channel 1 Partner (BC1) · Exclusive Distributor for South Punjab" if brand=="Brother" else "TVS-E Channel Distribution Partner (CDP) · Exclusive for the Bathinda region"} · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
+<p style="font-weight:700">{"Brother Channel 1 Partner (BC1) · Exclusive Distributor for South Punjab" if brand=="Brother" else "TVS-E Channel Distribution Partner (CDP) · Exclusive for the Bathinda region" if brand=="TVS-E" else "Brother BC1 Partner · TVS-E Channel Distribution Partner"} · Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p>
 <div class="cta" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px"><a class="btn wa" href="{e(wa("Hello Abhi Sales, I need " + brand + " products. Please share the price.", "wa-" + slug))}" target="_blank" rel="noopener">{SVG_WA}Ask price on WhatsApp</a><a class="btn line" href="/go/call/">{SVG_PH}Call 94171-73298</a><a class="btn line" href="#callback">Request a call back</a><a class="btn line" href="{e(MAP)}" target="_blank" rel="noopener">Directions</a></div>
-<h2 style="font-size:24px;margin:10px 0 12px">{e(brand)} products in stock in Bathinda</h2><div class="grid">{cards}</div>
+<h2 style="font-size:24px;margin:10px 0 12px">{e(brand + "s" if brand == "Printer" else brand + " products")} in stock in Bathinda</h2><div class="grid">{cards}</div>
 <h2 style="font-size:24px;margin:34px 0 10px">Questions</h2>{"".join(f'<details style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0"><summary style="font-weight:700;cursor:pointer">{e(q)}</summary><p style="margin:8px 0 0">{e(a)}</p></details>' for q, a in faqs)}
 <p style="color:var(--mute);font-size:15px;margin-top:26px">We serve shops, offices and dealers in {e(", ".join(AREAS))}.</p>
 <p class="note" style="color:var(--mute);font-size:14px">ABHI SALES · MCB Z3-03189, Street No. 2, Arya Nagar, Opp. Shree Kabir Park, Amrik Singh Road, Bathinda · Call / WhatsApp 94171-73298 · Office 0164-5013298</p></main>{fab("Hello Abhi Sales, I need " + brand + " products.", "wa-ball-" + slug)}</body></html>''')
